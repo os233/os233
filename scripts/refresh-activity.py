@@ -1,4 +1,4 @@
-"""Render eight full weeks of the public GitHub contribution calendar."""
+"""Render the 56 most recent finished days of the public GitHub calendar."""
 from __future__ import annotations
 
 import argparse
@@ -12,6 +12,7 @@ import math
 import xml.etree.ElementTree as ET
 import re
 import json
+from io import BytesIO
 import runpy
 from urllib.request import Request, urlopen
 
@@ -59,8 +60,8 @@ class Calendar(HTMLParser):
 
 
 def summarize(days: dict[date, int], today: date) -> tuple[list[tuple[date, int]], int]:
-    # End on the most recent Saturday strictly before the UTC snapshot date.
-    end = today - timedelta(days=(today.weekday() + 2) % 7 or 7)
+    # Leave today out while its contribution count may still be changing.
+    end = today - timedelta(days=1)
     start = end - timedelta(days=55)
     included = [start + timedelta(days=i) for i in range(56)]
     missing = [d for d in included if d not in days]
@@ -82,7 +83,7 @@ RANK_SOURCE = "https://github-readme-stats.vercel.app/api?username=os233&show_ic
 RANK_FILE = ROOT / "assets" / "rank-snapshot.json"
 
 
-def unpack_rank(path: Path, today: date) -> dict:
+def unpack_rank(path: Path | BytesIO, today: date) -> dict:
     # An error SVG or a card for another account must not overwrite the snapshot.
     root = ET.parse(path).getroot()
     title = root.find("{*}title")
@@ -99,6 +100,26 @@ def unpack_rank(path: Path, today: date) -> dict:
         raise ValueError("Missing or invalid ring geometry in the original SVG")
     ratio = round(1 - float(dash[1]) / float(dash[0]), 5)
     return dict(source=RANK_SOURCE, date=today.isoformat(), rank=match.group(1), ring=ratio, **values)
+
+
+def download_rank() -> BytesIO:
+    request = Request(RANK_SOURCE, headers={"User-Agent": "os233-profile-dashboard/1.0", "Accept": "image/svg+xml"})
+    limit = 128 * 1024
+    with urlopen(request, timeout=15) as response:
+        data = response.read(limit + 1)
+    if len(data) > limit:
+        raise ValueError("Rank response is unexpectedly large")
+    return BytesIO(data)
+
+
+def refresh_rank(snapshot: dict | None, today: date) -> dict | None:
+    if snapshot is not None and today - date.fromisoformat(snapshot["date"]) < timedelta(days=7):
+        return snapshot
+    try:
+        return unpack_rank(download_rank(), today)
+    except (OSError, ET.ParseError, KeyError, ValueError):
+        print("Rank source unavailable or invalid; keeping the last good snapshot.")
+        return snapshot
 
 
 def metric_cards(repos: list[dict], stats: dict | None, mode: str, compact: bool = False) -> str:
@@ -190,17 +211,19 @@ def activity_graph(days: dict[date, int], weeks: list[tuple[date, int]], mode: s
 {points}
 {''.join(labels)}
 """
-    return svg("每日贡献走势", f"{start} 至 {end} 的八个完整周：{total} 次 GitHub 主页可见贡献、{active} 个活跃日、单日最高 {peak} 次。", body, height, width)
+    return svg("每日贡献走势", f"{start} 至 {end} 的最近 56 天：{total} 次 GitHub 主页可见贡献、{active} 个活跃日、单日最高 {peak} 次。", body, height, width)
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--calendar", type=Path, help="Optional saved public calendar HTML")
     parser.add_argument("--repositories", type=Path, help="Optional saved GitHub repository JSON")
-    parser.add_argument("--rank-svg", type=Path, help="Optional GitHub Readme Stats SVG to refresh the rank snapshot")
-    parser.add_argument("--as-of", type=date.fromisoformat, help="Override UTC date for reproducibility")
+    rank = parser.add_mutually_exclusive_group()
+    rank.add_argument("--rank-svg", type=Path, help="Validate and use a saved GitHub Readme Stats SVG")
+    rank.add_argument("--refresh-rank", action="store_true", help="Fetch the external rank only when the cached snapshot is at least seven days old")
+    parser.add_argument("--as-of", type=date.fromisoformat, help="Override the UTC+8 date for reproducibility")
     args = parser.parse_args()
-    today = args.as_of or datetime.now(timezone.utc).date()
+    today = args.as_of or datetime.now(timezone(timedelta(hours=8))).date()
     if args.calendar:
         source = args.calendar.read_text(encoding="utf-8")
     else:
@@ -214,16 +237,24 @@ def main() -> None:
     overview = runpy.run_path(str(Path(__file__).with_name("refresh-overview.py")))
     raw = json.loads(args.repositories.read_text(encoding="utf-8")) if args.repositories else overview["load_public_repos"]()
     repos = overview["select"](raw)
+    previous = json.loads(RANK_FILE.read_text(encoding="utf-8")) if RANK_FILE.exists() else None
     if args.rank_svg:
         snapshot = unpack_rank(args.rank_svg, today)
-        RANK_FILE.write_text(json.dumps(snapshot, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    elif args.refresh_rank:
+        snapshot = refresh_rank(previous, today)
     else:
-        snapshot = json.loads(RANK_FILE.read_text(encoding="utf-8")) if RANK_FILE.exists() else None
+        snapshot = previous
+
+    outputs = {}
     for mode in COLORS:
-        (ROOT / "assets" / f"activity-{mode}.svg").write_text(activity_graph(days, weeks, mode), encoding="utf-8")
-        (ROOT / "assets" / f"activity-compact-{mode}.svg").write_text(activity_graph(days, weeks, mode, compact=True), encoding="utf-8")
-        (ROOT / "assets" / f"metrics-{mode}.svg").write_text(metric_cards(repos, snapshot, mode), encoding="utf-8")
-        (ROOT / "assets" / f"metrics-compact-{mode}.svg").write_text(metric_cards(repos, snapshot, mode, compact=True), encoding="utf-8")
+        for compact in (False, True):
+            suffix = f"compact-{mode}" if compact else mode
+            outputs[ROOT / "assets" / f"activity-{suffix}.svg"] = activity_graph(days, weeks, mode, compact)
+            outputs[ROOT / "assets" / f"metrics-{suffix}.svg"] = metric_cards(repos, snapshot, mode, compact)
+    if snapshot is not None and snapshot != previous:
+        outputs[RANK_FILE] = json.dumps(snapshot, indent=2, ensure_ascii=False) + "\n"
+    for path, output in outputs.items():
+        path.write_text(output, encoding="utf-8")
 
 
 if __name__ == "__main__":

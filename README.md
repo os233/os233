@@ -21,7 +21,7 @@
     <source media="(max-width: 560px) and (prefers-color-scheme: dark)" srcset="./assets/activity-compact-dark.svg">
     <source media="(max-width: 560px)" srcset="./assets/activity-compact-light.svg">
     <source media="(prefers-color-scheme: dark)" srcset="./assets/activity-dark.svg">
-    <img width="720" alt="近八个完整周的每日贡献走势，按 GitHub 主页可见记录" src="./assets/activity-light.svg">
+    <img width="720" alt="最近 56 天的每日贡献走势（截至昨天），按 GitHub 主页可见记录" src="./assets/activity-light.svg">
   </picture>
 </p>
 
@@ -51,7 +51,7 @@
 - **小工具和笔记** · 整理自动化脚本，记下好用的实现和踩过的坑。
 
 
-语言按公开自有仓库计数，不含 Fork、归档库和本主页库。GitHub 主页可见贡献不等于提交数。图表由 [本地脚本](./scripts/refresh-activity.py) 生成。
+语言按公开自有仓库计数，不含 Fork、归档库和本主页库。GitHub 主页可见贡献不等于提交数。贡献走势每天刷新，显示截至昨天的最近 56 天；圆环数据间隔至少七天刷新，来源暂不可用时保留上次数据。图表由 [刷新脚本](./scripts/refresh-activity.py) 生成。
 
 [统计快照](./assets/rank-snapshot.json) · [贡献日历](https://github.com/users/os233/contributions)
 
