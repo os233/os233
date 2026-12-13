@@ -1,20 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="173" viewBox="0 0 720 173" role="img" aria-labelledby="t d">
-<title id="t">GitHub 统计与主要语言</title><desc id="d">README Stats 分档 B-，快照 2026-12-13。主要语言按公开仓库计数：Python 3 个，JavaScript 1 个，Kotlin 1 个。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="145" viewBox="0 0 720 145" role="img" aria-labelledby="t d">
+<title id="t">GitHub 统计与主要语言</title><desc id="d">非官方分档 B-，快照 2026-12-13。主要语言按公开仓库计数：Python 3   ·   JavaScript 1   ·   Kotlin 1。</desc>
 <g font-family="system-ui, -apple-system, Segoe UI, Noto Sans CJK SC, sans-serif">
-<rect x="1" y="1" width="349" height="171" rx="13" fill="#161e28" stroke="#394a5c"/>
-<rect x="370" y="1" width="349" height="171" rx="13" fill="#161e28" stroke="#394a5c"/>
+<text x="22" y="18" fill="#a9bdd0" font-size="12" letter-spacing="1.5">README STATS</text>
+<text x="364" y="18" text-anchor="end" fill="#a9bdd0" font-size="12">2026-12-13</text>
 
-<text x="28" y="34" fill="#e5eef6" font-size="22" font-weight="720">GitHub 统计</text>
-<text x="321" y="32" text-anchor="end" font-size="12" fill="#a9bdd0">2026-12-13</text>
-<text x="28" y="61" font-size="16" fill="#a9bdd0">获星</text><text x="216" y="61" text-anchor="end" font-size="16" font-weight="650" fill="#e5eef6">7</text><text x="28" y="83" font-size="16" fill="#a9bdd0">近一年提交</text><text x="216" y="83" text-anchor="end" font-size="16" font-weight="650" fill="#e5eef6">353</text><text x="28" y="105" font-size="16" fill="#a9bdd0">Pull Requests</text><text x="216" y="105" text-anchor="end" font-size="16" font-weight="650" fill="#e5eef6">39</text><text x="28" y="127" font-size="16" fill="#a9bdd0">Issues</text><text x="216" y="127" text-anchor="end" font-size="16" font-weight="650" fill="#e5eef6">4</text><text x="28" y="149" font-size="16" fill="#a9bdd0">近一年贡献仓库</text><text x="216" y="149" text-anchor="end" font-size="16" font-weight="650" fill="#e5eef6">4</text>
-<circle cx="283" cy="91" r="32" fill="none" stroke="#283848" stroke-width="6"/>
-<circle cx="283" cy="91" r="32" fill="none" stroke="#aacbe4" stroke-width="6" stroke-linecap="round"
- stroke-dasharray="51.90 202" transform="rotate(-90 283 91)"/>
-<text x="283" y="100" text-anchor="middle" fill="#e5eef6" font-size="26" font-weight="760">B-</text>
-<text x="283" y="145" text-anchor="middle" fill="#a9bdd0" font-size="12">README STATS</text>
+<circle cx="62" cy="64" r="26" fill="none" stroke="#283848" stroke-width="5"/>
+<path d="M62 38a26 26 0 1 1 0 52a26 26 0 1 1 0 -52" fill="none" stroke="#aacbe4" stroke-width="5"
+ stroke-linecap="round" stroke-dasharray="42.17 164"/>
+<text x="62" y="72" text-anchor="middle" fill="#e5eef6" font-size="23" font-weight="740">B-</text>
+<text x="62" y="115" text-anchor="middle" fill="#a9bdd0" font-size="12">非官方分档</text>
+<path d="M117 33v98" stroke="#394a5c"/>
+<text x="149" y="45" font-size="16" fill="#a9bdd0">获星</text><text x="364" y="45" font-size="17" font-weight="680" text-anchor="end" fill="#e5eef6">7</text><text x="149" y="66" font-size="16" fill="#a9bdd0">近一年提交</text><text x="364" y="66" font-size="17" font-weight="680" text-anchor="end" fill="#e5eef6">353</text><text x="149" y="87" font-size="16" fill="#a9bdd0">Pull requests</text><text x="364" y="87" font-size="17" font-weight="680" text-anchor="end" fill="#e5eef6">39</text><text x="149" y="108" font-size="16" fill="#a9bdd0">Issues</text><text x="364" y="108" font-size="17" font-weight="680" text-anchor="end" fill="#e5eef6">4</text><text x="149" y="129" font-size="16" fill="#a9bdd0">近一年贡献仓库</text><text x="364" y="129" font-size="17" font-weight="680" text-anchor="end" fill="#e5eef6">4</text>
 
-<text x="398" y="38" fill="#e5eef6" font-size="23" font-weight="720">主要语言</text>
-<text x="689" y="38" text-anchor="end" fill="#a9bdd0" font-size="14">按仓库数</text>
-<text x="398" y="74" font-size="18" fill="#a9bdd0">Python</text><rect x="533" y="63" width="129" height="7" rx="3.5" fill="#283848"/><rect x="533" y="63" width="129.0" height="7" rx="3.5" fill="#658ba8"/><text x="689" y="74" text-anchor="end" font-size="18" fill="#e5eef6">3</text><text x="398" y="107" font-size="18" fill="#a9bdd0">JavaScript</text><rect x="533" y="96" width="129" height="7" rx="3.5" fill="#283848"/><rect x="533" y="96" width="43.0" height="7" rx="3.5" fill="#658ba8"/><text x="689" y="107" text-anchor="end" font-size="18" fill="#e5eef6">1</text><text x="398" y="140" font-size="18" fill="#a9bdd0">Kotlin</text><rect x="533" y="129" width="129" height="7" rx="3.5" fill="#283848"/><rect x="533" y="129" width="43.0" height="7" rx="3.5" fill="#658ba8"/><text x="689" y="140" text-anchor="end" font-size="18" fill="#e5eef6">1</text>
+
+<path d="M416 10v121" stroke="#394a5c"/>
+<text x="449" y="18" fill="#a9bdd0" font-size="12" letter-spacing="1.2">主要语言</text>
+<text x="449" y="45" fill="#a9bdd0" font-size="16">Python</text><text x="698" y="45" text-anchor="end" fill="#e5eef6" font-size="17" font-weight="680">3</text><text x="449" y="66" fill="#a9bdd0" font-size="16">JavaScript</text><text x="698" y="66" text-anchor="end" fill="#e5eef6" font-size="17" font-weight="680">1</text><text x="449" y="87" fill="#a9bdd0" font-size="16">Kotlin</text><text x="698" y="87" text-anchor="end" fill="#e5eef6" font-size="17" font-weight="680">1</text>
+<text x="449" y="108" fill="#a9bdd0" font-size="12">按自有公开仓库计数</text>
 </g>
 </svg>

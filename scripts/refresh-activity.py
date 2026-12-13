@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+from collections import Counter
 from collections import defaultdict
 from datetime import date, datetime, timedelta, timezone
 from html import escape
@@ -68,8 +69,8 @@ def summarize(days: dict[date, int], today: date) -> tuple[list[tuple[date, int]
     return weeks, sum(days[d] > 0 for d in included)
 
 
-def svg(title: str, desc: str, body: str, height: int) -> str:
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="720" height="{height}" viewBox="0 0 720 {height}" role="img" aria-labelledby="t d">
+def svg(title: str, desc: str, body: str, height: int, width: int = 720) -> str:
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="t d">
 <title id="t">{escape(title)}</title><desc id="d">{escape(desc)}</desc>
 <g font-family="system-ui, -apple-system, Segoe UI, Noto Sans CJK SC, sans-serif">{body}</g>
 </svg>
@@ -99,114 +100,103 @@ def unpack_rank(path: Path, today: date) -> dict:
     return dict(source=RANK_SOURCE, date=today.isoformat(), rank=match.group(1), ring=ratio, **values)
 
 
-def rank_panel(stats: dict, mode: str) -> str:
-    _, _, ink, secondary, _, latest, rail = COLORS[mode]
-    metrics = [("获星", "stars"), ("近一年提交", "commits"), ("Pull Requests", "prs"),
-               ("Issues", "issues"), ("近一年贡献仓库", "contribs")]
-    rows = []
-    for i, (label, key) in enumerate(metrics):
-        y = 61 + 22*i
-        rows.append(f'<text x="28" y="{y}" font-size="16" fill="{secondary}">{label}</text>'
-                    f'<text x="216" y="{y}" text-anchor="end" font-size="16" font-weight="650" fill="{ink}">{int(stats[key])}</text>')
-    rank = escape(stats["rank"])
-    arc = float(stats["ring"]) * 2 * math.pi * 32
-    return f"""
-<text x="28" y="34" fill="{ink}" font-size="22" font-weight="720">GitHub 统计</text>
-<text x="321" y="32" text-anchor="end" font-size="12" fill="{secondary}">{escape(stats["date"])}</text>
+def metric_cards(repos: list[dict], stats: dict | None, mode: str, compact: bool = False) -> str:
+    _, line, ink, secondary, _, accent, rail = COLORS[mode]
+    shares = Counter(r["language"] for r in repos if r["language"])
+    top = sorted(shares.items(), key=lambda p: (-p[1], p[0].casefold()))[:3]
+    width = 386 if compact else 720
+    summary = "   ·   ".join(f"{name[:15]} {n}" for name, n in top) or "暂无主要语言"
+    rank_summary = "暂无排名快照"
+    panel = f'<text x="22" y="65" font-size="16" fill="{secondary}">{rank_summary}</text>'
+    if stats:
+        rank = escape(stats["rank"])
+        rank_summary = f"非官方分档 {stats['rank']}，快照 {stats['date']}。"
+        arc = float(stats["ring"]) * 2 * math.pi * 26
+        labels = [("获星", "stars"), ("近一年提交", "commits"), ("Pull requests", "prs"),
+                  ("Issues", "issues"), ("近一年贡献仓库", "contribs")]
+        rows = []
+        for i, (label, key) in enumerate(labels):
+            y = 45 + i*21
+            rows.append(f'<text x="149" y="{y}" font-size="16" fill="{secondary}">{label}</text>'
+                        f'<text x="364" y="{y}" font-size="17" font-weight="680" text-anchor="end" fill="{ink}">{int(stats[key])}</text>')
+        panel = f"""
+<circle cx="62" cy="64" r="26" fill="none" stroke="{rail}" stroke-width="5"/>
+<path d="M62 38a26 26 0 1 1 0 52a26 26 0 1 1 0 -52" fill="none" stroke="{accent}" stroke-width="5"
+ stroke-linecap="round" stroke-dasharray="{arc:.2f} 164"/>
+<text x="62" y="72" text-anchor="middle" fill="{ink}" font-size="23" font-weight="740">{rank}</text>
+<text x="62" y="115" text-anchor="middle" fill="{secondary}" font-size="12">非官方分档</text>
+<path d="M117 33v98" stroke="{line}"/>
 {''.join(rows)}
-<circle cx="283" cy="91" r="32" fill="none" stroke="{rail}" stroke-width="6"/>
-<circle cx="283" cy="91" r="32" fill="none" stroke="{latest}" stroke-width="6" stroke-linecap="round"
- stroke-dasharray="{arc:.2f} 202" transform="rotate(-90 283 91)"/>
-<text x="283" y="100" text-anchor="middle" fill="{ink}" font-size="26" font-weight="760">{rank}</text>
-<text x="283" y="145" text-anchor="middle" fill="{secondary}" font-size="12">README STATS</text>
 """
-
-
-def metric_cards(weeks: list[tuple[date, int]], active: int, repos: list[dict], stats: dict | None, mode: str) -> str:
-    from collections import Counter
-
-    bg, line, ink, secondary, regular, latest, rail = COLORS[mode]
-    total, top = sum(n for _, n in weeks), max(n for _, n in weeks)
-    counts = Counter(r["language"] for r in repos if r["language"])
-    shares = sorted(counts.items(), key=lambda p: (-p[1], p[0].casefold()))[:3]
-    bars = []
-    for i, (name, count) in enumerate(shares):
-        y = 74 + i*33
-        label = name if len(name) <= 18 else name[:17] + "…"
-        bars.append(
-            f'<text x="398" y="{y}" font-size="18" fill="{secondary}">{escape(label)}</text>'
-            f'<rect x="533" y="{y-11}" width="129" height="7" rx="3.5" fill="{rail}"/>'
-            f'<rect x="533" y="{y-11}" width="{129*count/max(counts.values()):.1f}" height="7" rx="3.5" fill="{regular}"/>'
-            f'<text x="689" y="{y}" text-anchor="end" font-size="18" fill="{ink}">{count}</text>'
-        )
-    if not shares:
-        bars.append(f'<text x="398" y="78" font-size="18" fill="{secondary}">暂无主要语言</text>')
-    contributions = f"""<text x="28" y="38" fill="{ink}" font-size="23" font-weight="720">贡献统计</text>
-<text x="28" y="90" fill="{ink}" font-size="39" font-weight="740">{total}</text>
-<text x="202" y="90" fill="{ink}" font-size="39" font-weight="740">{active}</text>
-<text x="28" y="117" fill="{secondary}" font-size="18">可见贡献</text>
-<text x="202" y="117" fill="{secondary}" font-size="18">活跃日</text>
-<text x="28" y="147" fill="{secondary}" font-size="15">近八个完整周 · 最高一周 {top} 次</text>
-"""
+    language_rows = "".join(
+        f'<text x="449" y="{45+21*i}" fill="{secondary}" font-size="16">{escape(name[:18])}</text>'
+        f'<text x="698" y="{45+21*i}" text-anchor="end" fill="{ink}" font-size="17" font-weight="680">{count}</text>'
+        for i, (name, count) in enumerate(top)
+    )
+    language = f"""<path d="M22 147h342" stroke="{line}"/>
+<text x="22" y="171" fill="{secondary}" font-size="14">主要语言</text>
+<text x="104" y="171" fill="{ink}" font-size="14">{escape(summary)}</text>""" if compact else f"""
+<path d="M416 10v121" stroke="{line}"/>
+<text x="449" y="18" fill="{secondary}" font-size="12" letter-spacing="1.2">主要语言</text>
+{language_rows}
+<text x="449" y="{45+21*len(top)}" fill="{secondary}" font-size="12">{'按自有公开仓库计数' if top else '暂无主要语言'}</text>"""
     body = f"""
-<rect x="1" y="1" width="349" height="171" rx="13" fill="{bg}" stroke="{line}"/>
-<rect x="370" y="1" width="349" height="171" rx="13" fill="{bg}" stroke="{line}"/>
-{rank_panel(stats, mode) if stats else contributions}
-<text x="398" y="38" fill="{ink}" font-size="23" font-weight="720">主要语言</text>
-<text x="689" y="38" text-anchor="end" fill="{secondary}" font-size="14">按仓库数</text>
-{''.join(bars)}
+<text x="22" y="18" fill="{secondary}" font-size="12" letter-spacing="1.5">README STATS</text>
+<text x="364" y="18" text-anchor="end" fill="{secondary}" font-size="12">{escape(stats['date']) if stats else ''}</text>
+{panel}
+{language}
 """
-    desc = "，".join(f"{name} {n} 个" for name, n in shares)
-    summary = f"README Stats 分档 {stats['rank']}，快照 {stats['date']}。" if stats else f"近八周可见贡献 {total} 次、{active} 个活跃日。"
-    return svg("GitHub 统计与主要语言", f"{summary}主要语言按公开仓库计数：{desc}。", body, 173)
+    return svg("GitHub 统计与主要语言", f"{rank_summary}主要语言按公开仓库计数：{summary}。", body, 185 if compact else 145, width)
 
 
-def activity_graph(days: dict[date, int], weeks: list[tuple[date, int]], mode: str) -> str:
-    bg, line, ink, secondary, regular, latest, rail = COLORS[mode]
+def activity_graph(days: dict[date, int], weeks: list[tuple[date, int]], mode: str, compact: bool = False) -> str:
+    bg, line, ink, secondary, regular, accent, _ = COLORS[mode]
+    width, height = (386, 234) if compact else (720, 244)
     start, end = weeks[0][0], weeks[-1][0] + timedelta(days=6)
     series = [days[start + timedelta(days=i)] for i in range(56)]
-    peak = max(series)
+    total, active, peak = sum(series), sum(n > 0 for n in series), max(series)
     cap = max(4, ((peak + 3) // 4) * 4)
-    coords = [(52 + 11.52*i, 188 - 107*n/cap) for i, n in enumerate(series)]
-    path = " ".join(f"{x:.2f},{y:.2f}" for x, y in coords)
-    area = f"52,188 {path} {coords[-1][0]:.2f},188"
-    grids = []
+    left, right, top, bottom = 46, width - 30, 105 if compact else 91, height - 36
+    xs = [left + (right-left)*i/55 for i in range(56)]
+    y_at = lambda n: bottom - (bottom-top)*n/cap
+    defs = f"""<defs><linearGradient id="area" x2="0" y2="1">
+<stop stop-color="{regular}" stop-opacity=".27"/><stop offset="1" stop-color="{regular}" stop-opacity=".025"/>
+</linearGradient></defs>"""
+    grid = []
     for i in range(5):
-        y = 188 - 107*i/4
-        grids.append(f'<path d="M52 {y}h634" stroke="{line}" stroke-opacity=".7"/>')
-        grids.append(f'<text x="43" y="{y+5}" text-anchor="end" font-size="14" fill="{secondary}">{cap*i//4}</text>')
+        n = cap*i//4
+        y = y_at(n)
+        grid.append(f'<path d="M{left} {y:g}H{right}" stroke="{line}" stroke-opacity=".80"/>')
+        grid.append(f'<text x="{left-9}" y="{y+4:g}" text-anchor="end" fill="{secondary}" font-size="12">{n}</text>')
     labels = []
-    for i in (0, 14, 28, 42, 55):
-        x, _ = coords[i]
-        date_label = (start + timedelta(days=i)).strftime("%m/%d")
-        labels.append(f'<text x="{x:.2f}" y="220" text-anchor="middle" font-size="15" fill="{secondary}">{date_label}</text>')
-    markers = []
-    for i, ((x, y), num) in enumerate(zip(coords, series)):
-        if num:
-            date_label = (start + timedelta(days=i)).isoformat()
-            markers.append(f'<circle cx="{x:.2f}" cy="{y:.2f}" r="3.1" fill="{latest}"><title>{date_label}：{num} 次</title></circle>')
+    for i in ([0, 28, 55] if compact else [0, 14, 28, 42, 55]):
+        label = (start + timedelta(days=i)).strftime("%m/%d")
+        labels.append(f'<text x="{xs[i]:.2f}" y="{height-15}" text-anchor="middle" fill="{secondary}" font-size="13">{label}</text>')
+    path = " ".join(f"{x:.2f},{y_at(n):.2f}" for x, n in zip(xs, series))
+    points = "".join(f'<circle cx="{x:.2f}" cy="{y_at(n):.2f}" r="{2.3 if compact else 3}" fill="{accent}"><title>{start+timedelta(days=i)}：{n} 次</title></circle>'
+                     for i, (x, n) in enumerate(zip(xs, series)) if n)
     body = f"""
-<defs><linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
-<stop stop-color="{regular}" stop-opacity=".36"/><stop offset="1" stop-color="{regular}" stop-opacity=".03"/>
-</linearGradient></defs>
-<rect x="1" y="1" width="718" height="242" rx="13" fill="{bg}" stroke="{line}"/>
-<text x="28" y="39" fill="{ink}" font-size="23" font-weight="720">每日贡献</text>
-<text x="690" y="39" text-anchor="end" fill="{secondary}" font-size="17">{start:%Y.%m.%d} – {end:%m.%d}</text>
-<text x="28" y="64" fill="{secondary}" font-size="16">八个完整周 · GitHub 主页可见</text>
-{''.join(grids)}
-<polygon points="{area}" fill="url(#area)"/>
-<polyline points="{path}" fill="none" stroke="{latest}" stroke-width="2.6" stroke-linejoin="round"/>
-{''.join(markers)}
+{defs}
+<rect x="1" y="1" width="{width-2}" height="{height-2}" rx="14" fill="{bg}" stroke="{line}"/>
+<text x="22" y="29" fill="{secondary}" font-size="12" letter-spacing="1.35">DAILY ACTIVITY</text>
+<text x="{width-22}" y="29" text-anchor="end" fill="{secondary}" font-size="12">{start:%m/%d} – {end:%m/%d}</text>
+<text x="22" y="68" fill="{ink}" font-size="31" font-weight="745">{total}</text>
+<text x="{32+19*len(str(total))}" y="66" fill="{secondary}" font-size="15">次可见贡献</text>
+<text x="{width-22}" y="66" text-anchor="end" fill="{secondary}" font-size="14">{active} 个活跃日</text>
+{''.join(grid)}
+<polygon points="{left},{bottom} {path} {right},{bottom}" fill="url(#area)"/>
+<polyline points="{path}" fill="none" stroke="{accent}" stroke-width="2.3" stroke-linejoin="round"/>
+{points}
 {''.join(labels)}
 """
-    return svg("每日贡献折线", f"{start} 至 {end} 的 GitHub 主页可见贡献，单日最高 {peak} 次。", body, 244)
+    return svg("每日贡献走势", f"{start} 至 {end} 的八个完整周：{total} 次 GitHub 主页可见贡献、{active} 个活跃日、单日最高 {peak} 次。", body, height, width)
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--calendar", type=Path, help="Optional saved public calendar HTML")
     parser.add_argument("--repositories", type=Path, help="Optional saved GitHub repository JSON")
-    parser.add_argument("--rank-svg", type=Path, help="Optional official GitHub Readme Stats SVG to refresh the rank snapshot")
+    parser.add_argument("--rank-svg", type=Path, help="Optional GitHub Readme Stats SVG to refresh the rank snapshot")
     parser.add_argument("--as-of", type=date.fromisoformat, help="Override UTC date for reproducibility")
     args = parser.parse_args()
     today = args.as_of or datetime.now(timezone.utc).date()
@@ -219,7 +209,7 @@ def main() -> None:
     doc = Calendar()
     doc.feed(source)
     days = doc.counts()
-    weeks, active = summarize(days, today)
+    weeks, _ = summarize(days, today)
     overview = runpy.run_path(str(Path(__file__).with_name("refresh-overview.py")))
     raw = json.loads(args.repositories.read_text(encoding="utf-8")) if args.repositories else overview["load_public_repos"]()
     repos = overview["select"](raw)
@@ -230,7 +220,9 @@ def main() -> None:
         snapshot = json.loads(RANK_FILE.read_text(encoding="utf-8")) if RANK_FILE.exists() else None
     for mode in COLORS:
         (ROOT / "assets" / f"activity-{mode}.svg").write_text(activity_graph(days, weeks, mode), encoding="utf-8")
-        (ROOT / "assets" / f"metrics-{mode}.svg").write_text(metric_cards(weeks, active, repos, snapshot, mode), encoding="utf-8")
+        (ROOT / "assets" / f"activity-compact-{mode}.svg").write_text(activity_graph(days, weeks, mode, compact=True), encoding="utf-8")
+        (ROOT / "assets" / f"metrics-{mode}.svg").write_text(metric_cards(repos, snapshot, mode), encoding="utf-8")
+        (ROOT / "assets" / f"metrics-compact-{mode}.svg").write_text(metric_cards(repos, snapshot, mode, compact=True), encoding="utf-8")
 
 
 if __name__ == "__main__":

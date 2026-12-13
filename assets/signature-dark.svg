@@ -1,13 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="560" height="57" viewBox="0 0 560 57" role="img" aria-labelledby="title">
-<title id="title">Build useful tools. Automate repetitive work. Keep what works.</title><defs><clipPath id="clip0"><rect class="wipe w0" x="131.3" y="0" width="307.4" height="60"/></clipPath><clipPath id="clip1"><rect class="wipe w1" x="84.4" y="0" width="401.3" height="60"/></clipPath><clipPath id="clip2"><rect class="wipe w2" x="154.8" y="0" width="260.4" height="60"/></clipPath></defs>
+<svg xmlns="http://www.w3.org/2000/svg" width="340" height="29" viewBox="0 0 340 29" role="img" aria-labelledby="title">
+<title id="title">Build useful tools. Automate repetitive work. Keep what works.</title><defs><clipPath id="clip0"><rect class="wipe w0" x="1" y="0" width="307.4" height="60"/></clipPath><clipPath id="clip1"><rect class="wipe w1" x="1" y="0" width="401.3" height="60"/></clipPath><clipPath id="clip2"><rect class="wipe w2" x="1" y="0" width="260.4" height="60"/></clipPath></defs>
 <style>
 .line{opacity:0;animation:show 10.8s linear infinite}.l0{opacity:1}
-.wipe{width:32px;animation:write 10.8s infinite}
+.wipe{width:23px;animation:write 10.8s infinite}
 .l0,.w0{animation-delay:0s}.w0{animation-timing-function:steps(19,end), linear;--length:307.4px}.l1,.w1{animation-delay:3.6s}.w1{animation-timing-function:steps(25,end), linear;--length:401.3px}.l2,.w2{animation-delay:7.2s}.w2{animation-timing-function:steps(16,end), linear;--length:260.4px}
 @keyframes show{0%,31%{opacity:1}33.3%,100%{opacity:0}}
-@keyframes write{0%{width:32px}17%,100%{width:var(--length)}}
+@keyframes write{0%{width:23px}17%,100%{width:var(--length)}}
 @media(prefers-reduced-motion:reduce){.line,.wipe{animation:none}.line{opacity:0}.l0{opacity:1}.wipe{width:var(--length)}}
 </style>
-<g fill="#e6eff7" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="26" font-weight="650"><g class="line l0" clip-path="url(#clip0)"><text x="131.3" y="36">Build useful tools.</text></g><g class="line l1" clip-path="url(#clip1)"><text x="84.4" y="36">Automate repetitive work.</text></g><g class="line l2" clip-path="url(#clip2)"><text x="154.8" y="36">Keep what works.</text></g></g>
-<path d="M272 50h16" stroke="#afcee6" stroke-width="2" stroke-linecap="round" opacity=".65"/>
+<g fill="#e6eff7" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="19" font-weight="650"><g class="line l0" clip-path="url(#clip0)"><text x="1" y="21">Build useful tools.</text></g><g class="line l1" clip-path="url(#clip1)"><text x="1" y="21">Automate repetitive work.</text></g><g class="line l2" clip-path="url(#clip2)"><text x="1" y="21">Keep what works.</text></g></g>
 </svg>
