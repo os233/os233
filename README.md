@@ -38,18 +38,26 @@
 
 <br>
 
+<!-- projects:nav:start -->
 <p align="center">
-  <a href="https://github.com/os233/flow-ledger">Flow Ledger</a>&nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="https://github.com/os233/WaterReminder">WaterReminder</a>&nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="https://github.com/os233/ok-pp">ok-pp</a>
+  <a href="https://github.com/os233/flow-ledger">Flow Ledger</a> <sub>12/13</sub>&nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="https://github.com/os233/ok-pp">ok-pp</a> <sub>12/09</sub>&nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="https://github.com/os233/WaterReminder">WaterReminder</a> <sub>10/10</sub>
 </p>
+<!-- projects:nav:end -->
 
 <details>
 <summary>最近在折腾 · 数据说明</summary>
 
-- **Flow Ledger** · [减少搜索和切页的加载开销](https://github.com/os233/flow-ledger/pull/28)。
-- **小工具和笔记** · 整理自动化脚本，记下好用的实现和踩过的坑。
+<!-- projects:recent:start -->
+<ul>
+  <li><strong>Flow Ledger</strong> · <a href="https://github.com/os233/flow-ledger/pull/31">同步 README 和站内的个人版 1.0 状态</a> · <sub>2026-12-13</sub></li>
+  <li><strong>ok-pp</strong> · <a href="https://github.com/os233/ok-pp/releases/tag/v0.1.0">预发布 v0.1.0</a> · <sub>2026-12-09</sub></li>
+  <li><strong>WaterReminder</strong> · <a href="https://github.com/os233/WaterReminder/releases/tag/v0.2.1">发布 v0.2.1</a> · <sub>2026-10-10</sub></li>
+</ul>
+<!-- projects:recent:end -->
 
+项目入口按这三个公开仓库最近的合并 PR 或发布版本排序，每天自动刷新。
 
 语言按公开自有仓库计数，不含 Fork、归档库和本主页库。GitHub 主页可见贡献不等于提交数。贡献走势每天刷新，显示截至昨天的最近 56 天；圆环数据间隔至少七天刷新，来源暂不可用时保留上次数据。图表由 [刷新脚本](./scripts/refresh-activity.py) 生成。
 

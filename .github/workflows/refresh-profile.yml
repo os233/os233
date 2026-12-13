@@ -9,6 +9,9 @@ on:
       - '.github/workflows/refresh-profile.yml'
       - 'scripts/refresh-activity.py'
       - 'scripts/refresh-overview.py'
+      - 'scripts/refresh-projects.py'
+      - 'tests/test_refresh_projects.py'
+      - 'README.md'
       - 'tests/test_refresh_activity.py'
 
 permissions:
@@ -23,6 +26,11 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 -m unittest discover -s tests -v
+      - name: Check the public project sources
+        if: github.event_name == 'pull_request'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/refresh-projects.py --check-live
 
   refresh:
     needs: test
@@ -41,10 +49,18 @@ jobs:
       - name: Refresh public data
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: python3 scripts/refresh-activity.py --refresh-rank
+        run: |
+          if ! python3 scripts/refresh-activity.py --refresh-rank; then
+            git restore -- assets/activity-*.svg assets/metrics-*.svg assets/rank-snapshot.json
+            echo '::warning::Contribution data unavailable; keeping the previous dashboard.'
+          fi
+      - name: Refresh project links and milestones
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/refresh-projects.py
       - name: Publish changed snapshots only
         run: |
-          git add -- assets/activity-*.svg assets/metrics-*.svg assets/rank-snapshot.json
+          git add -- README.md assets/activity-*.svg assets/metrics-*.svg assets/rank-snapshot.json
           if git diff --cached --quiet; then
             echo "No dashboard changes."
             exit 0
