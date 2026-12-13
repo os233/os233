@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="386" height="213" viewBox="0 0 386 213" role="img" aria-labelledby="t d">
+<title id="t">GitHub 统计与主要语言</title><desc id="d">GitHub Readme Stats：B-，快照 2026-12-13。主要语言按公开仓库计数：Python 3   ·   JavaScript 1   ·   Kotlin 1。</desc>
+<g font-family="system-ui, -apple-system, Segoe UI, Noto Sans CJK SC, sans-serif"><g transform="translate(0 6)">
+<text x="22" y="18" fill="#c0c8d8" font-size="12" letter-spacing="1.5">README STATS</text>
+<text x="364" y="18" text-anchor="end" fill="#c0c8d8" font-size="12">2026-12-13</text>
+
+<circle cx="62" cy="86" r="26" fill="none" stroke="#243150" stroke-width="5"/>
+<path d="M62 60a26 26 0 1 1 0 52a26 26 0 1 1 0 -52" fill="none" stroke="#92b2ff" stroke-width="5"
+ stroke-linecap="round" stroke-dasharray="42.17 164"/>
+<text x="62" y="94" text-anchor="middle" fill="#f1f3f8" font-size="23" font-weight="740">B-</text>
+<path d="M117 36v118" stroke="#3b4557"/>
+<text x="149" y="51" font-size="16" fill="#c0c8d8">获星</text><text x="364" y="51" font-size="17" font-weight="680" text-anchor="end" fill="#f1f3f8">7</text><text x="149" y="75" font-size="16" fill="#c0c8d8">近一年提交</text><text x="364" y="75" font-size="17" font-weight="680" text-anchor="end" fill="#f1f3f8">353</text><text x="149" y="99" font-size="16" fill="#c0c8d8">Pull requests</text><text x="364" y="99" font-size="17" font-weight="680" text-anchor="end" fill="#f1f3f8">39</text><text x="149" y="123" font-size="16" fill="#c0c8d8">Issues</text><text x="364" y="123" font-size="17" font-weight="680" text-anchor="end" fill="#f1f3f8">4</text><text x="149" y="147" font-size="16" fill="#c0c8d8">近一年贡献仓库</text><text x="364" y="147" font-size="17" font-weight="680" text-anchor="end" fill="#f1f3f8">4</text>
+
+<path d="M22 168h342" stroke="#3b4557"/>
+<text x="22" y="195" fill="#c0c8d8" font-size="14">主要语言</text>
+<text x="104" y="195" fill="#f1f3f8" font-size="14">Python 3   ·   JavaScript 1   ·   Kotlin 1</text>
+</g></g>
+</svg>
