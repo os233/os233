@@ -2,9 +2,8 @@
 <title id="t">每日贡献走势</title><desc id="d">2026-10-18 至 2026-12-12 的八个完整周：56 次 GitHub 主页可见贡献、9 个活跃日、单日最高 21 次。</desc>
 <g font-family="system-ui, -apple-system, Segoe UI, Noto Sans CJK SC, sans-serif">
 <defs><linearGradient id="area" x2="0" y2="1">
-<stop stop-color="#7297ef" stop-opacity=".27"/><stop offset="1" stop-color="#7297ef" stop-opacity=".025"/>
+<stop stop-color="#7297ef" stop-opacity=".16"/><stop offset="1" stop-color="#7297ef" stop-opacity=".015"/>
 </linearGradient></defs>
-<rect x="1" y="1" width="384" height="244" rx="14" fill="#f7f8fa" stroke="#dfe3eb"/>
 <text x="22" y="29" fill="#485267" font-size="12" letter-spacing="1.35">DAILY ACTIVITY</text>
 <text x="364" y="29" text-anchor="end" fill="#485267" font-size="12">10/18 – 12/12</text>
 <text x="22" y="68" fill="#171a21" font-size="31" font-weight="745">56</text>

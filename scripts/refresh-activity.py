@@ -151,7 +151,8 @@ def metric_cards(repos: list[dict], stats: dict | None, mode: str, compact: bool
 
 
 def activity_graph(days: dict[date, int], weeks: list[tuple[date, int]], mode: str, compact: bool = False) -> str:
-    bg, line, ink, secondary, regular, accent, _ = COLORS[mode]
+    _, line, ink, secondary, regular, accent, _ = COLORS[mode]
+    grid_opacity = ".52" if mode == "dark" else ".80"
     width, height = (386, 246) if compact else (720, 270)
     start, end = weeks[0][0], weeks[-1][0] + timedelta(days=6)
     series = [days[start + timedelta(days=i)] for i in range(56)]
@@ -161,13 +162,13 @@ def activity_graph(days: dict[date, int], weeks: list[tuple[date, int]], mode: s
     xs = [left + (right-left)*i/55 for i in range(56)]
     y_at = lambda n: bottom - (bottom-top)*n/cap
     defs = f"""<defs><linearGradient id="area" x2="0" y2="1">
-<stop stop-color="{regular}" stop-opacity=".27"/><stop offset="1" stop-color="{regular}" stop-opacity=".025"/>
+<stop stop-color="{regular}" stop-opacity=".16"/><stop offset="1" stop-color="{regular}" stop-opacity=".015"/>
 </linearGradient></defs>"""
     grid = []
     for i in range(5):
         n = cap*i//4
         y = y_at(n)
-        grid.append(f'<path d="M{left} {y:g}H{right}" stroke="{line}" stroke-opacity=".80"/>')
+        grid.append(f'<path d="M{left} {y:g}H{right}" stroke="{line}" stroke-opacity="{grid_opacity}"/>')
         grid.append(f'<text x="{left-9}" y="{y+4:g}" text-anchor="end" fill="{secondary}" font-size="12">{n}</text>')
     labels = []
     for i in ([0, 28, 55] if compact else [0, 14, 28, 42, 55]):
@@ -178,7 +179,6 @@ def activity_graph(days: dict[date, int], weeks: list[tuple[date, int]], mode: s
                      for i, (x, n) in enumerate(zip(xs, series)) if n)
     body = f"""
 {defs}
-<rect x="1" y="1" width="{width-2}" height="{height-2}" rx="14" fill="{bg}" stroke="{line}"/>
 <text x="22" y="29" fill="{secondary}" font-size="12" letter-spacing="1.35">DAILY ACTIVITY</text>
 <text x="{width-22}" y="29" text-anchor="end" fill="{secondary}" font-size="12">{start:%m/%d} – {end:%m/%d}</text>
 <text x="22" y="68" fill="{ink}" font-size="31" font-weight="745">{total}</text>
