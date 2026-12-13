@@ -146,7 +146,8 @@ def metric_cards(repos: list[dict], stats: dict | None, mode: str, compact: bool
 {panel}
 {language}
 """
-    return svg("GitHub 统计与主要语言", f"{rank_summary}主要语言按公开仓库计数：{summary}。", body, 185 if compact else 145, width)
+    return svg("GitHub 统计与主要语言", f"{rank_summary}主要语言按公开仓库计数：{summary}。",
+               f'<g transform="translate(0 7)">{body}</g>', 192 if compact else 152, width)
 
 
 def activity_graph(days: dict[date, int], weeks: list[tuple[date, int]], mode: str, compact: bool = False) -> str:

@@ -1,8 +1,7 @@
-<p align="center">
-  <img src="https://github.com/os233.png?size=144" width="72" height="72" alt="">
-</p>
-
-<h1 align="center">os233</h1>
+<h1 align="center">
+  <img src="https://github.com/os233.png?size=144" width="64" height="64" alt=""><br>
+  os233
+</h1>
 
 <p align="center">
   <picture>
@@ -21,10 +20,7 @@
     <source media="(max-width: 560px)" srcset="./assets/activity-compact-light.svg">
     <source media="(prefers-color-scheme: dark)" srcset="./assets/activity-dark.svg">
     <img width="650" alt="近八个完整周的每日贡献走势，按 GitHub 主页可见记录" src="./assets/activity-light.svg">
-  </picture>
-</p>
-
-<p align="center">
+  </picture><br>
   <picture>
     <source media="(max-width: 560px) and (prefers-color-scheme: dark)" srcset="./assets/metrics-compact-dark.svg">
     <source media="(max-width: 560px)" srcset="./assets/metrics-compact-light.svg">

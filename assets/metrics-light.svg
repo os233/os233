@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="145" viewBox="0 0 720 145" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="152" viewBox="0 0 720 152" role="img" aria-labelledby="t d">
 <title id="t">GitHub 统计与主要语言</title><desc id="d">GitHub Readme Stats：B-，快照 2026-12-13。主要语言按公开仓库计数：Python 3   ·   JavaScript 1   ·   Kotlin 1。</desc>
-<g font-family="system-ui, -apple-system, Segoe UI, Noto Sans CJK SC, sans-serif">
+<g font-family="system-ui, -apple-system, Segoe UI, Noto Sans CJK SC, sans-serif"><g transform="translate(0 7)">
 <text x="22" y="18" fill="#485267" font-size="12" letter-spacing="1.5">README STATS</text>
 <text x="364" y="18" text-anchor="end" fill="#485267" font-size="12">2026-12-13</text>
 
@@ -16,5 +16,5 @@
 <text x="449" y="18" fill="#485267" font-size="12" letter-spacing="1.2">主要语言</text>
 <text x="449" y="45" fill="#485267" font-size="16">Python</text><text x="698" y="45" text-anchor="end" fill="#171a21" font-size="17" font-weight="680">3</text><text x="449" y="66" fill="#485267" font-size="16">JavaScript</text><text x="698" y="66" text-anchor="end" fill="#171a21" font-size="17" font-weight="680">1</text><text x="449" y="87" fill="#485267" font-size="16">Kotlin</text><text x="698" y="87" text-anchor="end" fill="#171a21" font-size="17" font-weight="680">1</text>
 <text x="449" y="108" fill="#485267" font-size="12">按自有公开仓库计数</text>
-</g>
+</g></g>
 </svg>
