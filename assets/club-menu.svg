@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="92" viewBox="0 0 840 92" role="img" aria-labelledby="title">
+<title id="title">部室菜单：脚本、小工具、笔记</title>
+<g font-family="system-ui,Segoe UI,sans-serif" font-weight="750">
+ <rect x="1" y="1" width="263" height="90" rx="16" fill="#fff0f7" stroke="#e4aecc" stroke-width="2"/>
+ <rect x="288" y="1" width="263" height="90" rx="16" fill="#eef6ff" stroke="#aac9e8" stroke-width="2"/>
+ <rect x="576" y="1" width="263" height="90" rx="16" fill="#f7f0ff" stroke="#cbb4e8" stroke-width="2"/>
+ <text x="24" y="33" fill="#8c456e" font-size="13" letter-spacing="2">EP. 01</text>
+ <text x="310" y="33" fill="#45698f" font-size="13" letter-spacing="2">EP. 02</text>
+ <text x="598" y="33" fill="#6e508e" font-size="13" letter-spacing="2">EP. 03</text>
+ <text x="24" y="69" fill="#63415c" font-size="25">SCRIPT</text>
+ <text x="310" y="69" fill="#3c5679" font-size="25">TOOLS</text>
+ <text x="598" y="69" fill="#58416e" font-size="25">NOTES</text>
+ <g fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M203 36l-11 10 11 10m16-20 11 10-11 10m-7-22-3 24" stroke="#aa6290"/>
+  <path d="M488 29v34m-17-17h34m-28-11 22 22m0-22-22 22" stroke="#688fb7"/>
+  <path d="M776 29h20a5 5 0 0 1 5 5v29h-26a5 5 0 0 1-5-5V35a6 6 0 0 1 6-6zm1 10h16m-16 9h13m-19 9h30" stroke="#9474ae"/>
+ </g>
+</g>
+</svg>
