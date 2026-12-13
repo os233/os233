@@ -17,9 +17,10 @@ from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 CALENDAR = "https://github.com/users/os233/contributions"
+# Chart tokens mirror Flow Ledger; surrounding chrome is GitHub’s.
 COLORS = {
-    "light": ("#f6f8fa", "#d4dee8", "#25374a", "#465e74", "#80a2bf", "#416c92", "#e1e9f1"),
-    "dark": ("#161e28", "#394a5c", "#e5eef6", "#a9bdd0", "#658ba8", "#aacbe4", "#283848"),
+    "light": ("#f7f8fa", "#dfe3eb", "#171a21", "#485267", "#7297ef", "#2456c6", "#e8eefc"),
+    "dark": ("#181c24", "#3b4557", "#f1f3f8", "#c0c8d8", "#92b2ff", "#92b2ff", "#243150"),
 }
 
 
@@ -110,7 +111,7 @@ def metric_cards(repos: list[dict], stats: dict | None, mode: str, compact: bool
     panel = f'<text x="22" y="65" font-size="16" fill="{secondary}">{rank_summary}</text>'
     if stats:
         rank = escape(stats["rank"])
-        rank_summary = f"非官方分档 {stats['rank']}，快照 {stats['date']}。"
+        rank_summary = f"GitHub Readme Stats：{stats['rank']}，快照 {stats['date']}。"
         arc = float(stats["ring"]) * 2 * math.pi * 26
         labels = [("获星", "stars"), ("近一年提交", "commits"), ("Pull requests", "prs"),
                   ("Issues", "issues"), ("近一年贡献仓库", "contribs")]
@@ -120,11 +121,10 @@ def metric_cards(repos: list[dict], stats: dict | None, mode: str, compact: bool
             rows.append(f'<text x="149" y="{y}" font-size="16" fill="{secondary}">{label}</text>'
                         f'<text x="364" y="{y}" font-size="17" font-weight="680" text-anchor="end" fill="{ink}">{int(stats[key])}</text>')
         panel = f"""
-<circle cx="62" cy="64" r="26" fill="none" stroke="{rail}" stroke-width="5"/>
-<path d="M62 38a26 26 0 1 1 0 52a26 26 0 1 1 0 -52" fill="none" stroke="{accent}" stroke-width="5"
+<circle cx="62" cy="76" r="26" fill="none" stroke="{rail}" stroke-width="5"/>
+<path d="M62 50a26 26 0 1 1 0 52a26 26 0 1 1 0 -52" fill="none" stroke="{accent}" stroke-width="5"
  stroke-linecap="round" stroke-dasharray="{arc:.2f} 164"/>
-<text x="62" y="72" text-anchor="middle" fill="{ink}" font-size="23" font-weight="740">{rank}</text>
-<text x="62" y="115" text-anchor="middle" fill="{secondary}" font-size="12">非官方分档</text>
+<text x="62" y="84" text-anchor="middle" fill="{ink}" font-size="23" font-weight="740">{rank}</text>
 <path d="M117 33v98" stroke="{line}"/>
 {''.join(rows)}
 """

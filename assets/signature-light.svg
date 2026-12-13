@@ -8,5 +8,5 @@
 @keyframes write{0%{width:23px}17%,100%{width:var(--length)}}
 @media(prefers-reduced-motion:reduce){.line,.wipe{animation:none}.line{opacity:0}.l0{opacity:1}.wipe{width:var(--length)}}
 </style>
-<g fill="#23384e" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="19" font-weight="650"><g class="line l0" clip-path="url(#clip0)"><text x="60.2" y="21">Build useful tools.</text></g><g class="line l1" clip-path="url(#clip1)"><text x="25.9" y="21">Automate repetitive work.</text></g><g class="line l2" clip-path="url(#clip2)"><text x="77.4" y="21">Keep what works.</text></g></g>
+<g fill="#171a21" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="19" font-weight="650"><g class="line l0" clip-path="url(#clip0)"><text x="60.2" y="21">Build useful tools.</text></g><g class="line l1" clip-path="url(#clip1)"><text x="25.9" y="21">Automate repetitive work.</text></g><g class="line l2" clip-path="url(#clip2)"><text x="77.4" y="21">Keep what works.</text></g></g>
 </svg>
