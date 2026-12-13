@@ -117,29 +117,29 @@ def metric_cards(repos: list[dict], stats: dict | None, mode: str, compact: bool
                   ("Issues", "issues"), ("近一年贡献仓库", "contribs")]
         rows = []
         for i, (label, key) in enumerate(labels):
-            y = 45 + i*21
+            y = 51 + i*24
             rows.append(f'<text x="149" y="{y}" font-size="16" fill="{secondary}">{label}</text>'
                         f'<text x="364" y="{y}" font-size="17" font-weight="680" text-anchor="end" fill="{ink}">{int(stats[key])}</text>')
         panel = f"""
-<circle cx="62" cy="76" r="26" fill="none" stroke="{rail}" stroke-width="5"/>
-<path d="M62 50a26 26 0 1 1 0 52a26 26 0 1 1 0 -52" fill="none" stroke="{accent}" stroke-width="5"
+<circle cx="62" cy="86" r="26" fill="none" stroke="{rail}" stroke-width="5"/>
+<path d="M62 60a26 26 0 1 1 0 52a26 26 0 1 1 0 -52" fill="none" stroke="{accent}" stroke-width="5"
  stroke-linecap="round" stroke-dasharray="{arc:.2f} 164"/>
-<text x="62" y="84" text-anchor="middle" fill="{ink}" font-size="23" font-weight="740">{rank}</text>
-<path d="M117 33v98" stroke="{line}"/>
+<text x="62" y="94" text-anchor="middle" fill="{ink}" font-size="23" font-weight="740">{rank}</text>
+<path d="M117 36v118" stroke="{line}"/>
 {''.join(rows)}
 """
     language_rows = "".join(
-        f'<text x="449" y="{45+21*i}" fill="{secondary}" font-size="16">{escape(name[:18])}</text>'
-        f'<text x="698" y="{45+21*i}" text-anchor="end" fill="{ink}" font-size="17" font-weight="680">{count}</text>'
+        f'<text x="449" y="{51+24*i}" fill="{secondary}" font-size="16">{escape(name[:18])}</text>'
+        f'<text x="698" y="{51+24*i}" text-anchor="end" fill="{ink}" font-size="17" font-weight="680">{count}</text>'
         for i, (name, count) in enumerate(top)
     )
-    language = f"""<path d="M22 147h342" stroke="{line}"/>
-<text x="22" y="171" fill="{secondary}" font-size="14">主要语言</text>
-<text x="104" y="171" fill="{ink}" font-size="14">{escape(summary)}</text>""" if compact else f"""
-<path d="M416 10v121" stroke="{line}"/>
+    language = f"""<path d="M22 168h342" stroke="{line}"/>
+<text x="22" y="195" fill="{secondary}" font-size="14">主要语言</text>
+<text x="104" y="195" fill="{ink}" font-size="14">{escape(summary)}</text>""" if compact else f"""
+<path d="M416 11v143" stroke="{line}"/>
 <text x="449" y="18" fill="{secondary}" font-size="12" letter-spacing="1.2">主要语言</text>
 {language_rows}
-<text x="449" y="{45+21*len(top)}" fill="{secondary}" font-size="12">{'按自有公开仓库计数' if top else '暂无主要语言'}</text>"""
+<text x="449" y="{51+24*len(top)}" fill="{secondary}" font-size="12">{'按自有公开仓库计数' if top else '暂无主要语言'}</text>"""
     body = f"""
 <text x="22" y="18" fill="{secondary}" font-size="12" letter-spacing="1.5">README STATS</text>
 <text x="364" y="18" text-anchor="end" fill="{secondary}" font-size="12">{escape(stats['date']) if stats else ''}</text>
@@ -147,17 +147,17 @@ def metric_cards(repos: list[dict], stats: dict | None, mode: str, compact: bool
 {language}
 """
     return svg("GitHub 统计与主要语言", f"{rank_summary}主要语言按公开仓库计数：{summary}。",
-               f'<g transform="translate(0 7)">{body}</g>', 192 if compact else 152, width)
+               f'<g transform="translate(0 6)">{body}</g>', 213 if compact else 172, width)
 
 
 def activity_graph(days: dict[date, int], weeks: list[tuple[date, int]], mode: str, compact: bool = False) -> str:
     bg, line, ink, secondary, regular, accent, _ = COLORS[mode]
-    width, height = (386, 234) if compact else (720, 244)
+    width, height = (386, 246) if compact else (720, 270)
     start, end = weeks[0][0], weeks[-1][0] + timedelta(days=6)
     series = [days[start + timedelta(days=i)] for i in range(56)]
     total, active, peak = sum(series), sum(n > 0 for n in series), max(series)
     cap = max(4, ((peak + 3) // 4) * 4)
-    left, right, top, bottom = 46, width - 30, 105 if compact else 91, height - 36
+    left, right, top, bottom = 46, width - 30, 107 if compact else 96, height - 43
     xs = [left + (right-left)*i/55 for i in range(56)]
     y_at = lambda n: bottom - (bottom-top)*n/cap
     defs = f"""<defs><linearGradient id="area" x2="0" y2="1">
@@ -172,7 +172,7 @@ def activity_graph(days: dict[date, int], weeks: list[tuple[date, int]], mode: s
     labels = []
     for i in ([0, 28, 55] if compact else [0, 14, 28, 42, 55]):
         label = (start + timedelta(days=i)).strftime("%m/%d")
-        labels.append(f'<text x="{xs[i]:.2f}" y="{height-15}" text-anchor="middle" fill="{secondary}" font-size="13">{label}</text>')
+        labels.append(f'<text x="{xs[i]:.2f}" y="{height-18}" text-anchor="middle" fill="{secondary}" font-size="13">{label}</text>')
     path = " ".join(f"{x:.2f},{y_at(n):.2f}" for x, n in zip(xs, series))
     points = "".join(f'<circle cx="{x:.2f}" cy="{y_at(n):.2f}" r="{2.3 if compact else 3}" fill="{accent}"><title>{start+timedelta(days=i)}：{n} 次</title></circle>'
                      for i, (x, n) in enumerate(zip(xs, series)) if n)
