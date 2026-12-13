@@ -22,7 +22,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/metrics-dark.svg">
-  <img alt="并排两张统计卡：近八个完整周的贡献、活跃日及公开自有仓库的主要语言" src="./assets/metrics-light.svg">
+  <img alt="并排两张统计卡：GitHub Readme Stats 环形分档及公开自有仓库的主要语言" src="./assets/metrics-light.svg">
 </picture>
 
 <picture>
@@ -30,7 +30,7 @@
   <img alt="最近八个完整周的每日贡献折线图，按 GitHub 主页可见记录" src="./assets/activity-light.svg">
 </picture>
 
-<sub>贡献按 GitHub 主页可见日历统计，不等于提交数。语言按公开仓库的主要语言计数，不含 Fork、归档库及本主页库。图表标有快照日期。</sub>
+<sub>圆环是 <a href="https://github.com/anuraghazra/github-readme-stats">GitHub Readme Stats</a> 的非官方分档（<a href="./assets/rank-snapshot.json">快照与口径</a>）。下方折线按 GitHub 主页可见贡献统计，不等于提交数。语言按公开仓库计数，不含 Fork、归档库及本主页库。</sub>
 
 ## 技术方向
 
