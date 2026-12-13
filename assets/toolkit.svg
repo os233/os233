@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="76" viewBox="0 0 840 76" role="img" aria-labelledby="title">
+<title id="title">Python / Android / Web</title>
+<g font-family="ui-monospace,Consolas,monospace" font-size="18" font-weight="700">
+ <rect x="1" y="1" width="268" height="74" rx="14" fill="#131b39" stroke="#6d8cff" stroke-width="2"/>
+ <rect x="286" y="1" width="268" height="74" rx="14" fill="#201633" stroke="#ae82ff" stroke-width="2"/>
+ <rect x="571" y="1" width="268" height="74" rx="14" fill="#102932" stroke="#63d9d5" stroke-width="2"/>
+ <text x="22" y="31" fill="#a5b8ff" font-size="12" letter-spacing="2">01 / SCRIPT</text>
+ <text x="22" y="55" fill="#f5f7ff">PYTHON</text>
+ <text x="307" y="31" fill="#d9baff" font-size="12" letter-spacing="2">02 / MOBILE</text>
+ <text x="307" y="55" fill="#f9f1ff">ANDROID</text>
+ <text x="592" y="31" fill="#83ece4" font-size="12" letter-spacing="2">03 / BROWSER</text>
+ <text x="592" y="55" fill="#efffff">WEB</text>
+ <path d="m214 31-12 9 12 9m23-18 12 9-12 9M507 32v18m-16-9h32m-32 0h32M785 41h30m-15-15v30" fill="none" stroke="#bac7f9" stroke-width="2" stroke-linecap="round"/>
+</g>
+</svg>
