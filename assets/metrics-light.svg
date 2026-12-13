@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="173" viewBox="0 0 720 173" role="img" aria-labelledby="t d">
+<title id="t">贡献统计与主要语言</title><desc id="d">近八周可见贡献 56 次、9 个活跃日；主要语言按公开仓库计数：Python 3 个，JavaScript 1 个，Kotlin 1 个。</desc>
+<g font-family="system-ui, -apple-system, Segoe UI, Noto Sans CJK SC, sans-serif">
+<rect x="1" y="1" width="349" height="171" rx="13" fill="#f6f8fa" stroke="#d4dee8"/>
+<rect x="370" y="1" width="349" height="171" rx="13" fill="#f6f8fa" stroke="#d4dee8"/>
+<text x="28" y="38" fill="#25374a" font-size="23" font-weight="720">贡献统计</text>
+<text x="398" y="38" fill="#25374a" font-size="23" font-weight="720">主要语言</text>
+<text x="28" y="90" fill="#25374a" font-size="39" font-weight="740">56</text>
+<text x="202" y="90" fill="#25374a" font-size="39" font-weight="740">9</text>
+<text x="28" y="117" fill="#465e74" font-size="18">可见贡献</text>
+<text x="202" y="117" fill="#465e74" font-size="18">活跃日</text>
+<text x="28" y="147" fill="#465e74" font-size="15">近八个完整周 · 最高一周 45 次</text>
+<text x="689" y="38" text-anchor="end" fill="#465e74" font-size="14">按仓库数</text>
+<text x="398" y="74" font-size="18" fill="#465e74">Python</text><rect x="533" y="63" width="129" height="7" rx="3.5" fill="#e1e9f1"/><rect x="533" y="63" width="129.0" height="7" rx="3.5" fill="#80a2bf"/><text x="689" y="74" text-anchor="end" font-size="18" fill="#25374a">3</text><text x="398" y="107" font-size="18" fill="#465e74">JavaScript</text><rect x="533" y="96" width="129" height="7" rx="3.5" fill="#e1e9f1"/><rect x="533" y="96" width="43.0" height="7" rx="3.5" fill="#80a2bf"/><text x="689" y="107" text-anchor="end" font-size="18" fill="#25374a">1</text><text x="398" y="140" font-size="18" fill="#465e74">Kotlin</text><rect x="533" y="129" width="129" height="7" rx="3.5" fill="#e1e9f1"/><rect x="533" y="129" width="43.0" height="7" rx="3.5" fill="#80a2bf"/><text x="689" y="140" text-anchor="end" font-size="18" fill="#25374a">1</text>
+</g>
+</svg>
