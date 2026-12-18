@@ -61,13 +61,13 @@ class ProfileActivity(unittest.TestCase):
             self.assertEqual(rank.read_text(), "last rank")
 
     def test_fresh_rank_does_not_contact_service(self):
-        recent = {**SNAPSHOT, "date": (TODAY-timedelta(days=6)).isoformat()}
+        recent = {**SNAPSHOT, "date": TODAY.isoformat()}
         with patch.object(activity, "download_rank") as download:
             self.assertIs(activity.refresh_rank(recent, TODAY), recent)
         download.assert_not_called()
 
-    def test_rank_refreshes_when_seven_days_old(self):
-        due = {**SNAPSHOT, "date": (TODAY-timedelta(days=7)).isoformat()}
+    def test_rank_refreshes_the_next_day(self):
+        due = {**SNAPSHOT, "date": (TODAY - timedelta(days=1)).isoformat()}
         with patch.object(activity, "download_rank", return_value=io.BytesIO(RANK_SVG)):
             result = activity.refresh_rank(due, TODAY)
         self.assertEqual(result["rank"], "B")
@@ -80,3 +80,21 @@ class ProfileActivity(unittest.TestCase):
         for body in (b"{broken}", b"<svg><title>rate limit</title></svg>", RANK_SVG.replace(b"os233", b"another")):
             with patch.object(activity, "download_rank", return_value=io.BytesIO(body)):
                 self.assertIs(activity.refresh_rank(SNAPSHOT, TODAY), SNAPSHOT)
+
+    def test_language_shares_include_languages_outside_top_three(self):
+        repos = [{"language": lang} for lang in ("Python", "Python", "Go", "C", "Rust", None)]
+        for compact in (False, True):
+            svg = activity.metric_cards(repos, None, "light", compact)
+            self.assertIn("5 个仓库", svg)
+            self.assertIn(">40%</text>", svg)
+            self.assertEqual(svg.count(">20%</text>"), 2)
+            self.assertNotIn("Rust", svg)
+            empty = activity.metric_cards([], None, "dark", compact)
+            self.assertIn("0 个仓库", empty)
+
+    def test_peak_uses_only_completed_days(self):
+        self.days[TODAY - timedelta(days=1)] = 12
+        weeks, _ = activity.summarize(self.days, TODAY)
+        graph = activity.activity_graph(self.days, weeks, "dark", compact=True)
+        self.assertIn("单日最高 12 次", graph)
+        self.assertEqual(graph.count("<circle "), 1)

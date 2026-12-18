@@ -111,16 +111,28 @@ def latest(repo: str, feeds: dict) -> Milestone | None:
     return max(events, key=lambda e: (e.date, e.url), default=None)
 
 
+LANGUAGES = {"flow-ledger": "JavaScript", "ok-pp": "Python", "WaterReminder": "Kotlin"}
+CAPTIONS = {
+    "flow-ledger": "Markdown 笔记与数字花园",
+    "ok-pp": "星布谷地 Windows 自动化工具",
+    "WaterReminder": "Android 喝水提醒",
+}
+
+
 def render(feeds: dict) -> tuple[str, str]:
     results = {name: latest(name, feeds[name]) for name in PROJECTS}
     items = sorted((event for event in results.values() if event), key=lambda e: (e.date, e.repo), reverse=True)
     order = [event.repo for event in items] + [name for name in PROJECTS if results[name] is None]
     links = []
     for repo in order:
-        link = f'<a href="https://github.com/os233/{repo}">{PROJECTS[repo]}</a>'
+        link = f'<img src="./assets/icons/{repo}.svg" width="18" alt="">&nbsp;'
+        link += f'<strong><a href="https://github.com/os233/{repo}">{PROJECTS[repo]}</a></strong>'
         if results[repo]:
             link += f' <sub>{results[repo].date:%m/%d}</sub>'
-        links.append(link)
+        release = latest(repo, {"pulls": [], "releases": feeds[repo]["releases"]})
+        if release:
+            link += f' <sub><a href="{escape(release.url)}">{escape(release.title)}</a></sub>'
+        links.append(f'{link}<br>\n  <sub>{LANGUAGES[repo]} · {CAPTIONS[repo]}</sub>')
     lines = []
     for event in items:
         title = event.title if len(event.title) <= 76 else event.title[:75] + "…"
@@ -129,7 +141,7 @@ def render(feeds: dict) -> tuple[str, str]:
             f'{escape(title)}</a> · <sub>{event.date:%Y-%m-%d}</sub></li>'
         )
     update = "<ul>\n" + "\n".join(lines) + "\n</ul>" if lines else "暂无已合并 PR 或已发布版本。"
-    nav = '<p align="center">\n  ' + "&nbsp;&nbsp;·&nbsp;&nbsp;\n  ".join(links) + "\n</p>"
+    nav = '<p align="center">\n  ' + "</p>\n<p align=\"center\">\n  ".join(links) + "\n</p>"
     return nav, update
 
 
