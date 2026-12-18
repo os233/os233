@@ -3,7 +3,6 @@ name: Refresh profile dashboard
 on:
   schedule:
     - cron: '0 21 * * *' # 05:00 the next day in UTC+8
-    - cron: '17 21 * * *' # 05:17 fallback if the 05:00 refresh did not publish
   workflow_dispatch:
   pull_request:
     paths:
