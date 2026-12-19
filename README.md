@@ -50,14 +50,14 @@
 
 <!-- projects:nav:start -->
 <p align="center">
+  <img src="./assets/icons/WaterReminder.svg" width="18" alt="">&nbsp;<strong><a href="https://github.com/os233/WaterReminder">WaterReminder</a></strong> <sub>12/19</sub> <sub><a href="https://github.com/os233/WaterReminder/releases/tag/v0.3.0">发布 v0.3.0</a></sub><br>
+  <sub>Kotlin · Android 喝水提醒</sub></p>
+<p align="center">
   <img src="./assets/icons/flow-ledger.svg" width="18" alt="">&nbsp;<strong><a href="https://github.com/os233/flow-ledger">Flow Ledger</a></strong> <sub>12/13</sub><br>
   <sub>JavaScript · Markdown 笔记与数字花园</sub></p>
 <p align="center">
   <img src="./assets/icons/ok-pp.svg" width="18" alt="">&nbsp;<strong><a href="https://github.com/os233/ok-pp">ok-pp</a></strong> <sub>12/09</sub> <sub><a href="https://github.com/os233/ok-pp/releases/tag/v0.1.0">预发布 v0.1.0</a></sub><br>
-  <sub>Python · 星布谷地 Windows 自动化工具</sub></p>
-<p align="center">
-  <img src="./assets/icons/WaterReminder.svg" width="18" alt="">&nbsp;<strong><a href="https://github.com/os233/WaterReminder">WaterReminder</a></strong> <sub>10/10</sub> <sub><a href="https://github.com/os233/WaterReminder/releases/tag/v0.2.1">发布 v0.2.1</a></sub><br>
-  <sub>Kotlin · Android 喝水提醒</sub>
+  <sub>Python · 星布谷地 Windows 自动化工具</sub>
 </p>
 <!-- projects:nav:end -->
 
@@ -66,9 +66,9 @@
 
 <!-- projects:recent:start -->
 <ul>
+  <li><strong>WaterReminder</strong> · <a href="https://github.com/os233/WaterReminder/releases/tag/v0.3.0">发布 v0.3.0</a> · <sub>2026-12-19</sub></li>
   <li><strong>Flow Ledger</strong> · <a href="https://github.com/os233/flow-ledger/pull/31">同步 README 和站内的个人版 1.0 状态</a> · <sub>2026-12-13</sub></li>
   <li><strong>ok-pp</strong> · <a href="https://github.com/os233/ok-pp/releases/tag/v0.1.0">预发布 v0.1.0</a> · <sub>2026-12-09</sub></li>
-  <li><strong>WaterReminder</strong> · <a href="https://github.com/os233/WaterReminder/releases/tag/v0.2.1">发布 v0.2.1</a> · <sub>2026-10-10</sub></li>
 </ul>
 <!-- projects:recent:end -->
 
