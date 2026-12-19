@@ -46,41 +46,7 @@ jobs:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
           ref: ${{ github.event.repository.default_branch }}
-      - name: Check whether today's dashboard is already published
-        id: freshness
-        env:
-          EVENT_NAME: ${{ github.event_name }}
-        run: |
-          python3 - <<'PY'
-          import os
-          import re
-          import xml.etree.ElementTree as ET
-          from datetime import datetime, timedelta, timezone
-          from pathlib import Path
-
-          yesterday = (datetime.now(timezone(timedelta(hours=8))).date() - timedelta(days=1)).isoformat()
-          period = re.compile(r"^\d{4}-\d{2}-\d{2} 至 " + re.escape(yesterday) + r" 的最近 56 天")
-
-          def is_current(path):
-              try:
-                  desc = ET.parse(path).getroot().findtext("{*}desc", default="")
-                  return bool(period.match(desc))
-              except (OSError, ET.ParseError):
-                  return False
-
-          charts = (
-              Path("assets") / f"activity{layout}-{theme}.svg"
-              for layout in ("", "-compact")
-              for theme in ("light", "dark")
-          )
-          current = os.environ["EVENT_NAME"] == "schedule" and all(map(is_current, charts))
-          if current:
-              print(f"Dashboard already published through {yesterday}; skipping duplicate refresh.")
-          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
-              print(f"refresh_needed={'false' if current else 'true'}", file=out)
-          PY
       - name: Refresh public data
-        if: steps.freshness.outputs.refresh_needed == 'true'
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
@@ -89,12 +55,10 @@ jobs:
             echo '::warning::Contribution data unavailable; keeping the previous dashboard.'
           fi
       - name: Refresh project links and milestones
-        if: steps.freshness.outputs.refresh_needed == 'true'
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: python3 scripts/refresh-projects.py
       - name: Publish changed snapshots only
-        if: steps.freshness.outputs.refresh_needed == 'true'
         run: |
           git add -- README.md assets/activity-*.svg assets/metrics-*.svg assets/rank-snapshot.json
           if git diff --cached --quiet; then
