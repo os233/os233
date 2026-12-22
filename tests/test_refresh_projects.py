@@ -157,6 +157,43 @@ class ProjectUpdates(unittest.TestCase):
             feeds = projects.read_public()
         self.assertIn("创建仓库", projects.render(feeds)[1])
 
+    def test_bot_history_pages_find_latest_human_commit(self):
+        row = metadata("busy", created_at="2026-01-01T00:00:00Z")
+        bots = [commit("a", "automated cache", "2026-12-22T00:00:00Z",
+                       "github-actions[bot]")] * 100
+        human = commit("b", "real improvement", "2026-12-20T00:00:00Z")
+        with patch.object(projects, "api", side_effect=[[row], [], [], bots, [human]]) as api:
+            feeds = projects.read_public()
+        self.assertIn("&page=2", api.call_args_list[-1].args[0])
+        nav, recent = projects.render(feeds)
+        self.assertIn("real improvement", recent)
+        self.assertIn("2026-12-20", recent)
+        self.assertNotIn("automated cache", recent)
+        self.assertNotIn("创建仓库", recent)
+
+    def test_all_bot_nonempty_history_is_not_empty_repository(self):
+        row = metadata("only-bots", created_at="2026-01-01T00:00:00Z")
+        bots = [commit("a", "automated cache", "2026-12-22T00:00:00Z",
+                       "github-actions[bot]")]
+        with patch.object(projects, "api", side_effect=[[row], [], [], bots]):
+            feeds = projects.read_public()
+        nav, recent = projects.render(feeds)
+        self.assertIn("only-bots", nav)
+        self.assertNotIn("创建仓库", recent)
+        self.assertNotIn("2026-01-01", recent)
+
+    def test_history_scan_limit_preserves_existing_snapshot(self):
+        row = metadata("busy", created_at="2026-01-01T00:00:00Z")
+        bots = [commit("a", "automated cache", "2026-12-22T00:00:00Z",
+                       "github-actions[bot]")] * 100
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "README.md"
+            path.write_text(EXAMPLE, encoding="utf-8")
+            with patch.object(projects, "api", side_effect=[[row], [], []] + [bots] * 5):
+                with self.assertRaises(ValueError):
+                    projects.update(path, projects.read_public)
+            self.assertEqual(EXAMPLE, path.read_text(encoding="utf-8"))
+
     def test_transient_network_request_retries_once(self):
         from unittest.mock import MagicMock
         response = MagicMock()

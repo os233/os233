@@ -21,8 +21,10 @@ OWNER = "os233"
 DISPLAY_NAMES = {"flow-ledger": "Flow Ledger"}
 FEATURED_LIMIT = 6
 RECENT_LIMIT = 8
-# Bound cross-repository API usage (3 requests per candidate).
+# Bound cross-repository API usage; most candidates need one commit page.
 CANDIDATE_LIMIT = 12
+COMMIT_PAGE_SIZE = 100
+MAX_COMMIT_PAGES = 5
 REPO_NAME = re.compile(r"[A-Za-z0-9_.-]+")
 TZ = timezone(timedelta(hours=8))
 
@@ -111,15 +113,7 @@ def read_public() -> dict:
             "pulls": api(f"{base}/pulls?state=closed&sort=updated&direction=desc&per_page=40"),
             "releases": api(f"{base}/releases?per_page=20"),
         }
-        try:
-            feeds[repo]["commits"] = api(
-                f"{base}/commits?sha={quote(metadata['default_branch'], safe='')}&per_page=20"
-            )
-        except HTTPError as error:
-            # GitHub returns 409 when a newly created repository is empty.
-            if error.code != 409:
-                raise
-            feeds[repo]["commits"] = []
+        feeds[repo]["commits"] = read_commits(base, metadata["default_branch"])
         if any(not isinstance(feeds[repo][key], list)
                or any(not isinstance(row, dict) for row in feeds[repo][key])
                for key in ("pulls", "releases", "commits")):
@@ -141,6 +135,38 @@ def bot(user: dict | None) -> bool:
     email = str(user.get("email", "")).casefold()
     return (user.get("type") == "Bot" or login.endswith("[bot]") or name.endswith("[bot]")
             or "[bot]@" in email or email == "actions@github.com")
+
+
+def is_bot_commit(row: dict) -> bool:
+    commit = row["commit"]
+    return any(bot(user) for user in (
+        row.get("author"), row.get("committer"),
+        commit["author"], commit.get("committer"),
+    ))
+
+
+def read_commits(base: str, branch: str) -> list[dict]:
+    """Find recent non-bot activity without treating a truncated history as empty."""
+    history = []
+    for page in range(1, MAX_COMMIT_PAGES + 1):
+        try:
+            batch = api(
+                f"{base}/commits?sha={quote(branch, safe='')}"
+                f"&per_page={COMMIT_PAGE_SIZE}&page={page}"
+            )
+        except HTTPError as error:
+            # An empty repository has no first page; later conflicts are failures.
+            if page == 1 and error.code == 409:
+                return []
+            raise
+        if not isinstance(batch, list) or any(not isinstance(row, dict) for row in batch):
+            raise ValueError("GitHub did not return a commit list")
+        history.extend(batch)
+        if len(batch) < COMMIT_PAGE_SIZE or any(not is_bot_commit(row) for row in batch):
+            return history
+    # A bot-only bounded prefix proves neither an empty repo nor no human activity.
+    # Fail closed so update() cannot overwrite the last known-good README.
+    raise ValueError(f"Commit history scan limit reached for {base}")
 
 
 def latest(repo: str, feeds: dict) -> Milestone | None:
@@ -168,9 +194,7 @@ def latest(repo: str, feeds: dict) -> Milestone | None:
         events.append(Milestone(repo, f"{verb} {tag}", f"{home}/releases/tag/{quote(tag, safe='')}", event_date(row["published_at"])))
     for row in feeds.get("commits", []):
         commit = row["commit"]
-        author = commit["author"]
-        if any(bot(user) for user in (row.get("author"), row.get("committer"),
-                                     author, commit.get("committer"))):
+        if is_bot_commit(row):
             continue
         sha = row["sha"]
         if not isinstance(sha, str) or not re.fullmatch(r"[0-9a-f]{40}", sha):
@@ -180,7 +204,7 @@ def latest(repo: str, feeds: dict) -> Milestone | None:
         # Prefer a PR/release when the timestamps are equal.
         date = event_date(commit["committer"]["date"])
         events.append(Milestone(repo, title or "更新代码", f"{home}/commit/{sha}", date))
-    if not events and feeds.get("metadata", {}).get("created_at"):
+    if not events and not feeds.get("commits") and feeds.get("metadata", {}).get("created_at"):
         events.append(Milestone(repo, "创建仓库", home, event_date(feeds["metadata"]["created_at"])))
     return max(events, key=lambda e: (e.date, "/commit/" not in e.url, e.url), default=None)
 
