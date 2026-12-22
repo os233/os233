@@ -4,6 +4,13 @@ on:
   schedule:
     - cron: '0 21 * * *' # 05:00 the next day in UTC+8
   workflow_dispatch:
+  # Validate and publish immediately after generator changes, not after bot snapshots.
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/refresh-profile.yml'
+      - 'scripts/refresh-projects.py'
+      - 'tests/test_refresh_projects.py'
   pull_request:
     paths:
       - '.github/workflows/refresh-profile.yml'

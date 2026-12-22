@@ -3,6 +3,7 @@ import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+from urllib.error import HTTPError, URLError
 from unittest.mock import patch
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "refresh-projects.py"
@@ -27,8 +28,16 @@ Privacy note.
 """
 
 
-def fixture():
+def metadata(name, **kwargs):
     return {
+        "name": name, "full_name": f"os233/{name}", "private": False,
+        "fork": False, "archived": False, "default_branch": "main",
+        "language": "Python", "description": "Example", **kwargs,
+    }
+
+
+def fixture():
+    feeds = {
         "flow-ledger": {
             "pulls": [
                 {"number": 9, "title": "chore: automation", "merged_at": "2026-12-13T23:00:00Z",
@@ -46,6 +55,17 @@ def fixture():
         "ok-pp": {"pulls": [], "releases": [
             {"tag_name": "preview/v0.1", "published_at": "2026-12-13T20:00:00Z", "prerelease": True},
         ]},
+    }
+    for name, feed in feeds.items():
+        feed["metadata"] = metadata(name)
+        feed["commits"] = []
+    return feeds
+
+
+def commit(sha, title, date, login="os233"):
+    return {
+        "sha": sha * 40, "author": {"login": login}, "committer": None,
+        "commit": {"message": title, "author": {"date": date}, "committer": {"date": date}},
     }
 
 
@@ -86,11 +106,74 @@ class ProjectUpdates(unittest.TestCase):
             self.assertFalse(projects.update(path, fixture))
             self.assertEqual(path.read_text(encoding="utf-8"), new)
 
-    def test_no_activity_is_requested_if_project_is_not_public(self):
-        with patch.object(projects, "api", return_value={"full_name": "os233/flow-ledger", "private": True}) as api:
-            with self.assertRaisesRegex(ValueError, "not a verified public repository"):
-                projects.read_public()
-            api.assert_called_once_with("flow-ledger")
+    def test_new_repos_and_meaningful_updates(self):
+        feed = fixture()
+        feed["new-project"] = {
+            "metadata": metadata("new-project", language="TypeScript",
+                                 description="New <project> & notes", created_at="2026-12-10T00:00:00Z"),
+            "pulls": [], "releases": [],
+            "commits": [commit("a", "bot cache update", "2026-12-15T00:00:00Z", "github-actions[bot]"),
+                        commit("b", "New feature", "2026-12-14T00:00:00Z")],
+        }
+        nav, recent = projects.render(feed)
+        self.assertLess(nav.index("new-project"), nav.index("ok-pp"))
+        self.assertIn("TypeScript · New &lt;project&gt; &amp; notes", nav)
+        self.assertNotIn("assets/icons/new-project.svg", nav)
+        self.assertIn("New feature", recent)
+        self.assertNotIn("bot cache update", recent)
+        self.assertIn("/commit/" + "b" * 40, recent)
+
+    def test_discovery_excludes_private_forks_archived_self_and_wrong_owner(self):
+        rows = [metadata("os233"), metadata("private", private=True),
+                metadata("fork", fork=True), metadata("archived", archived=True),
+                metadata("foreign", full_name="other/foreign"), metadata("new")]
+        with patch.object(projects, "api", side_effect=[rows, [], [], []]) as api:
+            feeds = projects.read_public()
+            self.assertEqual(list(feeds), ["new"])
+            self.assertEqual(api.call_count, 4)
+            self.assertTrue(all("repos/os233/new/" in call.args[0] for call in api.call_args_list[1:]))
+
+    def test_pagination_new_empty_repository_and_limits(self):
+        ignored = [metadata(f"fork-{i}", fork=True) for i in range(100)]
+        new = metadata("just-created", created_at="2026-12-22T00:00:00Z")
+        with patch.object(projects, "api", side_effect=[ignored, [new], [], [], []]) as api:
+            feeds = projects.read_public()
+            self.assertIn("page=2", api.call_args_list[1].args[0])
+        nav, recent = projects.render(feeds)
+        self.assertIn("just-created", nav)
+        self.assertIn("创建仓库", recent)
+        feed = {f"repo-{i}": {"metadata": metadata(f"repo-{i}", created_at="2026-12-22T00:00:00Z"),
+                "pulls": [], "releases": [], "commits": []} for i in range(20)}
+        nav, recent = projects.render(feed)
+        self.assertEqual(nav.count("<strong>"), projects.FEATURED_LIMIT)
+        self.assertEqual(recent.count("<li>"), projects.RECENT_LIMIT)
+        self.assertEqual(len(projects.public_candidates([x["metadata"] for x in feed.values()])),
+                         projects.CANDIDATE_LIMIT)
+
+    def test_empty_repo_conflict_is_creation_not_failure(self):
+        row = metadata("empty", created_at="2026-12-22T00:00:00Z")
+        empty = HTTPError("https://api.github.com", 409, "Conflict", {}, None)
+        with patch.object(projects, "api", side_effect=[[row], [], [], empty]):
+            feeds = projects.read_public()
+        self.assertIn("创建仓库", projects.render(feeds)[1])
+
+    def test_transient_network_request_retries_once(self):
+        from unittest.mock import MagicMock
+        response = MagicMock()
+        response.__enter__.return_value.read.return_value = b"[]"
+        with patch.dict("os.environ", {}, clear=True):
+            with patch.object(projects.OPENER, "open", side_effect=[URLError("timeout"), response]) as op:
+                self.assertEqual(projects.api("users/os233/repos"), [])
+                self.assertEqual(op.call_count, 2)
+
+    def test_offline_private_repository_never_rendered(self):
+        feed = fixture()
+        feed["private"] = {"metadata": metadata("private", private=True),
+                           "commits": [commit("a", "secret", "2026-12-22T00:00:00Z")],
+                           "pulls": [], "releases": []}
+        nav, recent = projects.render(feed)
+        self.assertNotIn("private", nav)
+        self.assertNotIn("secret", recent)
 
     def test_failed_source_and_broken_markers_leave_readme_unchanged(self):
         with TemporaryDirectory() as directory:
