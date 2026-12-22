@@ -50,15 +50,25 @@
 
 <!-- projects:nav:start -->
 <p align="center">
-  <img src="./assets/icons/flow-ledger.svg" width="18" alt="">&nbsp;<strong><a href="https://github.com/os233/flow-ledger">Flow Ledger</a></strong> <sub>12/19</sub><br>
-  <sub>JavaScript · Markdown 笔记与数字花园</sub></p>
+  <strong><a href="https://github.com/os233/ok-use-ok-mcp-orchestration">ok-use-ok-mcp-orchestration</a></strong> <sub>12/22</sub><br>
+  <sub>Python</sub></p>
+<p align="center">
+  <strong><a href="https://github.com/os233/ok-nte-rotation-skills">ok-nte-rotation-skills</a></strong> <sub>12/22</sub><br>
+  <sub>Python · External rotation authoring and Trackless Realm benchmark skills for ok-nte</sub></p>
 <p align="center">
   <img src="./assets/icons/WaterReminder.svg" width="18" alt="">&nbsp;<strong><a href="https://github.com/os233/WaterReminder">WaterReminder</a></strong> <sub>12/19</sub> <sub><a href="https://github.com/os233/WaterReminder/releases/tag/v0.3.1">发布 v0.3.1</a></sub><br>
   <sub>Kotlin · Android 喝水提醒</sub></p>
 <p align="center">
+  <img src="./assets/icons/flow-ledger.svg" width="18" alt="">&nbsp;<strong><a href="https://github.com/os233/flow-ledger">Flow Ledger</a></strong> <sub>12/19</sub><br>
+  <sub>JavaScript · Markdown 笔记与数字花园</sub></p>
+<p align="center">
+  <strong><a href="https://github.com/os233/kanso-ai-kanban">kanso-ai-kanban</a></strong> <sub>12/17</sub><br>
+  <sub>TypeScript · Kanso - AI-native kanban &amp; docs workspace (Next.js + SQLite)</sub></p>
+<p align="center">
   <img src="./assets/icons/ok-pp.svg" width="18" alt="">&nbsp;<strong><a href="https://github.com/os233/ok-pp">ok-pp</a></strong> <sub>12/09</sub> <sub><a href="https://github.com/os233/ok-pp/releases/tag/v0.1.0">预发布 v0.1.0</a></sub><br>
   <sub>Python · 星布谷地 Windows 自动化工具</sub>
 </p>
+<p align="center"><sub><a href="https://github.com/os233?tab=repositories">全部公开仓库 ↗</a></sub></p>
 <!-- projects:nav:end -->
 
 <details>
@@ -66,9 +76,14 @@
 
 <!-- projects:recent:start -->
 <ul>
-  <li><strong>Flow Ledger</strong> · <a href="https://github.com/os233/flow-ledger/pull/32">收尾 Flow Ledger 个人版 1.0 稳定性与实机验收</a> · <sub>2026-12-19</sub></li>
-  <li><strong>WaterReminder</strong> · <a href="https://github.com/os233/WaterReminder/releases/tag/v0.3.1">发布 v0.3.1</a> · <sub>2026-12-19</sub></li>
+  <li><strong>ok-use-ok-mcp-orchestration</strong> · <a href="https://github.com/os233/ok-use-ok-mcp-orchestration/commit/586e364454f1cc92641538e53b316249b3d12f31">按场景检查项目和桌面依赖并提示安装方式</a> · <sub>2026-12-22</sub></li>
+  <li><strong>ok-nte-rotation-skills</strong> · <a href="https://github.com/os233/ok-nte-rotation-skills/commit/bf2f0f3eb9aa76488b118aec44ff2f0ca20eddd4">添加实机、桌面和 OCR 依赖自检及安装指引</a> · <sub>2026-12-22</sub></li>
+  <li><strong>WaterReminder</strong> · <a href="https://github.com/os233/WaterReminder/commit/75c8ab72fbcce30053bbcf56461d9dd566d49557">优化仓库 README 的 SEO 关键词</a> · <sub>2026-12-19</sub></li>
+  <li><strong>Flow Ledger</strong> · <a href="https://github.com/os233/flow-ledger/commit/eaf989005cefdd5ab7c03750126ef2a9f87b32cf">优化仓库 README 的 SEO 关键词</a> · <sub>2026-12-19</sub></li>
+  <li><strong>kanso-ai-kanban</strong> · <a href="https://github.com/os233/kanso-ai-kanban/commit/4ff81313ac39735758a6e6b53f4c8552e0f05a96">initial MVP of AI kanban</a> · <sub>2026-12-17</sub></li>
   <li><strong>ok-pp</strong> · <a href="https://github.com/os233/ok-pp/releases/tag/v0.1.0">预发布 v0.1.0</a> · <sub>2026-12-09</sub></li>
+  <li><strong>issue-report-writing</strong> · <a href="https://github.com/os233/issue-report-writing/commit/5d92f4b368a77da95794a4308478d9346b26ae36">Initial commit: issue-report-writing skill</a> · <sub>2026-12-03</sub></li>
+  <li><strong>ok-dsa</strong> · <a href="https://github.com/os233/ok-dsa/commit/17f19301e9bd66082ca2c9bcaaebb975eec3cfa9">Initial commit</a> · <sub>2026-08-08</sub></li>
 </ul>
 <!-- projects:recent:end -->
 
