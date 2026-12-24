@@ -4,22 +4,18 @@ on:
   schedule:
     - cron: '0 21 * * *' # 05:00 the next day in UTC+8
   workflow_dispatch:
-  # Validate and publish immediately after generator changes, not after bot snapshots.
+  # Publish workflow changes immediately without retriggering on snapshots.
   push:
     branches: [main]
     paths:
       - '.github/workflows/refresh-profile.yml'
-      - 'scripts/refresh-projects.py'
-      - 'tests/test_refresh_projects.py'
   pull_request:
     paths:
       - '.github/workflows/refresh-profile.yml'
-      - 'scripts/refresh-activity.py'
-      - 'scripts/refresh-overview.py'
-      - 'scripts/refresh-projects.py'
-      - 'tests/test_refresh_projects.py'
+      - 'scripts/**'
+      - 'tests/**'
       - 'README.md'
-      - 'tests/test_refresh_activity.py'
+      - 'assets/**'
 
 permissions:
   contents: read
@@ -33,17 +29,14 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 -m unittest discover -s tests -v
-      - name: Check the public project sources
-        if: github.event_name == 'pull_request'
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-        run: python3 scripts/refresh-projects.py --check-live
+      - name: Generate the GitScape example offline
+        uses: os233/GitScape@a802bc0b6ea285c72bc04483d765f4a28f9ae2e7
 
   refresh:
     needs: test
     if: github.event_name != 'pull_request' && github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 10
     permissions:
       contents: write
     concurrency:
@@ -53,24 +46,38 @@ jobs:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
           ref: ${{ github.event.repository.default_branch }}
-      - name: Refresh public data
+      - name: Generate the current public profile
+        id: gitscape
+        uses: os233/GitScape@a802bc0b6ea285c72bc04483d765f4a28f9ae2e7
+        with:
+          live: 'true'
         env:
           GITHUB_TOKEN: ${{ github.token }}
+      - name: Verify account and copy only profile files
+        env:
+          PROFILE: ${{ steps.gitscape.outputs.directory }}
         run: |
-          if ! python3 scripts/refresh-activity.py --refresh-rank; then
-            git restore -- assets/activity-*.svg assets/metrics-*.svg assets/rank-snapshot.json
-            echo '::warning::Contribution data unavailable; keeping the previous dashboard.'
-          fi
-      - name: Refresh project links and milestones
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-        run: python3 scripts/refresh-projects.py
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          import shutil
+
+          profile = Path(os.environ["PROFILE"])
+          stats = json.loads((profile / "assets/rank-snapshot.json").read_text(encoding="utf-8"))
+          if stats["user"] != os.environ["GITHUB_REPOSITORY_OWNER"]:
+              raise ValueError("GitScape profile belongs to another account")
+          shutil.copyfile(profile / "README.md", "README.md")
+          shutil.copytree(profile / "assets", "assets", dirs_exist_ok=True)
+          print(f"GitScape {stats['date']} · {stats['user']} · {stats['rank']} {stats['score']}/100")
+          PY
       - name: Publish changed snapshots only
         run: |
-          git add -- README.md assets/activity-*.svg assets/metrics-*.svg assets/rank-snapshot.json
+          git add -- README.md assets/
+          git diff --cached --check
           if git diff --cached --quiet; then
             echo "No dashboard changes."
             exit 0
           fi
-          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'chore: refresh public profile dashboard'
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'chore: refresh profile with GitScape'
           git push
