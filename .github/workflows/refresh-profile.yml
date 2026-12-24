@@ -28,7 +28,9 @@ jobs:
           persist-credentials: false
       - name: Generate the GitScape example offline
         id: example
-        uses: os233/GitScape@a802bc0b6ea285c72bc04483d765f4a28f9ae2e7
+        uses: os233/GitScape@0fc3840fd4a3b8cf9e59e4ab125c0f4bd1f54235
+        with:
+          live: 'false'
       - name: Check profile assets against GitScape
         env:
           PROFILE: ${{ steps.example.outputs.directory }}
@@ -68,8 +70,9 @@ jobs:
           ref: ${{ github.event.repository.default_branch }}
       - name: Generate the current public profile
         id: gitscape
-        uses: os233/GitScape@a802bc0b6ea285c72bc04483d765f4a28f9ae2e7
+        uses: os233/GitScape@0fc3840fd4a3b8cf9e59e4ab125c0f4bd1f54235
         with:
+          username: ${{ github.repository_owner }}
           live: 'true'
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -87,6 +90,9 @@ jobs:
           stats = json.loads((profile / "assets/rank-snapshot.json").read_text(encoding="utf-8"))
           if stats["user"] != os.environ["GITHUB_REPOSITORY_OWNER"]:
               raise ValueError("GitScape profile belongs to another account")
+          if stats["metrics_source"] != "graphql" or stats["contribs"] is None:
+              raise ValueError("Expected authenticated GitScape contribution metrics")
+          print(f"GraphQL · {stats['commits']} commits · {stats['contribs']} repositories")
           shutil.copyfile(profile / "README.md", "README.md")
           shutil.copytree(profile / "assets", "assets", dirs_exist_ok=True)
           print(f"GitScape {stats['date']} · {stats['user']} · {stats['rank']} {stats['score']}/100")
