@@ -24,6 +24,13 @@ python -m gitscape --config ../os233/.gitscape/profile.toml --offline
 
 第一条更新公开数据，第二条复用本地快照。打开命令输出的 `preview.html` 查看效果。与线上统计对比时请使用相同的认证模式，详情见 [GitScape 使用教程](https://github.com/os233/GitScape#config)。
 
-## 升级和回退
+## 自动升级和回退
 
-升级时同步修改工作流两处 `uses: os233/GitScape@…`。只调整个人资料无需修改版本。需要恢复旧配置时，可在新提交中还原相应的 TOML 和图标，再检查 [Actions 运行记录](https://github.com/os233/os233/actions/workflows/refresh-profile.yml)。
+主页默认跟进 [GitScape 的 stable 分支](https://github.com/os233/GitScape/tree/stable)。GitScape 的 `main` 推送通过检查后才会更新该分支。主页在下次定时刷新、配置更新或手动运行时采用新版，无需修改工作流里的版本号。
+
+1. **查看版本**　在 [Actions](https://github.com/os233/os233/actions/workflows/refresh-profile.yml) 打开一次刷新记录，运行摘要里的 GitScape 链接指向本次提交。离线检查和发布使用同一个 SHA。
+2. **立即更新**　选择 **Refresh profile dashboard → Run workflow**，在 `main` 上运行。GitScape 发布本身不会触发主页仓库。
+3. **临时回退**　在主页仓库的 **Settings → Secrets and variables → Actions → Variables** 新建仓库变量 `GITSCAPE_REF`，填写上次成功的 40 位 GitScape 提交号，再手动刷新。
+4. **恢复自动升级**　删除 `GITSCAPE_REF` 后重新运行。若需恢复个人资料，在新提交中还原相应的 TOML 和图标。
+
+工作流无法检出指定版本、校验未通过或生成失败时，现有主页会保留。配置文件和图标仍由本仓库维护。

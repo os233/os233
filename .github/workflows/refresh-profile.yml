@@ -24,15 +24,32 @@ permissions:
 
 jobs:
   test:
+    outputs:
+      gitscape_sha: ${{ steps.engine.outputs.commit }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
           persist-credentials: false
+      - name: Resolve GitScape version
+        id: engine
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          repository: os233/GitScape
+          ref: ${{ vars.GITSCAPE_REF || 'refs/heads/stable' }}
+          path: .gitscape-action
+          persist-credentials: false
+      - name: Record the version for this run
+        env:
+          SHA: ${{ steps.engine.outputs.commit }}
+        run: |
+          [[ "$SHA" =~ ^[0-9a-f]{40}$ ]]
+          echo "GitScape $SHA"
+          echo "GitScape [$SHA](https://github.com/os233/GitScape/commit/$SHA)" >> "$GITHUB_STEP_SUMMARY"
       - name: Validate the local configuration offline
         id: preview
-        uses: os233/GitScape@1ea174304a88128e750b43e93c7ea52bd3b68ce3
+        uses: ./.gitscape-action
         with:
           username: ${{ github.repository_owner }}
           config: .gitscape/profile.toml
@@ -78,9 +95,22 @@ jobs:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
           ref: ${{ github.event.repository.default_branch }}
+      - name: Check out the tested GitScape commit
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          repository: os233/GitScape
+          ref: ${{ needs.test.outputs.gitscape_sha }}
+          path: .gitscape-action
+          persist-credentials: false
+      - name: Verify the tested commit before generation
+        env:
+          SHA: ${{ needs.test.outputs.gitscape_sha }}
+        run: |
+          test "$(git -C .gitscape-action rev-parse HEAD)" = "$SHA"
+          echo "GitScape $SHA"
       - name: Generate the current public profile
         id: gitscape
-        uses: os233/GitScape@1ea174304a88128e750b43e93c7ea52bd3b68ce3
+        uses: ./.gitscape-action
         with:
           username: ${{ github.repository_owner }}
           config: .gitscape/profile.toml
