@@ -12,8 +12,6 @@ on:
   pull_request:
     paths:
       - '.github/workflows/refresh-profile.yml'
-      - 'scripts/**'
-      - 'tests/**'
       - 'README.md'
       - 'assets/**'
 
@@ -28,9 +26,31 @@ jobs:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
           persist-credentials: false
-      - run: python3 -m unittest discover -s tests -v
       - name: Generate the GitScape example offline
+        id: example
         uses: os233/GitScape@a802bc0b6ea285c72bc04483d765f4a28f9ae2e7
+      - name: Check profile assets against GitScape
+        env:
+          PROFILE: ${{ steps.example.outputs.directory }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import re
+          from pathlib import Path
+
+          def assets(root):
+              return {p.relative_to(root).as_posix() for p in (root / "assets").rglob("*") if p.is_file()}
+
+          published = assets(Path.cwd())
+          generated = assets(Path(os.environ["PROFILE"]))
+          if published != generated:
+              raise SystemExit(f"Missing: {sorted(generated - published)}, unexpected: {sorted(published - generated)}")
+          readme = Path("README.md").read_text(encoding="utf-8")
+          links = set(re.findall(r'(?:src|srcset|href)="\./(assets/[^"]+)"', readme))
+          if not links or links - published:
+              raise SystemExit(f"Check README asset links: {sorted(links - published)}")
+          print(f"Verified {len(published)} GitScape assets and {len(links)} linked files")
+          PY
 
   refresh:
     needs: test
