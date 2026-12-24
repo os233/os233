@@ -1,16 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="172" viewBox="0 0 720 172" role="img" aria-labelledby="t d">
-<title id="t">GitHub 统计与主要语言</title><desc id="d">GitScape 活跃指数：C，快照 2026-12-25。主要语言按公开仓库计数：Python 6   ·   JavaScript 1   ·   Kotlin 1。</desc>
+<title id="t">GitHub 统计与主要语言</title><desc id="d">GitScape 活跃指数：B，快照 2026-12-25。GitHub GraphQL 近 365 天贡献。主要语言按公开仓库计数：Python 6   ·   JavaScript 1   ·   Kotlin 1。</desc>
 <g style="font-variant-numeric:tabular-nums" font-family="system-ui, -apple-system, Segoe UI, Noto Sans CJK SC, sans-serif"><g transform="translate(0 6)">
 <text x="22" y="18" fill="#485267" font-size="12" letter-spacing="1.5">GITSCAPE INDEX</text>
 <text x="364" y="18" text-anchor="end" fill="#485267" font-size="12">2026-12-25</text>
 
 <circle cx="62" cy="86" r="26" fill="none" stroke="#e8eefc" stroke-width="5"/>
 <path d="M62 60a26 26 0 1 1 0 52a26 26 0 1 1 0 -52" fill="none" stroke="#2456c6" stroke-width="5"
- stroke-linecap="butt" stroke-dasharray="95.76 164"/>
-<text x="62" y="94" text-anchor="middle" fill="#171a21" font-size="23" font-weight="740">C</text>
-<text x="62" y="138" text-anchor="middle" fill="#485267" font-size="12">58.62 / 100</text>
+ stroke-linecap="butt" stroke-dasharray="103.74 164"/>
+<text x="62" y="94" text-anchor="middle" fill="#171a21" font-size="23" font-weight="740">B</text>
+<text x="62" y="138" text-anchor="middle" fill="#485267" font-size="12">63.50 / 100</text>
 <path d="M117 36v118" stroke="#dfe3eb"/>
-<text x="149" y="51" font-size="16" fill="#485267">获星</text><text x="364" y="51" font-size="17" font-weight="680" text-anchor="end" fill="#171a21">14</text><text x="149" y="75" font-size="16" fill="#485267">近一年提交</text><text x="364" y="75" font-size="17" font-weight="680" text-anchor="end" fill="#171a21">333</text><text x="149" y="99" font-size="16" fill="#485267">Pull requests</text><text x="364" y="99" font-size="17" font-weight="680" text-anchor="end" fill="#171a21">60</text><text x="149" y="123" font-size="16" fill="#485267">Issues</text><text x="364" y="123" font-size="17" font-weight="680" text-anchor="end" fill="#171a21">5</text><text x="149" y="147" font-size="16" fill="#485267">近一年提交仓库</text><text x="364" y="147" font-size="17" font-weight="680" text-anchor="end" fill="#171a21">16</text>
+<text x="149" y="51" font-size="16" fill="#485267">获星</text><text x="364" y="51" font-size="17" font-weight="680" text-anchor="end" fill="#171a21">14</text><text x="149" y="75" font-size="16" fill="#485267">近一年提交</text><text x="364" y="75" font-size="17" font-weight="680" text-anchor="end" fill="#171a21">455</text><text x="149" y="99" font-size="16" fill="#485267">近一年 PR</text><text x="364" y="99" font-size="17" font-weight="680" text-anchor="end" fill="#171a21">60</text><text x="149" y="123" font-size="16" fill="#485267">近一年 Issue</text><text x="364" y="123" font-size="17" font-weight="680" text-anchor="end" fill="#171a21">5</text><text x="149" y="147" font-size="16" fill="#485267">近一年提交仓库</text><text x="364" y="147" font-size="17" font-weight="680" text-anchor="end" fill="#171a21">16</text>
 
 <path d="M416 11v143" stroke="#dfe3eb"/><text x="449" y="18" fill="#485267" font-size="14">主要语言 · 9 个仓库</text><text x="449" y="56" font-size="15" fill="#171a21">Python</text><text x="698" y="56" text-anchor="end" fill="#485267" font-size="14">66.7%</text><rect x="449" y="63" width="249" height="5" rx="2.5" fill="#e8eefc"/><rect x="449" y="63" width="166.00" height="5" rx="2.5" fill="#638cff"/><text x="449" y="94" font-size="15" fill="#171a21">JavaScript</text><text x="698" y="94" text-anchor="end" fill="#485267" font-size="14">11.1%</text><rect x="449" y="101" width="249" height="5" rx="2.5" fill="#e8eefc"/><rect x="449" y="101" width="27.67" height="5" rx="2.5" fill="#a78bfa"/><text x="449" y="132" font-size="15" fill="#171a21">Kotlin</text><text x="698" y="132" text-anchor="end" fill="#485267" font-size="14">11.1%</text><rect x="449" y="139" width="249" height="5" rx="2.5" fill="#e8eefc"/><rect x="449" y="139" width="27.67" height="5" rx="2.5" fill="#27b4bf"/>
 </g></g>
