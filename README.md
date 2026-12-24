@@ -73,7 +73,7 @@
 <summary>最近在折腾 · 数据说明</summary>
 
 <ul>
-  <li><strong>GitScape</strong> · <a href="https://github.com/os233/GitScape/commit/1ea174304a88128e750b43e93c7ea52bd3b68ce3">补充主页仓库独立配置、迁移教程与自动发布示例</a> · <sub>2026-12-25</sub></li>
+  <li><strong>GitScape</strong> · <a href="https://github.com/os233/GitScape/commit/0d5a5c66366e83859779b69d274b50749fd6d18f">主分支检查通过后自动快进 stable 并更新主页接入教程</a> · <sub>2026-12-25</sub></li>
   <li><strong>ok-nte-trackless-realm</strong> · <a href="https://github.com/os233/ok-nte-trackless-realm/releases/tag/v1.0.8">发布 v1.0.8</a> · <sub>2026-12-25</sub></li>
   <li><strong>HuanMeow</strong> · <a href="https://github.com/os233/HuanMeow/commit/abc464e2b95e1cf60fdf7f7b70eeea4a6ff77437">大厅点击前复核任务与会话，拒绝冲突窗口归属</a> · <sub>2026-12-24</sub></li>
   <li><strong>ok-nte-rotation-skills</strong> · <a href="https://github.com/os233/ok-nte-rotation-skills/commit/020d0005509bdc6bece1fa8ade68b3b44b53e7e2">补充轨外之境插件仓库链接</a> · <sub>2026-12-23</sub></li>
