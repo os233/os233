@@ -49,6 +49,9 @@
 <h2 align="center">精选项目</h2>
 
 <p align="center">
+  <strong><a href="https://github.com/os233/ok-nte-trackless-realm">ok-nte-trackless-realm</a></strong> <sub>12/24</sub> <sub><a href="https://github.com/os233/ok-nte-trackless-realm/releases/tag/v1.0.7">发布 v1.0.7</a></sub><br>
+  <sub>异环 ok-nte 独立插件：自动轨外之境</sub></p>
+<p align="center">
   <strong><a href="https://github.com/os233/GitScape">GitScape</a></strong> <sub>12/24</sub><br>
   <sub>Python · 用 Python 标准库生成 GitHub 个人主页，内置像素山水主题、贡献趋势、开发统计和项目动态。</sub></p>
 <p align="center">
@@ -57,9 +60,6 @@
 <p align="center">
   <strong><a href="https://github.com/os233/ok-nte-rotation-skills">ok-nte-rotation-skills</a></strong> <sub>12/23</sub><br>
   <sub>Python · External rotation authoring and Trackless Realm benchmark skills for ok-nte</sub></p>
-<p align="center">
-  <strong><a href="https://github.com/os233/ok-nte-trackless-realm">ok-nte-trackless-realm</a></strong> <sub>12/23</sub> <sub><a href="https://github.com/os233/ok-nte-trackless-realm/releases/tag/v1.0.1">发布 v1.0.1</a></sub><br>
-  <sub>异环 ok-nte 独立插件：自动轨外之境</sub></p>
 <p align="center">
   <strong><a href="https://github.com/os233/ok-use-ok-mcp-orchestration">ok-use-ok-mcp-orchestration</a></strong> <sub>12/23</sub><br>
   <sub>Python</sub></p>
@@ -73,17 +73,17 @@
 <summary>最近在折腾 · 数据说明</summary>
 
 <ul>
+  <li><strong>ok-nte-trackless-realm</strong> · <a href="https://github.com/os233/ok-nte-trackless-realm/commit/21de9f7b44ed7322ae71041b2e6a3ad5a91b44b5">校正导入确认顺序并补充手动安装转在线更新步骤</a> · <sub>2026-12-24</sub></li>
   <li><strong>GitScape</strong> · <a href="https://github.com/os233/GitScape/commit/a802bc0b6ea285c72bc04483d765f4a28f9ae2e7">初始化 GitScape 主页生成器与山水主题</a> · <sub>2026-12-24</sub></li>
   <li><strong>HuanMeow</strong> · <a href="https://github.com/os233/HuanMeow/commit/abc464e2b95e1cf60fdf7f7b70eeea4a6ff77437">大厅点击前复核任务与会话，拒绝冲突窗口归属</a> · <sub>2026-12-24</sub></li>
   <li><strong>ok-nte-rotation-skills</strong> · <a href="https://github.com/os233/ok-nte-rotation-skills/commit/020d0005509bdc6bece1fa8ade68b3b44b53e7e2">补充轨外之境插件仓库链接</a> · <sub>2026-12-23</sub></li>
-  <li><strong>ok-nte-trackless-realm</strong> · <a href="https://github.com/os233/ok-nte-trackless-realm/releases/tag/v1.0.1">发布 v1.0.1</a> · <sub>2026-12-23</sub></li>
   <li><strong>ok-use-ok-mcp-orchestration</strong> · <a href="https://github.com/os233/ok-use-ok-mcp-orchestration/commit/e44d3930e234569c7d6bfe2c5aec273d35afda23">按任务阶段整理安装、截图预热与运行交接指引</a> · <sub>2026-12-23</sub></li>
   <li><strong>WaterReminder</strong> · <a href="https://github.com/os233/WaterReminder/commit/75c8ab72fbcce30053bbcf56461d9dd566d49557">优化仓库 README 的 SEO 关键词</a> · <sub>2026-12-19</sub></li>
   <li><strong>Flow Ledger</strong> · <a href="https://github.com/os233/flow-ledger/commit/eaf989005cefdd5ab7c03750126ef2a9f87b32cf">优化仓库 README 的 SEO 关键词</a> · <sub>2026-12-19</sub></li>
   <li><strong>kanso-ai-kanban</strong> · <a href="https://github.com/os233/kanso-ai-kanban/commit/4ff81313ac39735758a6e6b53f4c8552e0f05a96">initial MVP of AI kanban</a> · <sub>2026-12-17</sub></li>
 </ul>
 
-2026-12-24 更新。开发动态显示截至昨天的 56 天公开可见贡献，包含 GitHub 计入日历的各类活动。提交与贡献仓库按近 365 天公开提交搜索结果统计，PR 与 Issue 按此账号创建的公开条目累计。获星与语言按自有公开非归档仓库统计，排除 Fork 与主页，语言按有主语言的仓库数取前三。
+2026-12-25 更新。开发动态显示截至昨天的 56 天公开可见贡献，包含 GitHub 计入日历的各类活动。提交与贡献仓库按近 365 天公开提交搜索结果统计，PR 与 Issue 按此账号创建的公开条目累计。获星与语言按自有公开非归档仓库统计，排除 Fork 与主页，语言按有主语言的仓库数取前三。
 
 GitScape 指数衡量近期活跃和公开项目参与情况。满分 100，活跃天数 25、提交 20、获星 20、PR 与 Issue 15、近期维护 15、语言数量 5。该分数仅供个人参考，与 GitHub 官方无关。
 
