@@ -28,7 +28,7 @@ jobs:
           persist-credentials: false
       - name: Generate the GitScape example offline
         id: example
-        uses: os233/GitScape@0fc3840fd4a3b8cf9e59e4ab125c0f4bd1f54235
+        uses: os233/GitScape@0124d8e3562858c23c9a4bc77a20765960235af7
         with:
           live: 'false'
       - name: Check profile assets against GitScape
@@ -70,9 +70,10 @@ jobs:
           ref: ${{ github.event.repository.default_branch }}
       - name: Generate the current public profile
         id: gitscape
-        uses: os233/GitScape@0fc3840fd4a3b8cf9e59e4ab125c0f4bd1f54235
+        uses: os233/GitScape@0124d8e3562858c23c9a4bc77a20765960235af7
         with:
           username: ${{ github.repository_owner }}
+          pinned_projects: GitScape,HuanMeow
           live: 'true'
         env:
           GITHUB_TOKEN: ${{ github.token }}
