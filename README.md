@@ -55,7 +55,7 @@
   <img src="./assets/icons/HuanMeow.svg" width="22" alt="">&nbsp;<strong><a href="https://github.com/os233/HuanMeow">HuanMeow</a></strong> <sub>置顶</sub> <sub>12/24</sub><br>
   <sub>Python · 环喵，《异环》Android 自动化助手</sub></p>
 <p align="center">
-  <img src="./assets/icons/ok-nte-trackless-realm.svg" width="22" alt="">&nbsp;<strong><a href="https://github.com/os233/ok-nte-trackless-realm">ok-nte-trackless-realm</a></strong> <sub>12/24</sub> <sub><a href="https://github.com/os233/ok-nte-trackless-realm/releases/tag/v1.0.7">发布 v1.0.7</a></sub><br>
+  <img src="./assets/icons/ok-nte-trackless-realm.svg" width="22" alt="">&nbsp;<strong><a href="https://github.com/os233/ok-nte-trackless-realm">ok-nte-trackless-realm</a></strong> <sub>12/25</sub> <sub><a href="https://github.com/os233/ok-nte-trackless-realm/releases/tag/v1.0.8">发布 v1.0.8</a></sub><br>
   <sub>《异环》轨外之境自动挑战插件</sub></p>
 <p align="center">
   <img src="./assets/icons/ok-nte-rotation-skills.svg" width="22" alt="">&nbsp;<strong><a href="https://github.com/os233/ok-nte-rotation-skills">ok-nte-rotation-skills</a></strong> <sub>12/23</sub><br>
@@ -73,8 +73,8 @@
 <summary>最近在折腾 · 数据说明</summary>
 
 <ul>
-  <li><strong>GitScape</strong> · <a href="https://github.com/os233/GitScape/commit/0124d8e3562858c23c9a4bc77a20765960235af7">补充精选项目配置教程和深浅色预览</a> · <sub>2026-12-25</sub></li>
-  <li><strong>ok-nte-trackless-realm</strong> · <a href="https://github.com/os233/ok-nte-trackless-realm/commit/21de9f7b44ed7322ae71041b2e6a3ad5a91b44b5">校正导入确认顺序并补充手动安装转在线更新步骤</a> · <sub>2026-12-24</sub></li>
+  <li><strong>GitScape</strong> · <a href="https://github.com/os233/GitScape/commit/1ea174304a88128e750b43e93c7ea52bd3b68ce3">补充主页仓库独立配置、迁移教程与自动发布示例</a> · <sub>2026-12-25</sub></li>
+  <li><strong>ok-nte-trackless-realm</strong> · <a href="https://github.com/os233/ok-nte-trackless-realm/releases/tag/v1.0.8">发布 v1.0.8</a> · <sub>2026-12-25</sub></li>
   <li><strong>HuanMeow</strong> · <a href="https://github.com/os233/HuanMeow/commit/abc464e2b95e1cf60fdf7f7b70eeea4a6ff77437">大厅点击前复核任务与会话，拒绝冲突窗口归属</a> · <sub>2026-12-24</sub></li>
   <li><strong>ok-nte-rotation-skills</strong> · <a href="https://github.com/os233/ok-nte-rotation-skills/commit/020d0005509bdc6bece1fa8ade68b3b44b53e7e2">补充轨外之境插件仓库链接</a> · <sub>2026-12-23</sub></li>
   <li><strong>ok-use-ok-mcp-orchestration</strong> · <a href="https://github.com/os233/ok-use-ok-mcp-orchestration/commit/e44d3930e234569c7d6bfe2c5aec273d35afda23">按任务阶段整理安装、截图预热与运行交接指引</a> · <sub>2026-12-23</sub></li>
