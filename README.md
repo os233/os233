@@ -44,11 +44,16 @@
   </picture>
 </p>
 
-<p align="center"><sub>公开评级来源：<a href="https://github.com/anuraghazra/github-readme-stats">GitHub Readme Stats</a></sub></p>
+<p align="center"><sub>GitScape 活跃指数 · <a href="./assets/rank-snapshot.json">查看分项得分</a></sub></p>
 
 <h2 align="center">精选项目</h2>
 
-<!-- projects:nav:start -->
+<p align="center">
+  <strong><a href="https://github.com/os233/GitScape">GitScape</a></strong> <sub>12/24</sub><br>
+  <sub>Python · 用 Python 标准库生成 GitHub 个人主页，内置像素山水主题、贡献趋势、开发统计和项目动态。</sub></p>
+<p align="center">
+  <strong><a href="https://github.com/os233/HuanMeow">HuanMeow</a></strong> <sub>12/24</sub><br>
+  <sub>Python · 异环 Android 端自动化工具</sub></p>
 <p align="center">
   <strong><a href="https://github.com/os233/ok-nte-rotation-skills">ok-nte-rotation-skills</a></strong> <sub>12/23</sub><br>
   <sub>Python · External rotation authoring and Trackless Realm benchmark skills for ok-nte</sub></p>
@@ -60,38 +65,31 @@
   <sub>Python</sub></p>
 <p align="center">
   <img src="./assets/icons/WaterReminder.svg" width="18" alt="">&nbsp;<strong><a href="https://github.com/os233/WaterReminder">WaterReminder</a></strong> <sub>12/19</sub> <sub><a href="https://github.com/os233/WaterReminder/releases/tag/v0.3.1">发布 v0.3.1</a></sub><br>
-  <sub>Kotlin · Android 喝水提醒</sub></p>
-<p align="center">
-  <img src="./assets/icons/flow-ledger.svg" width="18" alt="">&nbsp;<strong><a href="https://github.com/os233/flow-ledger">Flow Ledger</a></strong> <sub>12/19</sub><br>
-  <sub>JavaScript · Markdown 笔记与数字花园</sub></p>
-<p align="center">
-  <strong><a href="https://github.com/os233/kanso-ai-kanban">kanso-ai-kanban</a></strong> <sub>12/17</sub><br>
-  <sub>TypeScript · Kanso - AI-native kanban &amp; docs workspace (Next.js + SQLite)</sub>
+  <sub>Kotlin · Android 喝水提醒</sub>
 </p>
 <p align="center"><sub><a href="https://github.com/os233?tab=repositories">全部公开仓库 ↗</a></sub></p>
-<!-- projects:nav:end -->
 
 <details>
 <summary>最近在折腾 · 数据说明</summary>
 
-<!-- projects:recent:start -->
 <ul>
+  <li><strong>GitScape</strong> · <a href="https://github.com/os233/GitScape/commit/a802bc0b6ea285c72bc04483d765f4a28f9ae2e7">初始化 GitScape 主页生成器与山水主题</a> · <sub>2026-12-24</sub></li>
+  <li><strong>HuanMeow</strong> · <a href="https://github.com/os233/HuanMeow/commit/abc464e2b95e1cf60fdf7f7b70eeea4a6ff77437">大厅点击前复核任务与会话，拒绝冲突窗口归属</a> · <sub>2026-12-24</sub></li>
   <li><strong>ok-nte-rotation-skills</strong> · <a href="https://github.com/os233/ok-nte-rotation-skills/commit/020d0005509bdc6bece1fa8ade68b3b44b53e7e2">补充轨外之境插件仓库链接</a> · <sub>2026-12-23</sub></li>
   <li><strong>ok-nte-trackless-realm</strong> · <a href="https://github.com/os233/ok-nte-trackless-realm/releases/tag/v1.0.1">发布 v1.0.1</a> · <sub>2026-12-23</sub></li>
   <li><strong>ok-use-ok-mcp-orchestration</strong> · <a href="https://github.com/os233/ok-use-ok-mcp-orchestration/commit/e44d3930e234569c7d6bfe2c5aec273d35afda23">按任务阶段整理安装、截图预热与运行交接指引</a> · <sub>2026-12-23</sub></li>
   <li><strong>WaterReminder</strong> · <a href="https://github.com/os233/WaterReminder/commit/75c8ab72fbcce30053bbcf56461d9dd566d49557">优化仓库 README 的 SEO 关键词</a> · <sub>2026-12-19</sub></li>
   <li><strong>Flow Ledger</strong> · <a href="https://github.com/os233/flow-ledger/commit/eaf989005cefdd5ab7c03750126ef2a9f87b32cf">优化仓库 README 的 SEO 关键词</a> · <sub>2026-12-19</sub></li>
   <li><strong>kanso-ai-kanban</strong> · <a href="https://github.com/os233/kanso-ai-kanban/commit/4ff81313ac39735758a6e6b53f4c8552e0f05a96">initial MVP of AI kanban</a> · <sub>2026-12-17</sub></li>
-  <li><strong>ok-pp</strong> · <a href="https://github.com/os233/ok-pp/releases/tag/v0.1.0">预发布 v0.1.0</a> · <sub>2026-12-09</sub></li>
-  <li><strong>issue-report-writing</strong> · <a href="https://github.com/os233/issue-report-writing/commit/5d92f4b368a77da95794a4308478d9346b26ae36">Initial commit: issue-report-writing skill</a> · <sub>2026-12-03</sub></li>
 </ul>
-<!-- projects:recent:end -->
 
-项目与动态每天自动发现自有公开仓库（不含 Fork、归档及本主页）。精选展示最近活跃的 6 个项目，最近动态展示最多 8 个；按合并 PR、发布版本、默认分支非机器人提交排序，新建空仓库也可展示。为控制 API 请求量，仅检查最近推送或新建的 12 个候选项目；遇到连续机器人提交会向后查询（最多 500 条提交），若范围内仍无法确认历史则保留上次成功快照。
+2026-12-24 更新。开发动态显示截至昨天的 56 天公开可见贡献，包含 GitHub 计入日历的各类活动。提交与贡献仓库按近 365 天公开提交搜索结果统计，PR 与 Issue 按此账号创建的公开条目累计。获星与语言按自有公开非归档仓库统计，排除 Fork 与主页，语言按有主语言的仓库数取前三。
 
-语言占比按标有主要语言的自有公开仓库数量计算，仅展示前三种，不含 Fork、归档库和本主页库。贡献走势来自 GitHub 公开贡献日历。GitHub 主页可见贡献不等于提交数。贡献走势每天刷新，显示截至昨天的最近 56 天；评级及相关统计每天刷新，来源暂不可用时保留上次数据。图表由 [刷新脚本](./scripts/refresh-activity.py) 生成。
+GitScape 指数衡量近期活跃和公开项目参与情况。满分 100，活跃天数 25、提交 20、获星 20、PR 与 Issue 15、近期维护 15、语言数量 5。该分数仅供个人参考，与 GitHub 官方无关。
 
-[统计快照](./assets/rank-snapshot.json) · [贡献日历](https://github.com/users/os233/contributions)
+精选项目从最近推送或新建的 12 个候选仓库中选出 6 个，动态最多 8 条。每库比较最近更新的 40 个已关闭 PR 中的人工合并、20 个版本中的公开发布和默认分支的人工提交，每库至多扫描 500 条提交。
+
+<p><a href="./assets/rank-snapshot.json">统计快照</a> · <a href="https://github.com/users/os233/contributions">贡献日历</a></p>
 
 </details>
 

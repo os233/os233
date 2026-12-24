@@ -41,7 +41,7 @@
     <use xlink:href="#pine" x="312" y="91"/><use xlink:href="#pine" x="341" y="102"/>
     <use xlink:href="#pine" x="654" y="97"/><use xlink:href="#pine" transform="translate(685 69) scale(1.6)"/><use xlink:href="#pine" x="711" y="79"/>
   </g>
-  <text x="39" y="108" font-family="monospace" font-size="70" font-weight="bold" letter-spacing="-4" fill="#152c5d">os233</text>
+  <text x="39" y="108" font-family="monospace" font-size="70" font-weight="bold" textLength="190" lengthAdjust="spacingAndGlyphs" fill="#152c5d">os233</text>
   <path stroke="#2456c6" class="cursor" stroke-width="7" d="M241 107h32"/>
 </g>
 </svg>

@@ -1,11 +1,51 @@
 {
-  "source": "https://github-readme-stats.vercel.app/api?username=os233&show_icons=true&hide_title=true&theme=transparent",
-  "date": "2026-12-23",
-  "rank": "B-",
-  "ring": 0.33531,
-  "stars": 13,
-  "commits": 430,
-  "prs": 59,
+  "date": "2026-12-24",
+  "user": "os233",
+  "stars": 14,
+  "commits": 329,
+  "contribs": 15,
+  "prs": 60,
   "issues": 5,
-  "contribs": 5
+  "source": "GitScape v1",
+  "rank": "C",
+  "score": 57.86,
+  "ring": 0.5786,
+  "breakdown": {
+    "active_days": {
+      "value": 18,
+      "target": 42,
+      "weight": 25,
+      "points": 10.71
+    },
+    "commits": {
+      "value": 329,
+      "target": 500,
+      "weight": 20,
+      "points": 13.16
+    },
+    "stars": {
+      "value": 14,
+      "target": 100,
+      "weight": 20,
+      "points": 2.8
+    },
+    "prs_and_issues": {
+      "value": 65,
+      "target": 80,
+      "weight": 15,
+      "points": 12.19
+    },
+    "maintained": {
+      "value": 10,
+      "target": 5,
+      "weight": 15,
+      "points": 15
+    },
+    "languages": {
+      "value": 4,
+      "target": 5,
+      "weight": 5,
+      "points": 4.0
+    }
+  }
 }

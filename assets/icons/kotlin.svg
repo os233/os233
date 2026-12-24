@@ -1,21 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 148 54">
-  <title>Kotlin · Android</title>
-  <!-- Devicon v2.16.0, see LICENSE-devicon -->
-  <style>
-    text {font-family:system-ui,sans-serif;fill:#243150}
-    .sub {fill:#485267}
-    @media (prefers-color-scheme:dark) {text {fill:#f1f3f8} .sub {fill:#c0c8d8}}
-  </style>
-  <svg x="5" y="12" width="27" height="27" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-  <defs>
-    <linearGradient id="a" x1="500.003" x2="-.097" y1="579.106" y2="1079.206" gradientTransform="translate(15.534 -96.774) scale(.1939)" gradientUnits="userSpaceOnUse">
-      <stop offset=".003" stop-color="#e44857"/>
-      <stop offset=".469" stop-color="#c711e1"/>
-      <stop offset="1" stop-color="#7f52ff"/>
-    </linearGradient>
-  </defs>
-  <path fill="url(#a)" d="M112.484 112.484H15.516V15.516h96.968L64 64Zm0 0"/>
-</svg>
-  <text x="40" y="22" font-size="14" font-weight="650">Kotlin</text>
-  <text class="sub" x="40" y="41" font-size="13">Android</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 148 54" width="148" height="54" role="img">
+<title>Kotlin · Android</title>
+<style>
+text{font-family:system-ui,sans-serif;fill:#243150}.sub{fill:#485267}
+@media(prefers-color-scheme:dark){text{fill:#f1f3f8}.sub{fill:#c0c8d8}}
+</style>
+<g transform="translate(4 11) scale(2)" shape-rendering="crispEdges">
+<path fill="#7754c9" d="M4 0h8v1h2v14h-2v1H4v-1H2V1h2z"/>
+<path fill="#c1adff" d="M4 2h8v11H4z"/>
+<path fill="#9668eb" d="M4 10h2V8h2V6h2V4h2v9H4z"/>
+<path fill="#fa94bf" d="M4 5h2v2H4zM6 7h2v2H6zM8 9h2v2H8zM10 11h2v2h-2z"/>
+<path fill="#fff" d="M7 14h2v1H7z"/>
+</g>
+<text x="43" y="24" font-size="14" font-weight="650">Kotlin</text>
+<text x="43" y="41" font-size="12" class="sub">Android</text>
 </svg>
