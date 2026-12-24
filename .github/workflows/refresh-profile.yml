@@ -4,14 +4,18 @@ on:
   schedule:
     - cron: '0 21 * * *' # 05:00 the next day in UTC+8
   workflow_dispatch:
-  # Publish workflow changes immediately without retriggering on snapshots.
+  # Publish configuration and workflow changes immediately without retriggering on snapshots.
   push:
     branches: [main]
     paths:
       - '.github/workflows/refresh-profile.yml'
+      - '.gitscape/profile.toml'
+      - '.gitscape/icons/**'
   pull_request:
     paths:
       - '.github/workflows/refresh-profile.yml'
+      - '.gitscape/profile.toml'
+      - '.gitscape/icons/**'
       - 'README.md'
       - 'assets/**'
 
@@ -26,32 +30,38 @@ jobs:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
           persist-credentials: false
-      - name: Generate the GitScape example offline
-        id: example
-        uses: os233/GitScape@0124d8e3562858c23c9a4bc77a20765960235af7
+      - name: Validate the local configuration offline
+        id: preview
+        uses: os233/GitScape@1ea174304a88128e750b43e93c7ea52bd3b68ce3
         with:
+          username: ${{ github.repository_owner }}
+          config: .gitscape/profile.toml
+          components: banner,intro
           live: 'false'
-      - name: Check profile assets against GitScape
+      - name: Check source icons and published links
         env:
-          PROFILE: ${{ steps.example.outputs.directory }}
+          PROFILE: ${{ steps.preview.outputs.directory }}
         run: |
           python3 - <<'PY'
           import os
           import re
+          import xml.etree.ElementTree as ET
           from pathlib import Path
 
-          def assets(root):
-              return {p.relative_to(root).as_posix() for p in (root / "assets").rglob("*") if p.is_file()}
-
-          published = assets(Path.cwd())
-          generated = assets(Path(os.environ["PROFILE"]))
-          if published != generated:
-              raise SystemExit(f"Missing: {sorted(generated - published)}, unexpected: {sorted(published - generated)}")
+          preview = Path(os.environ["PROFILE"])
+          banner = (preview / "assets/horizon.svg").read_text(encoding="utf-8")
+          if os.environ["GITHUB_REPOSITORY_OWNER"] not in banner:
+              raise ValueError("Unexpected preview account")
+          icons = list(Path(".gitscape/icons").glob("*.svg"))
+          for icon in icons:
+              if ET.parse(icon).getroot().tag != "{http://www.w3.org/2000/svg}svg":
+                  raise ValueError(f"Invalid project SVG: {icon}")
+          published = {p.as_posix() for p in Path("assets").rglob("*") if p.is_file()}
           readme = Path("README.md").read_text(encoding="utf-8")
           links = set(re.findall(r'(?:src|srcset|href)="\./(assets/[^"]+)"', readme))
           if not links or links - published:
               raise SystemExit(f"Check README asset links: {sorted(links - published)}")
-          print(f"Verified {len(published)} GitScape assets and {len(links)} linked files")
+          print(f"Verified {len(icons)} source icons and {len(links)} published links")
           PY
 
   refresh:
@@ -70,10 +80,10 @@ jobs:
           ref: ${{ github.event.repository.default_branch }}
       - name: Generate the current public profile
         id: gitscape
-        uses: os233/GitScape@0124d8e3562858c23c9a4bc77a20765960235af7
+        uses: os233/GitScape@1ea174304a88128e750b43e93c7ea52bd3b68ce3
         with:
           username: ${{ github.repository_owner }}
-          pinned_projects: GitScape,HuanMeow
+          config: .gitscape/profile.toml
           live: 'true'
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -83,6 +93,7 @@ jobs:
         run: |
           python3 - <<'PY'
           import json
+          import re
           import os
           from pathlib import Path
           import shutil
@@ -94,6 +105,12 @@ jobs:
           if stats["metrics_source"] != "graphql" or stats["contribs"] is None:
               raise ValueError("Expected authenticated GitScape contribution metrics")
           print(f"GraphQL · {stats['commits']} commits · {stats['contribs']} repositories")
+          page = (profile / "README.md").read_text(encoding="utf-8")
+          links = set(re.findall(r'(?:src|srcset|href)="\./(assets/[^"]+)"', page))
+          assets = {p.relative_to(profile).as_posix() for p in (profile / "assets").rglob("*") if p.is_file()}
+          if not links or links - assets:
+              raise ValueError(f"Missing generated assets: {sorted(links - assets)}")
+          print(f"Verified {len(assets)} generated assets and {len(links)} links")
           shutil.copyfile(profile / "README.md", "README.md")
           shutil.copytree(profile / "assets", "assets", dirs_exist_ok=True)
           print(f"GitScape {stats['date']} · {stats['user']} · {stats['rank']} {stats['score']}/100")

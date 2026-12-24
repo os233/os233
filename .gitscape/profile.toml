@@ -1,0 +1,35 @@
+# 在这里维护主页内容，README.md 与 assets/ 由 Actions 生成。
+user = "os233"
+
+# 账号专属内容按小写登录名隔离。
+[profiles.os233]
+components = ["banner", "signature", "intro", "skills", "activity", "metrics", "projects", "recent", "footer"]
+signature_lines = ["Build useful tools.", "Automate repetitive work.", "Keep what works."]
+intro = "做工具，也写笔记。"
+link_title = "流水账 ↗"
+link_url = "https://os233.github.io/flow-ledger/"
+skills = ["python", "javascript", "kotlin", "githubactions"]
+pinned_projects = ["GitScape", "HuanMeow"]
+project_icons = [
+  "GitScape", "HuanMeow", "ok-nte-trackless-realm", "ok-nte-rotation-skills",
+  "ok-use-ok-mcp-orchestration", "WaterReminder", "flow-ledger", "ok-pp",
+  "kanso-ai-kanban", "issue-report-writing", "ok-dsa",
+]
+footer_text = "Keep what works."
+
+[profiles.os233.names]
+flow-ledger = "Flow Ledger"
+kanso-ai-kanban = "Kanso"
+
+[profiles.os233.captions]
+flow-ledger = "Markdown 笔记与数字花园"
+ok-pp = "星布谷地 Windows 自动化工具"
+WaterReminder = "Android 喝水提醒与饮水记录"
+GitScape = "用像素山水、贡献曲线和项目动态生成 GitHub 主页"
+HuanMeow = "环喵，《异环》Android 自动化助手"
+ok-nte-trackless-realm = "《异环》轨外之境自动挑战插件"
+ok-nte-rotation-skills = "编写、校验与复盘《异环》队伍轮转"
+ok-use-ok-mcp-orchestration = "协调窗口观察、MCP 任务执行与画面验收"
+kanso-ai-kanban = "集成 AI 与文档的本地项目看板"
+issue-report-writing = "从排查记录整理出可复现的问题报告"
+ok-dsa = "基于 ok-script 的 Python 自动化项目模板"
