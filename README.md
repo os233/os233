@@ -55,14 +55,14 @@
   <img src="./assets/icons/HuanMeow.svg" width="22" alt="">&nbsp;<strong><a href="https://github.com/os233/HuanMeow">HuanMeow</a></strong> <sub>置顶</sub> <sub>12/24</sub><br>
   <sub>Python · 环喵，《异环》Android 自动化助手</sub></p>
 <p align="center">
-  <img src="./assets/icons/ok-nte-trackless-realm.svg" width="22" alt="">&nbsp;<strong><a href="https://github.com/os233/ok-nte-trackless-realm">ok-nte-trackless-realm</a></strong> <sub>12/25</sub> <sub><a href="https://github.com/os233/ok-nte-trackless-realm/releases/tag/v1.0.8">发布 v1.0.8</a></sub><br>
-  <sub>《异环》轨外之境自动挑战插件</sub></p>
-<p align="center">
-  <img src="./assets/icons/ok-nte-rotation-skills.svg" width="22" alt="">&nbsp;<strong><a href="https://github.com/os233/ok-nte-rotation-skills">ok-nte-rotation-skills</a></strong> <sub>12/23</sub><br>
+  <img src="./assets/icons/ok-nte-rotation-skills.svg" width="22" alt="">&nbsp;<strong><a href="https://github.com/os233/ok-nte-rotation-skills">ok-nte-rotation-skills</a></strong> <sub>12/25</sub><br>
   <sub>Python · 编写、校验与复盘《异环》队伍轮转</sub></p>
 <p align="center">
-  <img src="./assets/icons/ok-use-ok-mcp-orchestration.svg" width="22" alt="">&nbsp;<strong><a href="https://github.com/os233/ok-use-ok-mcp-orchestration">ok-use-ok-mcp-orchestration</a></strong> <sub>12/23</sub><br>
+  <img src="./assets/icons/ok-use-ok-mcp-orchestration.svg" width="22" alt="">&nbsp;<strong><a href="https://github.com/os233/ok-use-ok-mcp-orchestration">ok-use-ok-mcp-orchestration</a></strong> <sub>12/25</sub><br>
   <sub>Python · 协调窗口观察、MCP 任务执行与画面验收</sub></p>
+<p align="center">
+  <img src="./assets/icons/ok-nte-trackless-realm.svg" width="22" alt="">&nbsp;<strong><a href="https://github.com/os233/ok-nte-trackless-realm">ok-nte-trackless-realm</a></strong> <sub>12/25</sub> <sub><a href="https://github.com/os233/ok-nte-trackless-realm/releases/tag/v1.0.8">发布 v1.0.8</a></sub><br>
+  <sub>《异环》轨外之境自动挑战插件</sub></p>
 <p align="center">
   <img src="./assets/icons/WaterReminder.svg" width="22" alt="">&nbsp;<strong><a href="https://github.com/os233/WaterReminder">WaterReminder</a></strong> <sub>12/19</sub> <sub><a href="https://github.com/os233/WaterReminder/releases/tag/v0.3.1">发布 v0.3.1</a></sub><br>
   <sub>Kotlin · Android 喝水提醒与饮水记录</sub>
@@ -73,11 +73,11 @@
 <summary>最近在折腾 · 数据说明</summary>
 
 <ul>
+  <li><strong>ok-nte-rotation-skills</strong> · <a href="https://github.com/os233/ok-nte-rotation-skills/commit/d7a5718c7740379453a0c743d1173a97db1b741d">新增终点站单路实战测轴与显式重置核验</a> · <sub>2026-12-25</sub></li>
+  <li><strong>ok-use-ok-mcp-orchestration</strong> · <a href="https://github.com/os233/ok-use-ok-mcp-orchestration/commit/7965675781b60542ef9f005437729f16184efd0d">按回执续查中断前的操作与回读证据</a> · <sub>2026-12-25</sub></li>
   <li><strong>GitScape</strong> · <a href="https://github.com/os233/GitScape/commit/0d5a5c66366e83859779b69d274b50749fd6d18f">主分支检查通过后自动快进 stable 并更新主页接入教程</a> · <sub>2026-12-25</sub></li>
   <li><strong>ok-nte-trackless-realm</strong> · <a href="https://github.com/os233/ok-nte-trackless-realm/releases/tag/v1.0.8">发布 v1.0.8</a> · <sub>2026-12-25</sub></li>
   <li><strong>HuanMeow</strong> · <a href="https://github.com/os233/HuanMeow/commit/abc464e2b95e1cf60fdf7f7b70eeea4a6ff77437">大厅点击前复核任务与会话，拒绝冲突窗口归属</a> · <sub>2026-12-24</sub></li>
-  <li><strong>ok-nte-rotation-skills</strong> · <a href="https://github.com/os233/ok-nte-rotation-skills/commit/020d0005509bdc6bece1fa8ade68b3b44b53e7e2">补充轨外之境插件仓库链接</a> · <sub>2026-12-23</sub></li>
-  <li><strong>ok-use-ok-mcp-orchestration</strong> · <a href="https://github.com/os233/ok-use-ok-mcp-orchestration/commit/e44d3930e234569c7d6bfe2c5aec273d35afda23">按任务阶段整理安装、截图预热与运行交接指引</a> · <sub>2026-12-23</sub></li>
   <li><strong>WaterReminder</strong> · <a href="https://github.com/os233/WaterReminder/commit/75c8ab72fbcce30053bbcf56461d9dd566d49557">优化仓库 README 的 SEO 关键词</a> · <sub>2026-12-19</sub></li>
   <li><strong>Flow Ledger</strong> · <a href="https://github.com/os233/flow-ledger/commit/eaf989005cefdd5ab7c03750126ef2a9f87b32cf">优化仓库 README 的 SEO 关键词</a> · <sub>2026-12-19</sub></li>
   <li><strong>Kanso</strong> · <a href="https://github.com/os233/kanso-ai-kanban/commit/4ff81313ac39735758a6e6b53f4c8552e0f05a96">initial MVP of AI kanban</a> · <sub>2026-12-17</sub></li>
