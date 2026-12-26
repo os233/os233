@@ -1,7 +1,9 @@
 <p align="center">
   <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="./.gitscape/art/harbor-static.svg">
-    <img src="./.gitscape/art/harbor.svg" width="720" alt="os233 · 海边的灯塔与归帆">
+    <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="./.gitscape/art/horizon-static-dark.svg">
+    <source media="(prefers-reduced-motion: reduce)" srcset="./.gitscape/art/horizon-static-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/horizon.svg">
+    <img src="./assets/horizon-light.svg" width="720" alt="os233">
   </picture>
 </p>
 

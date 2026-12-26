@@ -4,7 +4,7 @@
 
 | 想改什么 | 编辑位置 |
 | --- | --- |
-| 封面、简介、笔记链接和页脚 | 编辑 [README](../README.md) 中 `<!-- gitscape:start -->` 之前或 `<!-- gitscape:end -->` 之后的内容。封面保存在 [art/harbor.svg](./art/harbor.svg) |
+| 封面、打字签名和页脚 | 编辑 [README](../README.md) 中 `<!-- gitscape:start -->` 之前或 `<!-- gitscape:end -->` 之后的内容。深浅色山景使用 [assets/](../assets/) 中的 horizon 系列，减少动态效果时使用 [art/](./art/) 里的静态山景 |
 | 首屏提交和 PR 数 | 每次刷新使用与开发统计相同的近 365 天数据，自动生成文字摘要 |
 | 排列组件或技术卡片 | `components` 和 `skills`，按数组顺序展示 |
 | 置顶项目 | `pinned_projects`，最多 6 个仓库名，其余位置自动补齐 |
@@ -24,7 +24,7 @@ python -m gitscape --config ../os233/.gitscape/profile.toml --live
 python -m gitscape --config ../os233/.gitscape/profile.toml --offline
 ```
 
-第一条更新公开数据，第二条复用本地快照。打开命令输出的 `preview.html` 查看 GitScape 生成的组件。封面、简介、首屏摘要和页脚请在主页仓库的 README 查看。与线上统计对比时请使用相同的认证模式，详情见 [GitScape 使用教程](https://github.com/os233/GitScape#config)。
+第一条更新公开数据，第二条复用本地快照。打开命令输出的 `preview.html` 查看 GitScape 生成的组件。封面、签名、首屏摘要和页脚请在主页仓库的 README 查看。与线上统计对比时请使用相同的认证模式，详情见 [GitScape 使用教程](https://github.com/os233/GitScape#config)。
 
 ## 自动升级和回退
 
