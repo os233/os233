@@ -13,7 +13,30 @@
   </picture>
 </p>
 
-<p align="center">做工具，也写笔记。 · <a href="https://os233.github.io/flow-ledger/">流水账 ↗</a></p>
+<p align="center">做自动化工具和安卓应用 · <a href="https://os233.github.io/flow-ledger/">流水账 ↗</a></p>
+
+<h2 align="center">精选项目</h2>
+
+<p align="center">
+  <img src="./assets/icons/GitScape.svg" width="22" alt="">&nbsp;<strong><a href="https://github.com/os233/GitScape">GitScape</a></strong> · <a href="https://github.com/os233/GitScape#quickstart">生成你的主页 ↗</a><br>
+  这个主页由它生成，每天自动更新</p>
+<p align="center">
+  <img src="./assets/icons/WaterReminder.svg" width="22" alt="">&nbsp;<strong><a href="https://github.com/os233/WaterReminder">WaterReminder</a></strong> · <a href="https://os233.github.io/WaterReminder/">试记一杯 ↗</a><br>
+  安卓喝水提醒，每杯水都记在本机</p>
+<p align="center">
+  <img src="./assets/icons/ok-pp.svg" width="22" alt="">&nbsp;<strong><a href="https://github.com/os233/ok-pp">ok-pp</a></strong> · <a href="https://github.com/os233/ok-pp#快速开始">快速开始 ↗</a><br>
+  《星布谷地》国际服 Windows 自动化</p>
+<p align="center">
+  <img src="./assets/icons/HuanMeow.svg" width="22" alt="">&nbsp;<strong><a href="https://github.com/os233/HuanMeow">HuanMeow</a></strong> · <a href="https://github.com/os233/HuanMeow#开发进度">开发进度 ↗</a><br>
+  《异环》安卓助手，后台功能验证中</p>
+<p align="center">
+  <img src="./assets/icons/ok-nte-trackless-realm.svg" width="22" alt="">&nbsp;<strong><a href="https://github.com/os233/ok-nte-trackless-realm">轨外之境插件</a></strong> <sub><a href="https://github.com/os233/ok-nte-trackless-realm/releases/tag/v1.0.19">发布 v1.0.19</a></sub><br>
+  自动挑战《异环》的轨外之境</p>
+<p align="center">
+  <img src="./assets/icons/ok-use-ok-mcp-orchestration.svg" width="22" alt="">&nbsp;<strong><a href="https://github.com/os233/ok-use-ok-mcp-orchestration">MCP 任务编排</a></strong><br>
+  串联窗口观察、MCP 任务执行和画面验收
+</p>
+<p align="center"><sub><a href="https://github.com/os233?tab=repositories">全部公开仓库 ↗</a></sub></p>
 
 <p align="center">
   <img src="./assets/icons/python.svg" width="148" alt="Python · 自动化">
@@ -46,40 +69,17 @@
 
 <p align="center"><sub>GitScape 活跃指数 · <a href="./assets/rank-snapshot.json">查看分项得分</a></sub></p>
 
-<h2 align="center">精选项目</h2>
-
-<p align="center">
-  <img src="./assets/icons/GitScape.svg" width="22" alt="">&nbsp;<strong><a href="https://github.com/os233/GitScape">GitScape</a></strong> <sub>置顶</sub> <sub>12/25</sub><br>
-  <sub>Python · 用像素山水、贡献曲线和项目动态生成 GitHub 主页</sub></p>
-<p align="center">
-  <img src="./assets/icons/HuanMeow.svg" width="22" alt="">&nbsp;<strong><a href="https://github.com/os233/HuanMeow">HuanMeow</a></strong> <sub>置顶</sub> <sub>12/24</sub><br>
-  <sub>Python · 环喵，《异环》Android 自动化助手</sub></p>
-<p align="center">
-  <img src="./assets/icons/ok-nte-trackless-realm.svg" width="22" alt="">&nbsp;<strong><a href="https://github.com/os233/ok-nte-trackless-realm">ok-nte-trackless-realm</a></strong> <sub>12/26</sub> <sub><a href="https://github.com/os233/ok-nte-trackless-realm/releases/tag/v1.0.17">发布 v1.0.17</a></sub><br>
-  <sub>《异环》轨外之境自动挑战插件</sub></p>
-<p align="center">
-  <strong><a href="https://github.com/os233/TiboResetWatch">TiboResetWatch</a></strong> <sub>12/26</sub><br>
-  <sub>Python · 追踪 Tibo 的 Codex / ChatGPT Work 额度重置公告，自动检查并去重提醒。</sub></p>
-<p align="center">
-  <img src="./assets/icons/ok-nte-rotation-skills.svg" width="22" alt="">&nbsp;<strong><a href="https://github.com/os233/ok-nte-rotation-skills">ok-nte-rotation-skills</a></strong> <sub>12/25</sub><br>
-  <sub>Python · 编写、校验与复盘《异环》队伍轮转</sub></p>
-<p align="center">
-  <img src="./assets/icons/ok-use-ok-mcp-orchestration.svg" width="22" alt="">&nbsp;<strong><a href="https://github.com/os233/ok-use-ok-mcp-orchestration">ok-use-ok-mcp-orchestration</a></strong> <sub>12/25</sub><br>
-  <sub>Python · 协调窗口观察、MCP 任务执行与画面验收</sub>
-</p>
-<p align="center"><sub><a href="https://github.com/os233?tab=repositories">全部公开仓库 ↗</a></sub></p>
-
 <details>
 <summary>最近在折腾 · 数据说明</summary>
 
 <ul>
-  <li><strong>ok-nte-trackless-realm</strong> · <a href="https://github.com/os233/ok-nte-trackless-realm/releases/tag/v1.0.17">发布 v1.0.17</a> · <sub>2026-12-26</sub></li>
+  <li><strong>GitScape</strong> · <a href="https://github.com/os233/GitScape/pull/1">支持作品展示布局、项目直达链接和离线预览切换</a> · <sub>2026-12-26</sub></li>
+  <li><strong>轨外之境插件</strong> · <a href="https://github.com/os233/ok-nte-trackless-realm/releases/tag/v1.0.19">发布 v1.0.19</a> · <sub>2026-12-26</sub></li>
+  <li><strong>WaterReminder</strong> · <a href="https://github.com/os233/WaterReminder/commit/c55981f6cc2c3436e4faf5ec1183cfa66b4d9b17">同步 0.3.2 正式版的海湾界面与伙伴图鉴说明</a> · <sub>2026-12-26</sub></li>
+  <li><strong>MCP 任务编排</strong> · <a href="https://github.com/os233/ok-use-ok-mcp-orchestration/commit/9082a6023fca55edf1bcd143a29dd45c94634921">核实登录控件并对齐后台点击位置，按授权短暂借用前台</a> · <sub>2026-12-26</sub></li>
+  <li><strong>异环队伍轮转</strong> · <a href="https://github.com/os233/ok-nte-rotation-skills/commit/933d9b150b685d61587f70c6fea2bb13392ba34a">复用编排技能的后台登录和窗口恢复检查</a> · <sub>2026-12-26</sub></li>
   <li><strong>TiboResetWatch</strong> · <a href="https://github.com/os233/TiboResetWatch/pull/2">双源交叉追踪 Tibo 重置公告</a> · <sub>2026-12-26</sub></li>
-  <li><strong>ok-nte-rotation-skills</strong> · <a href="https://github.com/os233/ok-nte-rotation-skills/commit/d7a5718c7740379453a0c743d1173a97db1b741d">新增终点站单路实战测轴与显式重置核验</a> · <sub>2026-12-25</sub></li>
-  <li><strong>ok-use-ok-mcp-orchestration</strong> · <a href="https://github.com/os233/ok-use-ok-mcp-orchestration/commit/7965675781b60542ef9f005437729f16184efd0d">按回执续查中断前的操作与回读证据</a> · <sub>2026-12-25</sub></li>
-  <li><strong>GitScape</strong> · <a href="https://github.com/os233/GitScape/commit/0d5a5c66366e83859779b69d274b50749fd6d18f">主分支检查通过后自动快进 stable 并更新主页接入教程</a> · <sub>2026-12-25</sub></li>
   <li><strong>HuanMeow</strong> · <a href="https://github.com/os233/HuanMeow/commit/abc464e2b95e1cf60fdf7f7b70eeea4a6ff77437">大厅点击前复核任务与会话，拒绝冲突窗口归属</a> · <sub>2026-12-24</sub></li>
-  <li><strong>WaterReminder</strong> · <a href="https://github.com/os233/WaterReminder/commit/75c8ab72fbcce30053bbcf56461d9dd566d49557">优化仓库 README 的 SEO 关键词</a> · <sub>2026-12-19</sub></li>
   <li><strong>Flow Ledger</strong> · <a href="https://github.com/os233/flow-ledger/commit/eaf989005cefdd5ab7c03750126ef2a9f87b32cf">优化仓库 README 的 SEO 关键词</a> · <sub>2026-12-19</sub></li>
 </ul>
 
