@@ -3,33 +3,46 @@ user = "os233"
 
 # 账号专属内容按小写登录名隔离。
 [profiles.os233]
-components = ["banner", "signature", "intro", "skills", "activity", "metrics", "projects", "recent", "footer"]
+components = ["banner", "signature", "intro", "projects", "skills", "activity", "metrics", "recent", "footer"]
 signature_lines = ["Build useful tools.", "Automate repetitive work.", "Keep what works."]
-intro = "做工具，也写笔记。"
+intro = "做自动化工具和安卓应用"
 link_title = "流水账 ↗"
 link_url = "https://os233.github.io/flow-ledger/"
 skills = ["python", "javascript", "kotlin", "githubactions"]
-pinned_projects = ["GitScape", "HuanMeow"]
+# 前四项固定，剩下两个位置留给最近更新的项目。
+pinned_projects = ["GitScape", "WaterReminder", "ok-pp", "HuanMeow"]
+project_layout = "showcase"
 project_icons = [
   "GitScape", "HuanMeow", "ok-nte-trackless-realm", "ok-nte-rotation-skills",
   "ok-use-ok-mcp-orchestration", "WaterReminder", "flow-ledger", "ok-pp",
-  "kanso-ai-kanban", "issue-report-writing", "ok-dsa",
+  "kanso-ai-kanban", "issue-report-writing", "ok-dsa", "TiboResetWatch",
 ]
 footer_text = "Keep what works."
 
 [profiles.os233.names]
 flow-ledger = "Flow Ledger"
 kanso-ai-kanban = "Kanso"
+ok-nte-trackless-realm = "轨外之境插件"
+ok-nte-rotation-skills = "异环队伍轮转"
+ok-use-ok-mcp-orchestration = "MCP 任务编排"
+
+[profiles.os233.project_links]
+GitScape = { label = "生成你的主页", url = "https://github.com/os233/GitScape#quickstart" }
+WaterReminder = { label = "试记一杯", url = "https://os233.github.io/WaterReminder/" }
+ok-pp = { label = "快速开始", url = "https://github.com/os233/ok-pp#快速开始" }
+HuanMeow = { label = "开发进度", url = "https://github.com/os233/HuanMeow#开发进度" }
+flow-ledger = { label = "读笔记", url = "https://os233.github.io/flow-ledger/" }
 
 [profiles.os233.captions]
-flow-ledger = "Markdown 笔记与数字花园"
-ok-pp = "星布谷地 Windows 自动化工具"
-WaterReminder = "Android 喝水提醒与饮水记录"
-GitScape = "用像素山水、贡献曲线和项目动态生成 GitHub 主页"
-HuanMeow = "环喵，《异环》Android 自动化助手"
-ok-nte-trackless-realm = "《异环》轨外之境自动挑战插件"
-ok-nte-rotation-skills = "编写、校验与复盘《异环》队伍轮转"
-ok-use-ok-mcp-orchestration = "协调窗口观察、MCP 任务执行与画面验收"
-kanso-ai-kanban = "集成 AI 与文档的本地项目看板"
+GitScape = "这个主页由它生成，每天自动更新"
+WaterReminder = "安卓喝水提醒，每杯水都记在本机"
+ok-pp = "《星布谷地》国际服 Windows 自动化"
+HuanMeow = "《异环》安卓助手，后台功能验证中"
+flow-ledger = "用 Markdown 记灵感、项目进展和开发笔记"
+ok-nte-trackless-realm = "自动挑战《异环》的轨外之境"
+ok-nte-rotation-skills = "编写、校验和复盘《异环》的队伍出招顺序"
+ok-use-ok-mcp-orchestration = "串联窗口观察、MCP 任务执行和画面验收"
+kanso-ai-kanban = "把会议纪要拆成可编辑的待办，放进本地看板"
 issue-report-writing = "从排查记录整理出可复现的问题报告"
 ok-dsa = "基于 ok-script 的 Python 自动化项目模板"
+TiboResetWatch = "追踪 Codex 与 Work 的额度重置公告"
