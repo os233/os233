@@ -1,0 +1,54 @@
+<svg width="418" height="157" viewBox="-4 -4 352 132" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>ok-pp · 《星布谷地》自动钓鱼 · 快速开始</title>
+<style>
+.bg{fill:#fff0d8}.name{fill:#623816}.sub{fill:#7c4b26}.link{fill:#98420b}
+@media(prefers-color-scheme:dark){.bg{fill:#3b2720}.name{fill:#f5f7ff}.sub{fill:#f4d6b1}.link{fill:#ffc084}}
+text{font-family:system-ui, sans-serif}
+@media(max-width:285px){text.sub,text.link{font-size:18px}path.link{transform:translate(12px,-1px)}}
+</style>
+<defs>
+<clipPath id="edge">
+<rect width="344" height="124" rx="11"/>
+</clipPath>
+</defs>
+<g clip-path="url(#edge)">
+<rect width="344" height="124" class="bg"/>
+<g transform="translate(204 0) scale(2)" shape-rendering="crispEdges">
+<circle cx="47" cy="31" r="26" fill="#ffbd62" opacity="0.22"/>
+<circle cx="47" cy="31" r="20" fill="#ffcf8b" opacity="0.32"/>
+<circle cx="47" cy="31" r="14" fill="#ffac54" opacity="1"/>
+<circle cx="47" cy="31" r="11" fill="#ffdf80" opacity="1"/>
+<path fill="#fff6c9" d="M34 29h18v1h-18zM40 34h19v1h-19zM53 24h17v1h-17zM55 26h13v1h-13z"/>
+<path fill="#a9675a" d="M4 49h5v-5h4v-5h8v-4h6v3h3v2h8v2h13v-2h5v-3h3v-3h6v-3h5v31H10v-4H4z"/>
+<path fill="#f59852" d="M8 43h62v19H14v-3H8z"/>
+<path fill="#ffe097" d="M40 49h4v1h-4zM36 49h6v1h-6zM43 57h6v1h-6zM40 62h4v1h-4zM41 62h5v1h-5zM43 43h2v1h-2zM44 56h2v1h-2zM41 53h4v1h-4zM39 58h3v1h-3zM44 56h8v1h-8zM48 62h2v1h-2zM46 58h7v1h-7zM39 46h6v1h-6zM47 54h8v1h-8zM42 58h6v1h-6zM48 58h6v1h-6zM40 61h5v1h-5zM47 52h8v1h-8zM49 56h6v1h-6zM48 51h7v1h-7zM36 52h2v1h-2zM41 58h6v1h-6zM47 56h3v1h-3z"/>
+<path fill="#874c52" d="M12 50H5v-2H1v-4h3v1h2v-4h3v-5h2v5h3v4h3v-4h3v7h17v3H12zM57 41h5v-4h4v-4h4v12H57z"/>
+<path fill="#503646" d="M0 50h43v3h-3v6h-2v-6H23v6h-2v-6h-6v3h-4v-2H4v-1H0z"/>
+<path fill="#d8804d" d="M6 49h32v1H6zM27 51h10v1H27z"/>
+<g transform="translate(20 32) scale(1)">
+<path fill="#653934" d="M3 5h10v1h2v2h-3v5h-2v3H8v2H1v-2H0v-6h2V8H0V6h3zM9 14h6v1h1v5h-3v-3H9z"/>
+<path fill="#34364b" d="M0 6h14v2h-2v4H9v2h2v2H9v2H1v-7h2V8H0z"/>
+<path fill="#ffd5a2" d="M6 8h5v4H9v1H6z"/>
+<path fill="#4c353a" d="M9 9h1v2h-1z"/>
+<path fill="#e8853e" d="M0 6h3V4h1V2h1V1h5v1h1v2h1v2h3v1H0z"/>
+<path fill="#ffcd65" d="M5 2h5v2h-5z"/>
+<path fill="#ffc253" d="M1 5h12v1h-12z"/>
+<path fill="#b24b44" d="M4 4h8v1h-8z"/>
+<path fill="#578284" d="M3 12h3v2h3v2H6v1H2v-4h1z"/>
+<path fill="#ffd6a3" d="M12 13h3v2h-3z"/>
+</g>
+<path d="M34 46Q57 9 62 25" stroke="#493448" stroke-width="1.5" fill="none"/>
+<path d="M62 25v22" stroke="#914347" stroke-width=".65"/>
+<path fill="#ba3841" d="M61 45h3v4h-3z"/>
+<path fill="#ffffb1" d="M61 47h3v1h-3z"/>
+<path fill="#ffe9b2" d="M57 50h10v1h-10zM59 52h6v1h-6z"/>
+<path fill="#4c3748" d="M3 51h4v-3h5v5h5v2h3v3h5v1h7v3H17v-2H9v-2H6v-3H3zM47 62h7v-3h6v-3h4v-4h3v4h3v6z"/>
+<path fill="#ef9743" d="M12 16h1v2h2v1h-2v2h-1v-2h-2v-1h2zM33 9h1v2h2v1h-2v2h-1v-2h-2v-1h2z"/>
+<path fill="#a45335" d="M43 10h2v1h1v1h1v-1h2v-1h2v1h-2v1h-1v1h-3v-1h-1v-1h-1zM24 22h2v1h1v1h-2v-1h-1zM27 23h2v-1h1v1h-1v1h-2z"/>
+</g>
+</g>
+<text class="name" x="19" y="39" font-size="22" letter-spacing="-.5" font-weight="730">ok-pp</text>
+<text class="sub" x="20" y="66" font-size="15">《星布谷地》自动钓鱼</text>
+<text x="20" y="101" font-size="15" font-weight="600" class="link">快速开始</text>
+<path class="link" d="M88 90h10v10h-2v-6l-8 8-2-2 8-8h-6z"/>
+</svg>

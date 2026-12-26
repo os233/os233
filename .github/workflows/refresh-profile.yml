@@ -11,11 +11,13 @@ on:
       - '.github/workflows/refresh-profile.yml'
       - '.gitscape/profile.toml'
       - '.gitscape/icons/**'
+      - '.gitscape/art/**'
   pull_request:
     paths:
       - '.github/workflows/refresh-profile.yml'
       - '.gitscape/profile.toml'
       - '.gitscape/icons/**'
+      - '.gitscape/art/**'
       - 'README.md'
       - 'assets/**'
 
@@ -70,11 +72,19 @@ jobs:
           if os.environ["GITHUB_REPOSITORY_OWNER"] not in banner:
               raise ValueError("Unexpected preview account")
           icons = list(Path(".gitscape/icons").glob("*.svg"))
-          for icon in icons:
+          art = list(Path(".gitscape/art").glob("*.svg"))
+          for icon in icons + art:
               if ET.parse(icon).getroot().tag != "{http://www.w3.org/2000/svg}svg":
                   raise ValueError(f"Invalid project SVG: {icon}")
           published = {p.as_posix() for p in Path("assets").rglob("*") if p.is_file()}
           readme = Path("README.md").read_text(encoding="utf-8")
+          start, end = "<!-- gitscape:start -->", "<!-- gitscape:end -->"
+          if readme.count(start) != 1 or readme.count(end) != 1 or readme.index(start) >= readme.index(end):
+              raise ValueError("Expected a single GitScape region in README.md")
+          header = readme.split(start)[0]
+          artwork = set(re.findall(r'(?:src|srcset)="\./(\.gitscape/art/[^"]+)"', header))
+          if not artwork or artwork - {p.as_posix() for p in art}:
+              raise ValueError("Check README artwork paths")
           links = set(re.findall(r'(?:src|srcset|href)="\./(assets/[^"]+)"', readme))
           if not links or links - published:
               raise SystemExit(f"Check README asset links: {sorted(links - published)}")
@@ -141,7 +151,15 @@ jobs:
           if not links or links - assets:
               raise ValueError(f"Missing generated assets: {sorted(links - assets)}")
           print(f"Verified {len(assets)} generated assets and {len(links)} links")
-          shutil.copyfile(profile / "README.md", "README.md")
+          # Keep the hand-authored cover, project links and footer across daily refreshes.
+          readme = Path("README.md")
+          current = readme.read_text(encoding="utf-8")
+          start, end = "<!-- gitscape:start -->", "<!-- gitscape:end -->"
+          if current.count(start) != 1 or current.count(end) != 1 or current.index(start) >= current.index(end):
+              raise ValueError("Expected a single GitScape region in README.md")
+          prefix, _, rest = current.partition(start)
+          _, _, suffix = rest.partition(end)
+          readme.write_text(prefix + start + "\n\n" + page.rstrip() + "\n\n" + end + suffix, encoding="utf-8")
           shutil.copytree(profile / "assets", "assets", dirs_exist_ok=True)
           print(f"GitScape {stats['date']} · {stats['user']} · {stats['rank']} {stats['score']}/100")
           PY

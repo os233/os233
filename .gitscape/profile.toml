@@ -1,23 +1,18 @@
-# 在这里维护主页内容，README.md 与 assets/ 由 Actions 生成。
+# GitScape 只更新 README.md 两个标记之间的内容和 assets/ 下的图表。
 user = "os233"
 
 # 账号专属内容按小写登录名隔离。
 [profiles.os233]
-components = ["banner", "signature", "intro", "projects", "skills", "activity", "metrics", "recent", "footer"]
-signature_lines = ["Build useful tools.", "Automate repetitive work.", "Keep what works."]
-intro = "做自动化工具和安卓应用"
-link_title = "流水账 ↗"
-link_url = "https://os233.github.io/flow-ledger/"
+components = ["projects", "skills", "activity", "metrics", "recent"]
 skills = ["python", "javascript", "kotlin", "githubactions"]
 # 前四项固定，剩下两个位置留给最近更新的项目。
-pinned_projects = ["GitScape", "WaterReminder", "ok-pp", "HuanMeow"]
+pinned_projects = ["WaterReminder", "ok-pp", "HuanMeow", "ok-use-ok-mcp-orchestration"]
 project_layout = "showcase"
 project_icons = [
   "GitScape", "HuanMeow", "ok-nte-trackless-realm", "ok-nte-rotation-skills",
   "ok-use-ok-mcp-orchestration", "WaterReminder", "flow-ledger", "ok-pp",
   "kanso-ai-kanban", "issue-report-writing", "ok-dsa", "TiboResetWatch",
 ]
-footer_text = "Keep what works."
 
 [profiles.os233.names]
 flow-ledger = "Flow Ledger"
@@ -27,14 +22,13 @@ ok-nte-rotation-skills = "异环队伍轮转"
 ok-use-ok-mcp-orchestration = "MCP 任务编排"
 
 [profiles.os233.project_links]
-GitScape = { label = "生成你的主页", url = "https://github.com/os233/GitScape#quickstart" }
 WaterReminder = { label = "试记一杯", url = "https://os233.github.io/WaterReminder/" }
 ok-pp = { label = "快速开始", url = "https://github.com/os233/ok-pp#快速开始" }
 HuanMeow = { label = "开发进度", url = "https://github.com/os233/HuanMeow#开发进度" }
 flow-ledger = { label = "读笔记", url = "https://os233.github.io/flow-ledger/" }
 
 [profiles.os233.captions]
-GitScape = "这个主页由它生成，每天自动更新"
+GitScape = "自动更新 GitHub 主页上的项目动态与统计"
 WaterReminder = "安卓喝水提醒，每杯水都记在本机"
 ok-pp = "《星布谷地》国际服 Windows 自动化"
 HuanMeow = "《异环》安卓助手，后台功能验证中"

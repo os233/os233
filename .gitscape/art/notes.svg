@@ -1,0 +1,54 @@
+<svg width="418" height="157" viewBox="-4 -4 352 132" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>流水账 · 灵感、踩坑和开发笔记 · 翻翻看</title>
+<style>
+.bg{fill:#e7f5e9}.name{fill:#204934}.sub{fill:#38614c}.link{fill:#156244}
+@media(prefers-color-scheme:dark){.bg{fill:#16352d}.name{fill:#f5f7ff}.sub{fill:#c1e0ca}.link{fill:#91e6b3}}
+text{font-family:system-ui, sans-serif}
+@media(max-width:285px){text.sub,text.link{font-size:18px}path.link{transform:translate(12px,-1px)}}
+</style>
+<defs>
+<clipPath id="edge">
+<rect width="344" height="124" rx="11"/>
+</clipPath>
+</defs>
+<g clip-path="url(#edge)">
+<rect width="344" height="124" class="bg"/>
+<g transform="translate(204 0) scale(2)" shape-rendering="crispEdges">
+<circle cx="38" cy="32" r="26" fill="#64b595" opacity="0.22"/>
+<circle cx="38" cy="32" r="19" fill="#8fd7aa" opacity="0.18"/>
+<path fill="#70b995" d="M1 50h2v-9h3v-4h5v-8h4v1h2v10h4v-4h4v15h28v-8h4v-4h4v-6h3v-3h4v12h3v23H30V61H18v-1H9v-3H4v-3H1z"/>
+<path fill="#408a77" d="M0 51h7v-6h5v-6h3v6h3v7h32v-6h8v-3h5v6h2v-5h6v19H30V60H16v-3H5v-3H0z"/>
+<path fill="#296455" d="M9 55h8v-2h14v-3h5v5h21v-2h5v-2h5v-1h4v13H29v-3H17v-2H9z"/>
+<g transform="translate(15 11) scale(1)">
+<path fill="#345b52" d="M0 10h5V8h16v2h4V8h17v2h5v33H31v1h-4v2H17v-2h-5v-1H0z"/>
+<path fill="#b96242" d="M1 12h45v30h-45z"/>
+<path fill="#f9aa52" d="M1 10h3v30h14v2H1zM44 10h2v32H29v-2h15z"/>
+<path fill="#bb9876" d="M3 8h38v30h2v3H27v1h-9v-1H3z"/>
+<path fill="#ffe2a4" d="M4 8h39v32H28v1h-9v-1H4z"/>
+<path fill="#fff9db" d="M5 6h12v1h4v1h2v30h-2v-1h-5v-1H5zM25 9h2V7h4V6h11v30H30v1h-3v1h-2z"/>
+<path fill="#eccb8d" d="M23 9h2v31h-2z"/>
+<path fill="#fae6b8" d="M20 9h2v27h-2z"/>
+<path fill="#f4daa8" d="M26 9h2v27h-2z"/>
+<path fill="#92b7a4" d="M8 13h9v1h-9zM8 16h10v1h-10zM8 19h8v1h-8zM8 24h11v1h-11zM8 27h6v1h-6zM8 30h9v1h-9zM30 14h8v1h-8zM30 17h9v1h-9zM30 20h6v1h-6zM30 25h10v1h-10zM30 28h8v1h-8zM30 31h8v1h-8z"/>
+<path fill="#eb7752" d="M11 5h3v11h-3z"/>
+<path fill="#eb7752" d="M11 16v2h1v-2h1v2h1v-2z"/>
+</g>
+<g transform="translate(38 6) scale(1)">
+<path fill="#296953" d="M0 15h1V9h2V6h2V3h2V2h4V1h4v5h-2v3h-3v2H4v1H2v6H0zM0 12h-6v-2h-3V8h-1V4h4v1h3v2h2v2h1z"/>
+<path fill="#69bc68" d="M1 11V8h2V5h2V3h2V2h4V1h4v2h-4v2H7v2H5v1H3v3zM-10 4h4v1h3v2h2v2h-3V7h-4v-1h-2z"/>
+</g>
+<g transform="translate(44 28) scale(1)">
+<path fill="#845335" d="M0 21v-5h2v-3h3v-3h3V7h3V4h3V1h2V0h4v2h2v4h-2v2h-2v2h-3v3h-3v3H9v3H5v1H3v1z"/>
+<path fill="#fcad3c" d="M2 16h1v-2h3v-3h3V8h3V5h2V4h2v2h2v2h-2v1h-2v3h-3v3H8v3H4z"/>
+<path fill="#ffdf8c" d="M2 16h3v3H1v-2h1zM4 14h2v-3h3V8h3V5h2v2h-1v2h-3v3H7v3H4z"/>
+<path fill="#fa8667" d="M15 3h2V1h2v1h1v1h1v2h-2v2h-1V5h-2z"/>
+</g>
+<path fill="#72b387" d="M9 17h1v2h2v1h-2v2h-1v-2h-2v-1h2zM60 12h1v2h2v1h-2v2h-1v-2h-2v-1h2zM2 30h1v2h2v1h-2v2h-1v-2h-2v-1h2z"/>
+<path fill="#fff2a6" d="M13 47h2v3h-2zM12 48h4v1h-4zM64 53h4v1h-4zM65 52h2v3h-2zM27 8h2v2h-2zM8 51h1v1h-1z"/>
+</g>
+</g>
+<text class="name" x="19" y="39" font-size="22" letter-spacing="-.5" font-weight="730">流水账</text>
+<text class="sub" x="20" y="66" font-size="15">灵感、踩坑和开发笔记</text>
+<text x="20" y="101" font-size="15" font-weight="600" class="link">翻翻看</text>
+<path class="link" d="M73 90h10v10h-2v-6l-8 8-2-2 8-8h-6z"/>
+</svg>

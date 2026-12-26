@@ -1,0 +1,50 @@
+<svg width="418" height="157" viewBox="-4 -4 352 132" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>WaterReminder · 点一下通知，记一杯水 · 试记一杯</title>
+<style>
+.bg{fill:#e1f3fb}.name{fill:#153a5e}.sub{fill:#365772}.link{fill:#006499}
+@media(prefers-color-scheme:dark){.bg{fill:#102b43}.name{fill:#f5f7ff}.sub{fill:#bcdde9}.link{fill:#79dbff}}
+text{font-family:system-ui, sans-serif}
+@media(max-width:285px){text.sub,text.link{font-size:18px}path.link{transform:translate(12px,-1px)}}
+</style>
+<defs>
+<clipPath id="edge">
+<rect width="344" height="124" rx="11"/>
+</clipPath>
+</defs>
+<g clip-path="url(#edge)">
+<rect width="344" height="124" class="bg"/>
+<g transform="translate(204 0) scale(2)" shape-rendering="crispEdges">
+<circle cx="44" cy="36" r="27" fill="#56c5e6" opacity="0.23"/>
+<circle cx="44" cy="36" r="21" fill="#73d4ed" opacity="0.24"/>
+<path fill="#7ac8e4" d="M-8 50H0V47H8V44H18V47H33V43H49V45H63V42H72V64H-8z"/>
+<path fill="#aadfed" d="M-16 59h4v-2h4v-3H0v-2h12v2h9v5H0v4h-16z"/>
+<path fill="#4f9fd3" d="M0 56h8v-2h6v-3h8v-2h10v2h6v3h11v-2h11v-2h7v-1h5v15H0z"/>
+<g transform="translate(6 19) scale(1)">
+<path fill="#204572" d="M2 7h5v1h3v2h1V8h2V6h3V5h4v6h-2v2h-2v1h-3v5h6v-2h3v-2h4v-2h6v-1h11v1h5v2h4v2h2v2h2v3h1v7h-1v4h-3v3h-5v2H26v-1h-5v-2h-4v-2h-3v-2h-2v-2h-2v-3H8v-4H7v-7H5v-1H3v-2H2z"/>
+<path fill="#258cc5" d="M3 8h4v1h2v2h3V9h2V7h3V6h2v4h-2v2h-2v1h-3v8h8v-3h3v-2h4v-2h5v-1h11v1h5v2h3v2h2v2h2v3h1v6h-2v-1h-6v1H38v2H25v1H15v-2h-2v-2h-2v-3H9v-4H8v-7H6v-1H4v-2H3z"/>
+<path fill="#42bbe2" d="M4 8h3v2H4zM8 15h2v6H8zM14 8h3V6h2v2h-2v2h-3zM17 23h4v-4h3v-3h3v-2h5v-1h11v1h5v2h3v2h2v2h2v2H44v-1H32v1h-5v1h-4v1h-6z"/>
+<path fill="#93e9f6" d="M25 18h3v-2h6v-1h8v2h-8v1h-6v2h-3zM45 15h2v2h-2zM15 22h5v1h-5z"/>
+<path fill="#fff5d9" d="M23 32h11v-2h8v-1h10v-1h4v4h-3v3h-5v2H26v-1h-4v-2h-2v-1h3z"/>
+<path fill="#aacddb" d="M34 33h1v3h-1zM39 32h1v5h-1zM44 31h1v5h-1zM49 30h1v4h-1z"/>
+<path fill="#132850" d="M43 23h4v4h-4z"/>
+<path fill="#edffff" d="M45 23h1v2h-1z"/>
+<path fill="#ff9891" d="M39 27h4v2h-4z"/>
+<path fill="#194776" d="M52 27h4v2h-4zM50 26h2v2h-2z"/>
+<path fill="#225080" d="M21 28h3v2h3v-1h3v3h-1v3h-2v2h-2v1h-7v-3h1v-2h2z"/>
+<path fill="#2379be" d="M22 28h4v2h3v2h-2v2h-2v2h-5v-2h1v-4h1z"/>
+<path fill="#6bd5e8" d="M21 34h3v1h-3z"/>
+</g>
+<path fill="#249ecf" d="M40 28v-6h-2v-3h-2v-1h-4v3h-2v-1h-1v-4h2v-2h5v1h3v3h2v-4h2v-3h5v1h2v4h-1v1h-2v-2h-3v3h-2v10zM25 21h2v3h-2zM51 18h2v3h-2z"/>
+<path fill="#70d9ee" d="M32 14h4v2h-4zM43 12h4v1h-4zM40 24h2v3h-2z"/>
+<path fill="#4db2d8" d="M21 9h1v2h2v1h-2v2h-1v-2h-2v-1h2zM57 6h1v2h2v1h-2v2h-1v-2h-2v-1h2zM65 24h1v2h2v1h-2v2h-1v-2h-2v-1h2zM2 34h1v2h2v1h-2v2h-1v-2h-2v-1h2z"/>
+<path fill="#ffffff" d="M15 12h1v2h-1zM27 3h2v2h-2zM5 45h7v1h-7zM56 52h5v1h-5z"/>
+<path fill="#3377b4" d="M-3 62v-3h6v-2h7v-2h7v-2h6v3h9v3h17v-2h7v-1h6v-2h8v8z"/>
+<path fill="#b7f5fc" d="M7 55h4v-2h6v-2h6v2h-5v2h-7v1H7zM43 58h9v-2h7v2h-6v1H43zM63 52h7v2h-7z"/>
+<path fill="#6bc4ee" d="M9 59h9v1h-9zM25 57h6v1h-6zM54 60h14v1h-14z"/>
+</g>
+</g>
+<text class="name" x="19" y="39" font-size="22" letter-spacing="-.5" font-weight="730">WaterReminder</text>
+<text class="sub" x="20" y="66" font-size="15">点一下通知，记一杯水</text>
+<text x="20" y="101" font-size="15" font-weight="600" class="link">试记一杯</text>
+<path class="link" d="M88 90h10v10h-2v-6l-8 8-2-2 8-8h-6z"/>
+</svg>

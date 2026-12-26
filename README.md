@@ -1,25 +1,21 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/horizon.svg">
-    <img src="./assets/horizon-light.svg" width="720" alt="os233">
-  </picture>
+  <img src="./.gitscape/art/harbor.svg" width="830" alt="os233 · 海边的灯塔与归帆">
 </p>
 
 <p align="center">
-  <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="./assets/signature-static.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/signature-dark.svg">
-    <img width="360" alt="Build useful tools. Automate repetitive work. Keep what works." src="./assets/signature-light.svg">
-  </picture>
+  <a href="https://os233.github.io/WaterReminder/"><img src="./.gitscape/art/tide.svg" alt="WaterReminder · 点一下通知，记一杯水 · 试记一杯"></a>
+  <a href="https://os233.github.io/flow-ledger/"><img src="./.gitscape/art/notes.svg" alt="流水账 · 灵感、踩坑和开发笔记 · 翻翻看"></a>
+  <a href="https://github.com/os233/ok-pp#快速开始"><img src="./.gitscape/art/pond.svg" alt="ok-pp · 《星布谷地》自动钓鱼 · 快速开始"></a>
+  <a href="https://github.com/os233/HuanMeow#开发进度"><img src="./.gitscape/art/cat.svg" alt="HuanMeow · 《异环》安卓助手测试中 · 开发进度"></a>
 </p>
 
-<p align="center">做自动化工具和安卓应用 · <a href="https://os233.github.io/flow-ledger/">流水账 ↗</a></p>
+<details>
+<summary>项目源码、技术栈与开发动态</summary>
+
+<!-- gitscape:start -->
 
 <h2 align="center">精选项目</h2>
 
-<p align="center">
-  <img src="./assets/icons/GitScape.svg" width="22" alt="">&nbsp;<strong><a href="https://github.com/os233/GitScape">GitScape</a></strong> · <a href="https://github.com/os233/GitScape#quickstart">生成你的主页 ↗</a><br>
-  这个主页由它生成，每天自动更新</p>
 <p align="center">
   <img src="./assets/icons/WaterReminder.svg" width="22" alt="">&nbsp;<strong><a href="https://github.com/os233/WaterReminder">WaterReminder</a></strong> · <a href="https://os233.github.io/WaterReminder/">试记一杯 ↗</a><br>
   安卓喝水提醒，每杯水都记在本机</p>
@@ -30,11 +26,14 @@
   <img src="./assets/icons/HuanMeow.svg" width="22" alt="">&nbsp;<strong><a href="https://github.com/os233/HuanMeow">HuanMeow</a></strong> · <a href="https://github.com/os233/HuanMeow#开发进度">开发进度 ↗</a><br>
   《异环》安卓助手，后台功能验证中</p>
 <p align="center">
-  <img src="./assets/icons/ok-nte-trackless-realm.svg" width="22" alt="">&nbsp;<strong><a href="https://github.com/os233/ok-nte-trackless-realm">轨外之境插件</a></strong> <sub><a href="https://github.com/os233/ok-nte-trackless-realm/releases/tag/v1.0.19">发布 v1.0.19</a></sub><br>
-  自动挑战《异环》的轨外之境</p>
-<p align="center">
   <img src="./assets/icons/ok-use-ok-mcp-orchestration.svg" width="22" alt="">&nbsp;<strong><a href="https://github.com/os233/ok-use-ok-mcp-orchestration">MCP 任务编排</a></strong><br>
-  观察窗口，执行任务并核对画面
+  观察窗口，执行任务并核对画面</p>
+<p align="center">
+  <img src="./assets/icons/GitScape.svg" width="22" alt="">&nbsp;<strong><a href="https://github.com/os233/GitScape">GitScape</a></strong><br>
+  自动更新 GitHub 主页上的项目动态与统计</p>
+<p align="center">
+  <img src="./assets/icons/ok-nte-trackless-realm.svg" width="22" alt="">&nbsp;<strong><a href="https://github.com/os233/ok-nte-trackless-realm">轨外之境插件</a></strong> <sub><a href="https://github.com/os233/ok-nte-trackless-realm/releases/tag/v1.0.19">发布 v1.0.19</a></sub><br>
+  自动挑战《异环》的轨外之境
 </p>
 <p align="center"><sub><a href="https://github.com/os233?tab=repositories">全部公开仓库 ↗</a></sub></p>
 
@@ -93,7 +92,8 @@ GitScape 指数衡量近期活跃和公开项目参与情况。满分 100，活�
 
 </details>
 
-<p align="center">
-  <img src="./assets/ridge.svg" width="540" alt=""><br>
-  <sub>Keep what works.</sub>
-</p>
+<!-- gitscape:end -->
+
+</details>
+
+<p align="center"><sub><a href="https://github.com/os233?tab=repositories">全部仓库 ↗</a>　·　由 <a href="https://github.com/os233/GitScape">GitScape</a> 每日更新</sub></p>
