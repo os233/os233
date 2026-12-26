@@ -1,8 +1,17 @@
 <p align="center">
-  <img src="./.gitscape/art/harbor.svg" width="720" alt="os233 · 海边的灯塔与归帆">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="./.gitscape/art/harbor-static.svg">
+    <img src="./.gitscape/art/harbor.svg" width="720" alt="os233 · 海边的灯塔与归帆">
+  </picture>
 </p>
 
-<p align="center"><strong>做自动化工具和安卓应用</strong> · <a href="https://os233.github.io/flow-ledger/">流水账</a></p>
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="./assets/signature-static.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/signature-dark.svg">
+    <img width="360" alt="Build useful tools. Automate repetitive work. Keep what works." src="./assets/signature-light.svg">
+  </picture>
+</p>
 
 <!-- gitscape:start -->
 
@@ -88,6 +97,8 @@ GitScape 指数衡量近期活跃和公开项目参与情况。满分 100，活�
 
 <!-- gitscape:end -->
 
-<p align="center"><em>Keep what works.</em><br>
+<p align="center">
+  <img src="./assets/ridge.svg" width="540" alt=""><br>
+  <em>Keep what works.</em><br>
   <sub>由 <a href="https://github.com/os233/GitScape">GitScape</a> 每日更新</sub>
 </p>
