@@ -2,7 +2,7 @@
   <img src="./.gitscape/art/harbor.svg" width="720" alt="os233 · 海边的灯塔与归帆">
 </p>
 
-<p align="center"><strong>做自动化工具和安卓应用</strong> · <a href="https://os233.github.io/flow-ledger/">流水账 ↗</a></p>
+<p align="center"><strong>做自动化工具和安卓应用</strong> · <a href="https://os233.github.io/flow-ledger/">流水账</a></p>
 
 <!-- gitscape:start -->
 
@@ -22,10 +22,10 @@
   安卓喝水提醒，每杯水都记在本机</p>
 <p align="center">
   <img src="./assets/icons/ok-pp.svg" width="22" alt="">&nbsp;<strong><a href="https://github.com/os233/ok-pp">ok-pp</a></strong> · <a href="https://github.com/os233/ok-pp#快速开始">快速开始 ↗</a><br>
-  《星布谷地》国际服 Windows 自动化</p>
+  《星布谷地》国际服 PC 自动化</p>
 <p align="center">
   <img src="./assets/icons/HuanMeow.svg" width="22" alt="">&nbsp;<strong><a href="https://github.com/os233/HuanMeow">HuanMeow</a></strong> · <a href="https://github.com/os233/HuanMeow#开发进度">开发进度 ↗</a><br>
-  《异环》安卓助手，后台功能验证中</p>
+  《异环》安卓助手，后台验证中</p>
 <p align="center">
   <img src="./assets/icons/ok-use-ok-mcp-orchestration.svg" width="22" alt="">&nbsp;<strong><a href="https://github.com/os233/ok-use-ok-mcp-orchestration">MCP 任务编排</a></strong><br>
   观察窗口，执行任务并核对画面</p>

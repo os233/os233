@@ -30,8 +30,8 @@ flow-ledger = { label = "读笔记", url = "https://os233.github.io/flow-ledger/
 [profiles.os233.captions]
 GitScape = "这个主页由它生成，每天自动更新"
 WaterReminder = "安卓喝水提醒，每杯水都记在本机"
-ok-pp = "《星布谷地》国际服 Windows 自动化"
-HuanMeow = "《异环》安卓助手，后台功能验证中"
+ok-pp = "《星布谷地》国际服 PC 自动化"
+HuanMeow = "《异环》安卓助手，后台验证中"
 flow-ledger = "用 Markdown 记灵感、项目进展和开发笔记"
 ok-nte-trackless-realm = "自动挑战《异环》的轨外之境"
 ok-nte-rotation-skills = "编写、校验和复盘《异环》的队伍出招顺序"
