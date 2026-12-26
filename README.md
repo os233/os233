@@ -1,12 +1,12 @@
 <p align="center">
-  <img src="./.gitscape/art/harbor.svg" width="830" alt="os233 · 海边的灯塔与归帆">
+  <img src="./.gitscape/art/harbor.svg" width="750" alt="os233 · 海边的灯塔与归帆">
 </p>
 
 <p align="center">
-  <a href="https://os233.github.io/WaterReminder/"><img src="./.gitscape/art/tide.svg" alt="WaterReminder · 点一下通知，记一杯水 · 试记一杯"></a>
-  <a href="https://os233.github.io/flow-ledger/"><img src="./.gitscape/art/notes.svg" alt="流水账 · 灵感、踩坑和开发笔记 · 翻翻看"></a>
-  <a href="https://github.com/os233/ok-pp#快速开始"><img src="./.gitscape/art/pond.svg" alt="ok-pp · 《星布谷地》自动钓鱼 · 快速开始"></a>
-  <a href="https://github.com/os233/HuanMeow#开发进度"><img src="./.gitscape/art/cat.svg" alt="HuanMeow · 《异环》安卓助手测试中 · 开发进度"></a>
+  <a href="https://os233.github.io/WaterReminder/"><img width="378" src="./.gitscape/art/tide.svg" alt="WaterReminder · 点一下通知，记一杯水 · 试记一杯"></a>
+  <a href="https://os233.github.io/flow-ledger/"><img width="378" src="./.gitscape/art/notes.svg" alt="流水账 · 灵感、踩坑和开发笔记 · 翻翻看"></a>
+  <a href="https://github.com/os233/ok-pp#快速开始"><img width="378" src="./.gitscape/art/pond.svg" alt="ok-pp · 《星布谷地》自动钓鱼 · 快速开始"></a>
+  <a href="https://github.com/os233/HuanMeow#开发进度"><img width="378" src="./.gitscape/art/cat.svg" alt="HuanMeow · 《异环》安卓助手测试中 · 开发进度"></a>
 </p>
 
 <details>
