@@ -3,9 +3,9 @@ user = "os233"
 
 # 账号专属内容按小写登录名隔离。
 [profiles.os233]
-components = ["skills", "projects", "metrics", "activity", "recent"]
+components = ["skills", "metrics", "activity", "recent"]
 skills = ["python", "javascript", "kotlin", "githubactions"]
-# 前四项固定，剩下两个位置留给最近更新的项目。
+# 优先采集这些仓库的动态，最近更新仍按时间排序。
 pinned_projects = ["WaterReminder", "ok-pp", "HuanMeow", "ok-use-ok-mcp-orchestration"]
 project_layout = "showcase"
 project_icons = [

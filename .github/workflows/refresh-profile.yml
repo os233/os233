@@ -150,6 +150,17 @@ jobs:
               raise ValueError("Expected authenticated GitScape contribution metrics")
           print(f"GraphQL · {stats['commits']} commits · {stats['contribs']} repositories")
           page = (profile / "README.md").read_text(encoding="utf-8")
+          # GitScape bundles the event list, methodology and source links in one disclosure.
+          dashboard, details = page.split("<details>")
+          recent, tail = details.split("</details>")
+          _, content = recent.split("</summary>")
+          events, *notes, sources = content.strip().split("\n\n")
+          if not (events.endswith("</ul>") or events == "暂无公开项目动态。"):
+              raise ValueError("Unexpected GitScape event list")
+          if "./assets/rank-snapshot.json" not in sources or "/contributions" not in sources:
+              raise ValueError("Missing GitScape source links")
+          page = (dashboard + "<details>\n<summary>最近在折腾</summary>\n\n"
+                  + events + "\n\n" + sources + "\n\n</details>" + tail)
           links = set(re.findall(r'(?:src|srcset|href)="\./(assets/[^"]+)"', page))
           assets = {p.relative_to(profile).as_posix() for p in (profile / "assets").rglob("*") if p.is_file()}
           if not links or links - assets:
