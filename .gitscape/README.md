@@ -8,6 +8,8 @@
 | 打字签名 | `signature_lines`，三句可打印的 ASCII 文本，每句 1 到 29 个字符 |
 | 排列组件或技术卡片 | `components` 和 `skills`，按数组顺序展示 |
 | 置顶项目 | `pinned_projects`，最多 6 个仓库名，其余位置自动补齐 |
+| 作品展示 | `project_layout = "showcase"` 简化标题行。改成 `"detailed"` 可恢复置顶标记、日期和语言 |
+| 试用和文档链接 | 在 `[profiles.os233.project_links]` 下为仓库设置 `label` 和 HTTPS 地址 `url`。只在该仓库入选时显示 |
 | 项目别名与中文简介 | `[profiles.os233.names]` 和 `[profiles.os233.captions]`，仓库名包含点号时用引号包起来 |
 | 新增项目图标 | 把 SVG 放入 `icons/仓库名.svg`，再将仓库名加入 `project_icons`。大小写须与仓库一致，避免和技术卡片同名 |
 
