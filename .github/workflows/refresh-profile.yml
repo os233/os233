@@ -81,6 +81,10 @@ jobs:
           start, end = "<!-- gitscape:start -->", "<!-- gitscape:end -->"
           if readme.count(start) != 1 or readme.count(end) != 1 or readme.index(start) >= readme.index(end):
               raise ValueError("Expected a single GitScape region in README.md")
+          visible = readme.partition("<details")[0]
+          required = ("./assets/metrics-light.svg", "./assets/activity-light.svg", "./assets/skills-compact/", "次提交", "个 PR")
+          if not all(ref in visible for ref in required):
+              raise ValueError("Keep the public summary, stack and both charts visible by default")
           header = readme.split(start)[0]
           artwork = set(re.findall(r'(?:src|srcset)="\./(\.gitscape/art/[^"]+)"', header))
           if not artwork or artwork - {p.as_posix() for p in art}:
@@ -151,7 +155,7 @@ jobs:
           if not links or links - assets:
               raise ValueError(f"Missing generated assets: {sorted(links - assets)}")
           print(f"Verified {len(assets)} generated assets and {len(links)} links")
-          # Keep the hand-authored cover, project links and footer across daily refreshes.
+          # Keep the cover, introduction and footer outside the daily update.
           readme = Path("README.md")
           current = readme.read_text(encoding="utf-8")
           start, end = "<!-- gitscape:start -->", "<!-- gitscape:end -->"
@@ -159,6 +163,9 @@ jobs:
               raise ValueError("Expected a single GitScape region in README.md")
           prefix, _, rest = current.partition(start)
           _, _, suffix = rest.partition(end)
+          summary = (f'<p align="center">近一年 · <strong>{stats["commits"]}</strong> 次提交 · '
+                     f'<strong>{stats["prs"]}</strong> 个 PR</p>')
+          page = summary + "\n\n" + page
           readme.write_text(prefix + start + "\n\n" + page.rstrip() + "\n\n" + end + suffix, encoding="utf-8")
           shutil.copytree(profile / "assets", "assets", dirs_exist_ok=True)
           print(f"GitScape {stats['date']} · {stats['user']} · {stats['rank']} {stats['score']}/100")

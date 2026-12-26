@@ -1,18 +1,19 @@
 <p align="center">
-  <img src="./.gitscape/art/harbor.svg" width="750" alt="os233 · 海边的灯塔与归帆">
+  <img src="./.gitscape/art/harbor.svg" width="720" alt="os233 · 海边的灯塔与归帆">
 </p>
 
-<p align="center">
-  <a href="https://os233.github.io/WaterReminder/"><img width="378" src="./.gitscape/art/tide.svg" alt="WaterReminder · 点一下通知，记一杯水 · 试记一杯"></a>
-  <a href="https://os233.github.io/flow-ledger/"><img width="378" src="./.gitscape/art/notes.svg" alt="流水账 · 灵感、踩坑和开发笔记 · 翻翻看"></a>
-  <a href="https://github.com/os233/ok-pp#快速开始"><img width="378" src="./.gitscape/art/pond.svg" alt="ok-pp · 《星布谷地》自动钓鱼 · 快速开始"></a>
-  <a href="https://github.com/os233/HuanMeow#开发进度"><img width="378" src="./.gitscape/art/cat.svg" alt="HuanMeow · 《异环》安卓助手测试中 · 开发进度"></a>
-</p>
-
-<details>
-<summary>项目源码、技术栈与开发动态</summary>
+<p align="center"><strong>做自动化工具和安卓应用</strong> · <a href="https://os233.github.io/flow-ledger/">流水账 ↗</a></p>
 
 <!-- gitscape:start -->
+
+<p align="center">近一年 · <strong>480</strong> 次提交 · <strong>60</strong> 个 PR</p>
+
+<p align="center">
+  <picture><source media="(max-width: 389px)" srcset="./assets/skills-compact/python.svg"><img src="./assets/icons/python.svg" alt="Python · 自动化"></picture>
+  <picture><source media="(max-width: 389px)" srcset="./assets/skills-compact/javascript.svg"><img src="./assets/icons/javascript.svg" alt="JavaScript · Web 开发"></picture>
+  <picture><source media="(max-width: 389px)" srcset="./assets/skills-compact/kotlin.svg"><img src="./assets/icons/kotlin.svg" alt="Kotlin · Android"></picture>
+  <picture><source media="(max-width: 389px)" srcset="./assets/skills-compact/githubactions.svg"><img src="./assets/icons/githubactions.svg" alt="GitHub Actions · CI/CD"></picture>
+</p>
 
 <h2 align="center">精选项目</h2>
 
@@ -30,30 +31,12 @@
   观察窗口，执行任务并核对画面</p>
 <p align="center">
   <img src="./assets/icons/GitScape.svg" width="22" alt="">&nbsp;<strong><a href="https://github.com/os233/GitScape">GitScape</a></strong><br>
-  自动更新 GitHub 主页上的项目动态与统计</p>
+  这个主页由它生成，每天自动更新</p>
 <p align="center">
   <img src="./assets/icons/ok-nte-trackless-realm.svg" width="22" alt="">&nbsp;<strong><a href="https://github.com/os233/ok-nte-trackless-realm">轨外之境插件</a></strong> <sub><a href="https://github.com/os233/ok-nte-trackless-realm/releases/tag/v1.0.19">发布 v1.0.19</a></sub><br>
   自动挑战《异环》的轨外之境
 </p>
 <p align="center"><sub><a href="https://github.com/os233?tab=repositories">全部公开仓库 ↗</a></sub></p>
-
-<p align="center">
-  <picture><source media="(max-width: 389px)" srcset="./assets/skills-compact/python.svg"><img src="./assets/icons/python.svg" alt="Python · 自动化"></picture>
-  <picture><source media="(max-width: 389px)" srcset="./assets/skills-compact/javascript.svg"><img src="./assets/icons/javascript.svg" alt="JavaScript · Web 开发"></picture>
-  <picture><source media="(max-width: 389px)" srcset="./assets/skills-compact/kotlin.svg"><img src="./assets/icons/kotlin.svg" alt="Kotlin · Android"></picture>
-  <picture><source media="(max-width: 389px)" srcset="./assets/skills-compact/githubactions.svg"><img src="./assets/icons/githubactions.svg" alt="GitHub Actions · CI/CD"></picture>
-</p>
-
-<h2 align="center">开发动态</h2>
-
-<p align="center">
-  <picture>
-    <source media="(max-width: 560px) and (prefers-color-scheme: dark)" srcset="./assets/activity-compact-dark.svg">
-    <source media="(max-width: 560px)" srcset="./assets/activity-compact-light.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/activity-dark.svg">
-    <img width="720" alt="最近 56 天的每日贡献走势（截至昨天）" src="./assets/activity-light.svg">
-  </picture>
-</p>
 
 <h2 align="center">开发统计</h2>
 
@@ -67,6 +50,17 @@
 </p>
 
 <p align="center"><sub>GitScape 活跃指数 · <a href="./assets/rank-snapshot.json">查看分项得分</a></sub></p>
+
+<h2 align="center">开发动态</h2>
+
+<p align="center">
+  <picture>
+    <source media="(max-width: 560px) and (prefers-color-scheme: dark)" srcset="./assets/activity-compact-dark.svg">
+    <source media="(max-width: 560px)" srcset="./assets/activity-compact-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/activity-dark.svg">
+    <img width="720" alt="最近 56 天的每日贡献走势（截至昨天）" src="./assets/activity-light.svg">
+  </picture>
+</p>
 
 <details>
 <summary>最近在折腾 · 数据说明</summary>
@@ -94,6 +88,6 @@ GitScape 指数衡量近期活跃和公开项目参与情况。满分 100，活�
 
 <!-- gitscape:end -->
 
-</details>
-
-<p align="center"><sub><a href="https://github.com/os233?tab=repositories">全部仓库 ↗</a>　·　由 <a href="https://github.com/os233/GitScape">GitScape</a> 每日更新</sub></p>
+<p align="center"><em>Keep what works.</em><br>
+  <sub>由 <a href="https://github.com/os233/GitScape">GitScape</a> 每日更新</sub>
+</p>
