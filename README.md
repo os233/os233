@@ -34,15 +34,15 @@
   自动挑战《异环》的轨外之境</p>
 <p align="center">
   <img src="./assets/icons/ok-use-ok-mcp-orchestration.svg" width="22" alt="">&nbsp;<strong><a href="https://github.com/os233/ok-use-ok-mcp-orchestration">MCP 任务编排</a></strong><br>
-  串联窗口观察、MCP 任务执行和画面验收
+  观察窗口，执行任务并核对画面
 </p>
 <p align="center"><sub><a href="https://github.com/os233?tab=repositories">全部公开仓库 ↗</a></sub></p>
 
 <p align="center">
-  <img src="./assets/icons/python.svg" width="148" alt="Python · 自动化">
-  <img src="./assets/icons/javascript.svg" width="148" alt="JavaScript · Web 开发">
-  <img src="./assets/icons/kotlin.svg" width="148" alt="Kotlin · Android">
-  <img src="./assets/icons/githubactions.svg" width="148" alt="GitHub Actions · CI/CD">
+  <picture><source media="(max-width: 389px)" srcset="./assets/skills-compact/python.svg"><img src="./assets/icons/python.svg" alt="Python · 自动化"></picture>
+  <picture><source media="(max-width: 389px)" srcset="./assets/skills-compact/javascript.svg"><img src="./assets/icons/javascript.svg" alt="JavaScript · Web 开发"></picture>
+  <picture><source media="(max-width: 389px)" srcset="./assets/skills-compact/kotlin.svg"><img src="./assets/icons/kotlin.svg" alt="Kotlin · Android"></picture>
+  <picture><source media="(max-width: 389px)" srcset="./assets/skills-compact/githubactions.svg"><img src="./assets/icons/githubactions.svg" alt="GitHub Actions · CI/CD"></picture>
 </p>
 
 <h2 align="center">开发动态</h2>
@@ -73,7 +73,7 @@
 <summary>最近在折腾 · 数据说明</summary>
 
 <ul>
-  <li><strong>GitScape</strong> · <a href="https://github.com/os233/GitScape/pull/1">支持作品展示布局、项目直达链接和离线预览切换</a> · <sub>2026-12-26</sub></li>
+  <li><strong>GitScape</strong> · <a href="https://github.com/os233/GitScape/pull/2">让技术卡片在 320 像素手机上保持两列</a> · <sub>2026-12-26</sub></li>
   <li><strong>轨外之境插件</strong> · <a href="https://github.com/os233/ok-nte-trackless-realm/releases/tag/v1.0.19">发布 v1.0.19</a> · <sub>2026-12-26</sub></li>
   <li><strong>WaterReminder</strong> · <a href="https://github.com/os233/WaterReminder/commit/c55981f6cc2c3436e4faf5ec1183cfa66b4d9b17">同步 0.3.2 正式版的海湾界面与伙伴图鉴说明</a> · <sub>2026-12-26</sub></li>
   <li><strong>MCP 任务编排</strong> · <a href="https://github.com/os233/ok-use-ok-mcp-orchestration/commit/9082a6023fca55edf1bcd143a29dd45c94634921">核实登录控件并对齐后台点击位置，按授权短暂借用前台</a> · <sub>2026-12-26</sub></li>

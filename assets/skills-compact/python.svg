@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 80" width="112" height="80" role="img">
+<title>Python · 自动化</title>
+<style>
+text{font-family:system-ui,sans-serif;fill:#243150}.sub{fill:#485267}
+@media(prefers-color-scheme:dark){text{fill:#f1f3f8}.sub{fill:#c0c8d8}}
+</style>
+<g transform="translate(40 4) scale(2)" shape-rendering="crispEdges">
+<path fill="#427abd" d="M5 1h6v1h2v4H9v3H5v2h7V9h2V7h2v5h-2v2H3v-1H1V8h2V6h4V5H3V2h2z" />
+<path fill="#8ac9ff" d="M5 1h6v1H5zM3 7h4v1H3zM2 8h1v3H2z" />
+<path fill="#172c55" d="M5 2h2v2H5z" />
+<path fill="#f5af49" d="M0 4h3v1H0zM5 10h7v2H5zM12 9h2v2h-2zM14 7h2v2h-2z" />
+</g>
+<text x="56" y="53" font-size="14" font-weight="650" text-anchor="middle">Python</text>
+<text x="56" y="70" font-size="12" class="sub" text-anchor="middle">自动化</text>
+</svg>

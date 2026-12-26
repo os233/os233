@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 80" width="112" height="80" role="img">
+<title>JavaScript · Web 开发</title>
+<style>
+text{font-family:system-ui,sans-serif;fill:#243150}.sub{fill:#485267}
+@media(prefers-color-scheme:dark){text{fill:#f1f3f8}.sub{fill:#c0c8d8}}
+</style>
+<g transform="translate(40 4) scale(2)" shape-rendering="crispEdges">
+<path fill="#ba7429" d="M1 1h14v1h1v12h-1v1H1v-1H0V2h1z" />
+<path fill="#ffcd60" d="M1 1h14v1h1v2H0V2h1zM1 5h14v9H1z" />
+<path fill="#613c26" d="M2 2h1v1H2zM4 2h1v1H4zM6 2h1v1H6zM5 7h2v1H5v1H4v1h1v1h2v1H5v-1H3v-1H2V9h1V8h2zM9 7h2v1h2v1h1v1h-1v1h-2v1H9v-1h2v-1h1V9h-1V8H9z" />
+</g>
+<text x="56" y="53" font-size="14" font-weight="650" text-anchor="middle">JavaScript</text>
+<text x="56" y="70" font-size="12" class="sub" text-anchor="middle">Web 开发</text>
+</svg>

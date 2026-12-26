@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 80" width="112" height="80" role="img">
+<title>Kotlin · Android</title>
+<style>
+text{font-family:system-ui,sans-serif;fill:#243150}.sub{fill:#485267}
+@media(prefers-color-scheme:dark){text{fill:#f1f3f8}.sub{fill:#c0c8d8}}
+</style>
+<g transform="translate(40 4) scale(2)" shape-rendering="crispEdges">
+<path fill="#7754c9" d="M4 0h8v1h2v14h-2v1H4v-1H2V1h2z" />
+<path fill="#c1adff" d="M4 2h8v11H4z" />
+<path fill="#9668eb" d="M4 10h2V8h2V6h2V4h2v9H4z" />
+<path fill="#fa94bf" d="M4 5h2v2H4zM6 7h2v2H6zM8 9h2v2H8zM10 11h2v2h-2z" />
+<path fill="#fff" d="M7 14h2v1H7z" />
+</g>
+<text x="56" y="53" font-size="14" font-weight="650" text-anchor="middle">Kotlin</text>
+<text x="56" y="70" font-size="12" class="sub" text-anchor="middle">Android</text>
+</svg>
