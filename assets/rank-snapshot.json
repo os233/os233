@@ -1,42 +1,42 @@
 {
-  "date": "2026-12-26",
+  "date": "2026-12-27",
   "user": "os233",
-  "stars": 15,
-  "commits": 480,
-  "contribs": 16,
-  "prs": 60,
+  "stars": 16,
+  "commits": 524,
+  "contribs": 17,
+  "prs": 69,
   "issues": 5,
   "metrics_source": "graphql",
-  "metrics_from": "2025-12-26",
-  "metrics_to": "2026-12-25",
+  "metrics_from": "2025-12-27",
+  "metrics_to": "2026-12-26",
   "source": "GitScape v1",
   "rank": "B",
-  "score": 65.29,
-  "ring": 0.6529,
+  "score": 68.58,
+  "ring": 0.6858,
   "breakdown": {
     "active_days": {
-      "value": 20,
+      "value": 21,
       "target": 42,
       "weight": 25,
-      "points": 11.9
+      "points": 12.5
     },
     "commits": {
-      "value": 480,
+      "value": 524,
       "target": 500,
       "weight": 20,
-      "points": 19.2
+      "points": 20
     },
     "stars": {
-      "value": 15,
+      "value": 16,
       "target": 100,
       "weight": 20,
-      "points": 3.0
+      "points": 3.2
     },
     "prs_and_issues": {
-      "value": 65,
+      "value": 74,
       "target": 80,
       "weight": 15,
-      "points": 12.19
+      "points": 13.88
     },
     "maintained": {
       "value": 11,

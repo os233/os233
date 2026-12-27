@@ -17,7 +17,7 @@
 
 <!-- gitscape:start -->
 
-<p align="center">近一年 · <strong>480</strong> 次提交 · <strong>60</strong> 个 PR</p>
+<p align="center">近一年 · <strong>524</strong> 次提交 · <strong>69</strong> 个 PR</p>
 
 <p align="center">
   <picture><source media="(max-width: 389px)" srcset="./assets/skills-compact/python.svg"><img src="./assets/icons/python.svg" alt="Python · 自动化"></picture>
