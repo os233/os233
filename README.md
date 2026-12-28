@@ -17,7 +17,7 @@
 
 <!-- gitscape:start -->
 
-<p align="center">近一年 · <strong>524</strong> 次提交 · <strong>69</strong> 个 PR</p>
+<p align="center">近一年 · <strong>533</strong> 次提交 · <strong>69</strong> 个 PR</p>
 
 <p align="center">
   <picture><source media="(max-width: 389px)" srcset="./assets/skills-compact/python.svg"><img src="./assets/icons/python.svg" alt="Python · 自动化"></picture>
@@ -60,7 +60,7 @@
   <li><strong>轨外之境插件</strong> · <a href="https://github.com/os233/ok-nte-trackless-realm/releases/tag/v1.0.19">发布 v1.0.19</a> · <sub>2026-12-26</sub></li>
   <li><strong>WaterReminder</strong> · <a href="https://github.com/os233/WaterReminder/commit/c55981f6cc2c3436e4faf5ec1183cfa66b4d9b17">同步 0.3.2 正式版的海湾界面与伙伴图鉴说明</a> · <sub>2026-12-26</sub></li>
   <li><strong>TiboResetWatch</strong> · <a href="https://github.com/os233/TiboResetWatch/pull/2">双源交叉追踪 Tibo 重置公告</a> · <sub>2026-12-26</sub></li>
-  <li><strong>HuanMeow</strong> · <a href="https://github.com/os233/HuanMeow/commit/abc464e2b95e1cf60fdf7f7b70eeea4a6ff77437">大厅点击前复核任务与会话，拒绝冲突窗口归属</a> · <sub>2026-12-24</sub></li>
+  <li><strong>HuanMeow</strong> · <a href="https://github.com/os233/HuanMeow/commit/c2d699c07f567efde747c758bdb874c3589de45c">大厅点击前复核任务与会话，拒绝冲突窗口归属</a> · <sub>2026-12-24</sub></li>
   <li><strong>Flow Ledger</strong> · <a href="https://github.com/os233/flow-ledger/commit/eaf989005cefdd5ab7c03750126ef2a9f87b32cf">优化仓库 README 的 SEO 关键词</a> · <sub>2026-12-19</sub></li>
 </ul>
 
