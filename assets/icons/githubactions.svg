@@ -1,16 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 148 54" width="148" height="54" role="img">
 <title>GitHub Actions · CI/CD</title>
 <style>
-text{font-family:system-ui,sans-serif;fill:#243150}.sub{fill:#485267}
-@media(prefers-color-scheme:dark){text{fill:#f1f3f8}.sub{fill:#c0c8d8}}
+text{font-family:system-ui,sans-serif;fill:#233744}.sub{fill:#52646b}
+.plate{fill:#edf3f0;stroke:#c5d3ce}
+@media(prefers-color-scheme:dark){text{fill:#edf3f2}.sub{fill:#b3c8c8}.plate{fill:#1c2b33;stroke:#40565d}}
 </style>
-<g transform="translate(4 11) scale(2)" shape-rendering="crispEdges">
+<path class="plate" shape-rendering="crispEdges" d="M6 3H142V5H146V49H142V51H6V49H2V5H6z"/>
+<g transform="translate(7 11) scale(2)" shape-rendering="crispEdges">
 <path fill="#4279b6" d="M3 4h2v7h6v2H4v-1H3zM6 2h5v2H6z"/>
 <path fill="#62aff6" d="M1 0h5v1h1v5H6v1H1V6H0V1h1zM11 1h4v1h1v3h-1v1h-4V5h-1V2h1z"/>
 <path fill="#174173" d="M2 1h1v1h2v1h1v1H5v1H3v1H2z"/>
 <path fill="#229c89" d="M10 8h5v1h1v6h-1v1h-5v-1H9V9h1z"/>
 <path fill="#fff" d="M10 11h1v1h1v1h1v-2h1v-1h1v2h-1v1h-1v1h-2v-1h-1z"/>
 </g>
-<text x="43" y="24" font-size="13" font-weight="650">GitHub Actions</text>
-<text x="43" y="41" font-size="12" class="sub">CI/CD</text>
+<text x="45" y="24" font-size="12" font-weight="650">GitHub Actions</text>
+<text x="45" y="41" font-size="12" class="sub">CI/CD</text>
 </svg>

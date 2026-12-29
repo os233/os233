@@ -1,15 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 148 54" width="148" height="54" role="img">
 <title>Python · 自动化</title>
 <style>
-text{font-family:system-ui,sans-serif;fill:#243150}.sub{fill:#485267}
-@media(prefers-color-scheme:dark){text{fill:#f1f3f8}.sub{fill:#c0c8d8}}
+text{font-family:system-ui,sans-serif;fill:#233744}.sub{fill:#52646b}
+.plate{fill:#edf3f0;stroke:#c5d3ce}
+@media(prefers-color-scheme:dark){text{fill:#edf3f2}.sub{fill:#b3c8c8}.plate{fill:#1c2b33;stroke:#40565d}}
 </style>
-<g transform="translate(4 11) scale(2)" shape-rendering="crispEdges">
+<path class="plate" shape-rendering="crispEdges" d="M6 3H142V5H146V49H142V51H6V49H2V5H6z"/>
+<g transform="translate(7 11) scale(2)" shape-rendering="crispEdges">
 <path fill="#427abd" d="M5 1h6v1h2v4H9v3H5v2h7V9h2V7h2v5h-2v2H3v-1H1V8h2V6h4V5H3V2h2z"/>
 <path fill="#8ac9ff" d="M5 1h6v1H5zM3 7h4v1H3zM2 8h1v3H2z"/>
 <path fill="#172c55" d="M5 2h2v2H5z"/>
 <path fill="#f5af49" d="M0 4h3v1H0zM5 10h7v2H5zM12 9h2v2h-2zM14 7h2v2h-2z"/>
 </g>
-<text x="43" y="24" font-size="14" font-weight="650">Python</text>
-<text x="43" y="41" font-size="12" class="sub">自动化</text>
+<text x="45" y="24" font-size="14" font-weight="650">Python</text>
+<text x="45" y="41" font-size="12" class="sub">自动化</text>
 </svg>

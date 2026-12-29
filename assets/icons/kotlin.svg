@@ -1,16 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 148 54" width="148" height="54" role="img">
-<title>Kotlin · Android</title>
+<title>Kotlin · JVM 多平台</title>
 <style>
-text{font-family:system-ui,sans-serif;fill:#243150}.sub{fill:#485267}
-@media(prefers-color-scheme:dark){text{fill:#f1f3f8}.sub{fill:#c0c8d8}}
+text{font-family:system-ui,sans-serif;fill:#233744}.sub{fill:#52646b}
+.plate{fill:#edf3f0;stroke:#c5d3ce}
+@media(prefers-color-scheme:dark){text{fill:#edf3f2}.sub{fill:#b3c8c8}.plate{fill:#1c2b33;stroke:#40565d}}
 </style>
-<g transform="translate(4 11) scale(2)" shape-rendering="crispEdges">
-<path fill="#7754c9" d="M4 0h8v1h2v14h-2v1H4v-1H2V1h2z"/>
+<path class="plate" shape-rendering="crispEdges" d="M6 3H142V5H146V49H142V51H6V49H2V5H6z"/>
+<g transform="translate(7 11) scale(2)" shape-rendering="crispEdges">
+<path fill="#8265c7" d="M4 0h8v1h2v14h-2v1H4v-1H2V1h2z"/>
 <path fill="#c1adff" d="M4 2h8v11H4z"/>
 <path fill="#9668eb" d="M4 10h2V8h2V6h2V4h2v9H4z"/>
 <path fill="#fa94bf" d="M4 5h2v2H4zM6 7h2v2H6zM8 9h2v2H8zM10 11h2v2h-2z"/>
 <path fill="#fff" d="M7 14h2v1H7z"/>
 </g>
-<text x="43" y="24" font-size="14" font-weight="650">Kotlin</text>
-<text x="43" y="41" font-size="12" class="sub">Android</text>
+<text x="45" y="24" font-size="14" font-weight="650">Kotlin</text>
+<text x="45" y="41" font-size="12" class="sub">JVM 多平台</text>
 </svg>
