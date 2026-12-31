@@ -2,22 +2,14 @@
   <picture>
     <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="./.gitscape/art/horizon-static-dark.svg">
     <source media="(prefers-reduced-motion: reduce)" srcset="./.gitscape/art/horizon-static-light.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/horizon.svg">
-    <img src="./assets/horizon-light.svg" width="720" alt="os233">
+    <source media="(prefers-color-scheme: dark)" srcset="./.gitscape/art/horizon-dark.svg">
+    <img src="./.gitscape/art/horizon-light.svg" width="720" alt="os233 · 山间工作台">
   </picture>
 </p>
 
-<p align="center">
-  <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="./assets/signature-static.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/signature-dark.svg">
-    <img width="360" alt="Build useful tools. Automate repetitive work. Keep what works." src="./assets/signature-light.svg">
-  </picture>
-</p>
+<p align="center"><strong>安卓自动化 · 桌面工具 · 数据可视化</strong></p>
 
 <!-- gitscape:start -->
-
-<p align="center">近一年 · <strong>554</strong> 次提交 · <strong>71</strong> 个 PR</p>
 
 <p align="center">
   <picture><source media="(max-width: 389px)" srcset="./assets/skills-compact/python.svg"><img src="./assets/icons/python.svg" alt="Python · 自动化"></picture>
@@ -27,6 +19,8 @@
 </p>
 
 <h2 align="center"><a name="gitscape-metrics"></a><img src="./assets/landscape/summit.svg" width="32" height="32" alt=""> 开发统计</h2>
+
+<p align="center">近一年 · <strong>554</strong> 次提交 · <strong>71</strong> 个 PR</p>
 
 <p align="center">
   <picture>
@@ -71,7 +65,15 @@
 <!-- gitscape:end -->
 
 <p align="center">
-  <img src="./assets/ridge.svg" width="540" alt=""><br>
-  <em>Keep what works.</em><br>
-  <sub>由 <a href="https://github.com/os233/GitScape">GitScape</a> 每日更新</sub>
+  <a href="https://github.com/os233?tab=repositories">全部仓库</a> · <a href="https://os233.github.io/flow-ledger/">开发笔记</a>
 </p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="./assets/signature-static.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/signature-dark.svg">
+    <img width="360" alt="Build useful tools. Automate repetitive work. Keep what works." src="./assets/signature-light.svg">
+  </picture>
+</p>
+
+<p align="center"><sub>图表由 GitScape 每日更新 · <a href="https://github.com/os233/os233/actions/workflows/refresh-profile.yml">查看刷新记录</a></sub></p>
