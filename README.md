@@ -65,11 +65,7 @@
 <!-- gitscape:end -->
 
 <p align="center">
-  <a href="https://github.com/os233/GitScape">GitScape</a> ·
-  <a href="https://github.com/os233/HuanMeow" title="HuanMeow">环喵</a> ·
-  <a href="https://github.com/os233/flow-ledger" title="Flow Ledger">流水账</a> ·
-  <a href="https://os233.github.io/flow-ledger/">开发笔记</a> ·
-  <a href="https://github.com/os233?tab=repositories">全部仓库</a>
+  <a href="https://github.com/os233?tab=repositories">全部仓库</a> · <a href="https://os233.github.io/flow-ledger/">开发笔记</a>
 </p>
 
 <p align="center">
