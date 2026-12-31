@@ -2,18 +2,25 @@
   <picture>
     <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="./.gitscape/art/horizon-static-dark.svg">
     <source media="(prefers-reduced-motion: reduce)" srcset="./.gitscape/art/horizon-static-light.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/horizon.svg">
-    <img src="./assets/horizon-light.svg" width="720" alt="os233">
+    <source media="(prefers-color-scheme: dark)" srcset="./.gitscape/art/horizon-dark.svg">
+    <img src="./.gitscape/art/horizon-light.svg" width="720" alt="os233 · 山间工作台">
   </picture>
 </p>
 
-<p align="center">
-  <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="./assets/signature-static.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/signature-dark.svg">
-    <img width="360" alt="Build useful tools. Automate repetitive work. Keep what works." src="./assets/signature-light.svg">
-  </picture>
-</p>
+<p align="center"><strong>把重复的操作写成工具，把折腾的过程记下来。</strong></p>
+
+<p align="center"><a href="https://github.com/os233?tab=repositories">全部仓库</a> · <a href="https://os233.github.io/flow-ledger/">开发笔记</a></p>
+
+<h2 align="center">精选作品</h2>
+
+<table align="center">
+  <thead><tr><th scope="col" width="116">作品</th><th scope="col">用来做什么</th></tr></thead>
+  <tbody>
+    <tr><td><a href="https://github.com/os233/GitScape"><img src="./.gitscape/icons/GitScape.svg" width="18" height="18" alt="">&nbsp;<strong>GitScape</strong></a></td><td>把贡献画成像素山水主页</td></tr>
+    <tr><td><a href="https://github.com/os233/HuanMeow" title="HuanMeow（环喵）"><img src="./.gitscape/icons/HuanMeow.svg" width="18" height="18" alt="">&nbsp;<strong>环喵</strong></a></td><td>测试《异环》在安卓虚拟屏上的触控</td></tr>
+    <tr><td><a href="https://github.com/os233/flow-ledger" title="Flow Ledger（流水账）"><img src="./.gitscape/icons/flow-ledger.svg" width="18" height="18" alt="">&nbsp;<strong>流水账</strong></a></td><td>用 Markdown 整理灵感和开发笔记</td></tr>
+  </tbody>
+</table>
 
 <!-- gitscape:start -->
 
@@ -71,7 +78,11 @@
 <!-- gitscape:end -->
 
 <p align="center">
-  <img src="./assets/ridge.svg" width="540" alt=""><br>
-  <em>Keep what works.</em><br>
-  <sub>由 <a href="https://github.com/os233/GitScape">GitScape</a> 每日更新</sub>
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="./assets/signature-static.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/signature-dark.svg">
+    <img width="360" alt="Build useful tools. Automate repetitive work. Keep what works." src="./assets/signature-light.svg">
+  </picture>
 </p>
+
+<p align="center"><sub>图表由 GitScape 生成 · <a href="https://github.com/os233/os233/actions/workflows/refresh-profile.yml">查看刷新记录</a></sub></p>

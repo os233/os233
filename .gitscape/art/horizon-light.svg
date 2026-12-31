@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 153" width="720" height="153" role="img" aria-labelledby="title desc">
+  <title id="title">os233 · 山间工作台</title>
+  <desc id="desc">白昼的像素山脊、湖面和一间观测站。</desc>
+  <style id="motion">
+    @media (prefers-reduced-motion: no-preference) {
+      #glints { animation: drift 7s ease-in-out infinite alternate }
+      #lamp { animation: glow 5s ease-in-out infinite alternate }
+      #cursor { animation: breathe 3.6s ease-in-out infinite alternate }
+    }
+    @keyframes drift { to { transform: translateX(5px); opacity: .55 } }
+    @keyframes glow { to { opacity: .72 } }
+    @keyframes breathe { to { opacity: .38 } }
+  </style>
+  <defs>
+    <linearGradient id="sky"><stop stop-color="#f6f9fc"/><stop offset="1" stop-color="#e7f0f8"/></linearGradient>
+    <clipPath id="edge"><rect x=".5" y=".5" width="719" height="152" rx="10"/></clipPath>
+    <pattern id="survey" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M0 0h3m-3 0v3" fill="none" stroke="#b4cbdc" stroke-width="1"/>
+    </pattern>
+    <path id="pine" d="M0 0h2v3h2v3h2v3H4v2h3v3H2v4H0v-4h-5v-3h3V9h-2V6h2V3h2z"/>
+  </defs>
+  <g clip-path="url(#edge)">
+    <rect width="720" height="153" fill="url(#sky)"/>
+    <path fill="url(#survey)" opacity=".65" d="M275 0h445v110H275z"/>
+    <circle cx="565" cy="45" r="20" fill="#fff7db" stroke="#e4cd96"/><path stroke="#e4cd96" opacity=".55" d="M535 45h-12m54-19 5-5m-50 38-8 4"/>
+    <g shape-rendering="crispEdges">
+      <path fill="#d1e0eb" d="M276 115v-6h19v-5h17v-7h15v-7h13v-7h13v-8h14v-9h14v-9h9v-7h10v7h10v8h13v7h14v8h15v7h33v-8h20v-7h18v-9h16v-8h14v-6h13v-6h12v-8h10v7h12v8h13v7h13v6h19v8h23v14h53v40z"/>
+      <path fill="#a5bfd3" d="M271 121h34v-5h19v-6h24v-7h20v-6h21v-8h17v-7h15v-7h12v-8h11v-8h9v-7h11v7h9v6h11v7h11v6h15v7h13v7h14v5h18v6h29v-5h19v-6h19v-7h14v-7h14v-7h13v-9h12v-8h11v-7h13v7h10v7h13v68H271z"/>
+      <path fill="#eef5fa" d="M421 75h12v-8h11v-8h9v-7h11v7h9v6h11v7h-14v-4h-7v-6h-4v5h-7v5h-10v5h-8v3h-13z"/>
+      <path fill="#698da8" d="M265 124h41v-5h21v-4h19v-5h18v-6h17v-5h14v-6h13v-5h14v5h12v5h15v5h17v5h18v5h28v4h42v-4h33v-5h16v-5h20v-6h15v-6h16v-5h18v-8h14v-7h12v-7h12v77H265z"/>
+      <path fill="#c9deeb" d="M240 119h480v34H240z"/>
+      <path id="glints" fill="none" stroke="#6d98b6" opacity=".8" d="M338 124h35m23 5h54m49-5h23m82-2h36m-92 14h48m-264 1h25m133 5h19"/>
+      <path fill="#3d617a" d="M0 145h242v-3h29v-4h22v-4h22v-5h17v-4h19v-6h16v-4h16v4h14v5h13v5h23v6h25v5h32v5h38v10H0zM511 153v-4h38v-6h25v-8h22v-6h18v-7h17v-8h14v-7h12v-6h15v-7h30v-8h18v77z"/>
+      <g fill="#37586e">
+        <use href="#pine" transform="translate(332 111) scale(.85)"/><use href="#pine" transform="translate(344 105)"/><use href="#pine" transform="translate(362 99) scale(1.1)"/>
+        <use href="#pine" transform="translate(631 95) scale(1.3)"/><use href="#pine" transform="translate(646 89) scale(1.1)"/>
+        <use href="#pine" transform="translate(707 59) scale(1.7)"/>
+      </g>
+      <path fill="#375971" d="M661 96h3v-9h2v-2h13v2h3v2h2v9h4v3h-29v-3h2z"/>
+      <path fill="#eef5fa" d="M662 88h2v-2h2v-2h13v2h3v2h-5v-1h-10v1z"/>
+      <path id="lamp" fill="#ffe6a3" d="M670 90h4v4h-4zM676 90h3v4h-3z"/>
+      <path stroke="#668ba1" fill="none" d="M686.5 95v-16m-3 3h6m-5-2h4"/>
+    </g>
+    <g fill="#446277" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="600" letter-spacing="2">
+      <text x="31" y="42">FIELD NOTES</text>
+    </g>
+    <text x="28" y="108" fill="#19344c" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-weight="700" font-size="63" letter-spacing="-2">os233</text>
+    <path id="cursor" d="M206 106h21" stroke="#356e9d" stroke-width="5"/>
+    <path d="M31 127h58m5 0h11m5 0h6" stroke="#b4cbdc" stroke-width="2"/>
+  </g>
+  <rect x=".5" y=".5" width="719" height="152" rx="10" fill="none" stroke="#b4cbdc" opacity=".7"/>
+</svg>
