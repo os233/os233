@@ -17,7 +17,7 @@
 
 <!-- gitscape:start -->
 
-<p align="center">近一年 · <strong>552</strong> 次提交 · <strong>71</strong> 个 PR</p>
+<p align="center">近一年 · <strong>554</strong> 次提交 · <strong>71</strong> 个 PR</p>
 
 <p align="center">
   <picture><source media="(max-width: 389px)" srcset="./assets/skills-compact/python.svg"><img src="./assets/icons/python.svg" alt="Python · 自动化"></picture>
@@ -54,14 +54,14 @@
 <summary>最近在折腾</summary>
 
 <ul>
+  <li><strong>NetScope</strong> · <a href="https://github.com/os233/NetScope/commit/681c4afafa3e81c75b4ace84554f9eab7902a036">make Windows DNS and ICMP probes cancellable</a> · <sub>2026-12-31</sub></li>
   <li><strong>ClashRuleCheck</strong> · <a href="https://github.com/os233/ClashRuleCheck/commit/1c3625792cf29d52a7eec712929390c2854288a9">Initial release: ClashRuleCheck read-only rule inspector</a> · <sub>2026-12-30</sub></li>
   <li><strong>MorningProof</strong> · <a href="https://github.com/os233/MorningProof/commit/aa24bedccd665396e9569ac8fd33b40d3bed4581">Initial release: MorningProof offline evidence replay</a> · <sub>2026-12-30</sub></li>
   <li><strong>mcp-scrim</strong> · <a href="https://github.com/os233/mcp-scrim/commit/aba1d1cb4f4ab7b2fd8813a811447fbd75a74b4e">Implement and verify local MCP governance gateway v0.1</a> · <sub>2026-12-29</sub></li>
   <li><strong>bitcask-cpp</strong> · <a href="https://github.com/os233/bitcask-cpp/commit/c5b1ca49872635092234a8dfe87682acc35d1d37">Use fixed-width unsigned seeds in portable regression tests</a> · <sub>2026-12-29</sub></li>
   <li><strong>GitScape</strong> · <a href="https://github.com/os233/GitScape/pull/4">像素山水可组合主页组件库</a> · <sub>2026-12-29</sub></li>
-  <li><strong>NetScope</strong> · <a href="https://github.com/os233/NetScope/commit/9c97712cac35280fb983c3798976d8638cd810ad">document MIT license and include it in local installs</a> · <sub>2026-12-29</sub></li>
   <li><strong>DiskLens</strong> · <a href="https://github.com/os233/DiskLens/commit/9fd2fa9caf466cecbfb3b950bf6573ebe48c749e">add MIT license and distribution notices</a> · <sub>2026-12-29</sub></li>
-  <li><strong>dev-cockpit</strong> · <a href="https://github.com/os233/dev-cockpit/commit/f25320c9752f4eeec82d02de42b8a5d2ac4a8aec">prepare Dev Cockpit for public release</a> · <sub>2026-12-29</sub></li>
+  <li><strong>MCP 任务编排</strong> · <a href="https://github.com/os233/ok-use-ok-mcp-orchestration/commit/f123d9cf068c3921cb224594d8aa65209788b416">识别轨外战斗轴默认项并区分前台事件和采样</a> · <sub>2026-12-26</sub></li>
 </ul>
 
 <p><a href="./assets/rank-snapshot.json">统计快照</a> · <a href="https://github.com/users/os233/contributions">贡献日历</a></p>
