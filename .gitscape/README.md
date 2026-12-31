@@ -4,9 +4,9 @@
 
 | 想改什么 | 编辑位置 |
 | --- | --- |
-| 封面、简介和精选作品 | 编辑 [README](../README.md) 中 `<!-- gitscape:start -->` 之前的内容。深浅色山景来自 [art/](./art/)，在系统减少动态效果时换用同配色的静态图；项目行使用 [icons/](./icons/) 中的图标与普通文字链接 |
-| 打字签名和页脚 | 编辑 `<!-- gitscape:end -->` 之后的内容。签名继续使用 [assets/](../assets/) 中的深浅色与减弱动画版本 |
-| 提交和 PR 摘要 | 每次刷新使用与开发统计相同的近 365 天数据，自动生成文字摘要 |
+| 封面与能力介绍 | 编辑 [README](../README.md) 中 `<!-- gitscape:start -->` 之前的内容。深浅色山景来自 [art/](./art/)，在系统减少动态效果时换用同配色的静态图 |
+| 项目入口、打字签名和页脚 | 编辑 `<!-- gitscape:end -->` 之后的内容。项目使用普通文字链接，签名继续使用 [assets/](../assets/) 中的深浅色与减弱动画版本 |
+| 提交和 PR 摘要 | 每次刷新使用与开发统计相同的近 365 天数据，自动生成文字摘要并放在开发统计标题与图表之间；技术栈仍在统计之前 |
 | 排列组件或技术卡片 | `components` 和 `skills`，按数组顺序展示 |
 | 置顶项目 | `pinned_projects`，最多 6 个仓库名，其余位置自动补齐 |
 | 自动生成的作品组件（启用时） | `project_layout = "showcase"` 简化标题行。改成 `"detailed"` 可恢复置顶标记、日期和语言 |
@@ -27,7 +27,7 @@ python -m gitscape --config ../os233/.gitscape/profile.toml --live
 python -m gitscape --config ../os233/.gitscape/profile.toml --offline
 ```
 
-第一条更新公开数据，第二条复用本地快照。打开命令输出的 `preview.html` 查看 GitScape 生成的组件。封面、精选作品、提交摘要和页脚请在主页仓库的 README 查看。与线上统计对比时请使用相同的认证模式，详情见 [GitScape 使用教程](https://github.com/os233/GitScape#config)。
+第一条更新公开数据，第二条复用本地快照。打开命令输出的 `preview.html` 查看 GitScape 生成的组件。封面、能力介绍、项目入口、提交摘要和页脚请在主页仓库的 README 查看。与线上统计对比时请使用相同的认证模式，详情见 [GitScape 使用教程](https://github.com/os233/GitScape#config)。
 
 ## 自动升级和回退
 

@@ -7,24 +7,9 @@
   </picture>
 </p>
 
-<p align="center"><strong>把重复的操作写成工具，把折腾的过程记下来。</strong></p>
-
-<p align="center"><a href="https://github.com/os233?tab=repositories">全部仓库</a> · <a href="https://os233.github.io/flow-ledger/">开发笔记</a></p>
-
-<h2 align="center">精选作品</h2>
-
-<table align="center">
-  <thead><tr><th scope="col" width="116">作品</th><th scope="col">用来做什么</th></tr></thead>
-  <tbody>
-    <tr><td><a href="https://github.com/os233/GitScape"><img src="./.gitscape/icons/GitScape.svg" width="18" height="18" alt="">&nbsp;<strong>GitScape</strong></a></td><td>把贡献画成像素山水主页</td></tr>
-    <tr><td><a href="https://github.com/os233/HuanMeow" title="HuanMeow（环喵）"><img src="./.gitscape/icons/HuanMeow.svg" width="18" height="18" alt="">&nbsp;<strong>环喵</strong></a></td><td>测试《异环》在安卓虚拟屏上的触控</td></tr>
-    <tr><td><a href="https://github.com/os233/flow-ledger" title="Flow Ledger（流水账）"><img src="./.gitscape/icons/flow-ledger.svg" width="18" height="18" alt="">&nbsp;<strong>流水账</strong></a></td><td>用 Markdown 整理灵感和开发笔记</td></tr>
-  </tbody>
-</table>
+<p align="center"><strong>安卓自动化 · 桌面工具 · 数据可视化</strong></p>
 
 <!-- gitscape:start -->
-
-<p align="center">近一年 · <strong>554</strong> 次提交 · <strong>71</strong> 个 PR</p>
 
 <p align="center">
   <picture><source media="(max-width: 389px)" srcset="./assets/skills-compact/python.svg"><img src="./assets/icons/python.svg" alt="Python · 自动化"></picture>
@@ -34,6 +19,8 @@
 </p>
 
 <h2 align="center"><a name="gitscape-metrics"></a><img src="./assets/landscape/summit.svg" width="32" height="32" alt=""> 开发统计</h2>
+
+<p align="center">近一年 · <strong>554</strong> 次提交 · <strong>71</strong> 个 PR</p>
 
 <p align="center">
   <picture>
@@ -78,6 +65,14 @@
 <!-- gitscape:end -->
 
 <p align="center">
+  <a href="https://github.com/os233/GitScape">GitScape</a> ·
+  <a href="https://github.com/os233/HuanMeow" title="HuanMeow">环喵</a> ·
+  <a href="https://github.com/os233/flow-ledger" title="Flow Ledger">流水账</a> ·
+  <a href="https://os233.github.io/flow-ledger/">开发笔记</a> ·
+  <a href="https://github.com/os233?tab=repositories">全部仓库</a>
+</p>
+
+<p align="center">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="./assets/signature-static.svg">
     <source media="(prefers-color-scheme: dark)" srcset="./assets/signature-dark.svg">
@@ -85,4 +80,4 @@
   </picture>
 </p>
 
-<p align="center"><sub>图表由 GitScape 生成 · <a href="https://github.com/os233/os233/actions/workflows/refresh-profile.yml">查看刷新记录</a></sub></p>
+<p align="center"><sub>图表由 GitScape 每日更新 · <a href="https://github.com/os233/os233/actions/workflows/refresh-profile.yml">查看刷新记录</a></sub></p>

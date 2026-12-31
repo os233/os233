@@ -176,7 +176,12 @@ jobs:
           _, _, suffix = rest.partition(end)
           summary = (f'<p align="center">近一年 · <strong>{stats["commits"]}</strong> 次提交 · '
                      f'<strong>{stats["prs"]}</strong> 个 PR</p>')
-          page = summary + "\n\n" + page
+          # Skills remain the first generated component; keep the numeric summary with its chart.
+          metrics_marker = '<a name="gitscape-metrics"></a>'
+          if page.count(metrics_marker) != 1:
+              raise ValueError("Expected one GitScape metrics heading")
+          after_heading = page.index("</h2>", page.index(metrics_marker)) + len("</h2>")
+          page = page[:after_heading] + "\n\n" + summary + page[after_heading:]
           readme.write_text(prefix + start + "\n\n" + page.rstrip() + "\n\n" + end + suffix, encoding="utf-8")
           shutil.copytree(profile / "assets", "assets", dirs_exist_ok=True)
           print(f"GitScape {stats['date']} · {stats['user']} · {stats['rank']} {stats['score']}/100")
